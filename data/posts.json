@@ -2,12 +2,8 @@
  "page": "https://www.facebook.com/profile.php?id=61587599242203",
  "days": 60,
  "check": {
-  "account": "Na Na (122116743471516468) -> Trang MSC Capital (1028103783715218)",
-  "pages_seen": [
-   "Triết Lý Cơ Bản - MSC (1474264609094403)",
-   "Duc Xoan - MSC Capital (1537343009459200)",
-   "MSC Capital (1028103783715218)"
-  ],
+  "account": "ca nhan -> Trang MSC Capital",
+  "pages_seen": 3,
   "scanned": 100,
   "in_days": 100,
   "long_text": 43,
@@ -115,5 +111,5 @@
    "image": "fbimg/1028103783715218_122136750213253308.jpg"
   }
  ],
- "updated": "2026-11-29 15:58"
+ "updated": "2026-11-29 16:00"
 }
