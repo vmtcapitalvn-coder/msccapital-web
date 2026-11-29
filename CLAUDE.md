@@ -1,0 +1,24 @@
+# Website MSC Capital (msccapital.vn)
+
+Website team MSC Capital, host trên GitHub Pages (tên miền trong `CNAME`), repo `vmtcapitalvn-coder/msccapital-web`. Trả lời người dùng bằng tiếng Việt.
+
+## Cấu trúc
+- `index.html`: toàn bộ giao diện (HTML + CSS + JS trong 1 file). Các mục: header (logo + nút Zalo) → trang nhất (video nhận định mới nhất của MSC Capital + 4 bài mới của Học Viện MSC) → `#chien-luoc` (lưu trữ video MSC Capital theo ngày) → `#bai-hoc` (lưới bài học, sắp theo lượt xem/mới nhất) → `#cach-giao-dich` (1–3 vị thế swing mỗi năm) → `#ket-noi` (khóa học MSC Pro Trend I + liên kết) → footer (miễn trừ trách nhiệm). JS đọc `data/videos.json` rồi dựng nội dung; video Shorts bị lọc bỏ.
+- `assets/`: logo MSC (`msc_logo.png`), favicon, apple-touch-icon.
+- `covers/`: ảnh bìa riêng, đặt tên theo mã video YouTube (vd `aPYV93omc-Q.jpg`, nhận .jpg/.jpeg/.png/.webp, tỉ lệ 16:9), ưu tiên hơn ảnh YouTube.
+- `data/videos.json`, `thumbs/`: do GitHub Actions tự cập nhật mỗi 3 giờ — **KHÔNG sửa tay**.
+- `scripts/update_videos.py` + `.github/workflows/update-videos.yml`: lấy video từ RSS 2 kênh YouTube rồi đăng web.
+  - MSC Capital (`@MSCcapital668`) = nhận định, chiến lược theo tháng/năm.
+  - Học Viện MSC (`@HọcViệnMSC`) = bài học thị trường.
+  - Workflow chạy theo lịch (phút 17 mỗi 3 giờ), khi bấm "Run workflow", và mỗi lần push lên `main` — tức là push là web tự đăng lại.
+- `.nojekyll`: để GitHub Pages phục vụ file nguyên trạng.
+
+## Quy tắc
+- **Luôn chạy `git pull` trước khi sửa** (bot `msc-bot` tự commit video mới).
+- Sửa xong: xem thử bằng `python -m http.server` rồi mở `http://localhost:8000`, sau đó commit + push là web tự đăng lại.
+- Màu: navy `#0b1f3f` + vàng `#f7b500` / cam `#f39220` theo logo; giữ nguyên màu logo. Biến màu nằm ở `:root` trong `index.html`.
+- Phông: **Barlow Condensed** cho tiêu đề/số, **Be Vietnam Pro** cho chữ thường.
+- Phong cách: kiểu bản tin thị trường. **KHÔNG** dùng emoji, thẻ bo tròn, gradient, chữ nhỏ viết hoa giãn cách — tránh giao diện "trông như AI làm".
+- Liên hệ chỉ hiện nhóm Zalo (`zalo.me/g/vktsqm513`) và Facebook MSC Capital. **KHÔNG hiện số điện thoại.**
+- Không bịa số liệu, kết quả đầu tư hay lời chứng thực; luôn giữ đoạn miễn trừ trách nhiệm ở cuối trang.
+- Viết tiếng Việt có dấu đầy đủ.
