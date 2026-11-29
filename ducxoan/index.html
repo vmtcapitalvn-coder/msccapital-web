@@ -35,7 +35,7 @@ button{font:inherit;cursor:pointer}
 .pill.ghost{border:1px solid rgba(255,255,255,.22);color:#fff;background:linear-gradient(180deg,rgba(255,255,255,.08),rgba(255,255,255,.02))}.pill.ghost:hover{border-color:#fff}
 
 /* header */
-.top{background:var(--bg0);position:sticky;top:0;z-index:20;border-bottom:1px solid #1e2433}
+.top{background:rgba(10,14,23,.72);-webkit-backdrop-filter:blur(12px);backdrop-filter:blur(12px);position:sticky;top:0;z-index:20;border-bottom:1px solid rgba(255,255,255,.06)}
 .top .w{display:flex;align-items:center;gap:28px;height:64px}
 .top .logo img{height:32px}
 .top nav{display:flex;gap:4px;margin-left:12px}
@@ -44,11 +44,7 @@ button{font:inherit;cursor:pointer}
 .top .pill{margin-left:auto;font-size:14px;padding:10px 18px}
 
 /* hero toi */
-.hero{background:url(/assets/bg/chart-bg-dark.svg) center/cover no-repeat,linear-gradient(160deg,#0b1f3f 0%,#0a0e17 55%,#0a0e17 100%);color:#fff;padding:88px 0 96px;position:relative;overflow:hidden}
-.hero::before{content:"";position:absolute;left:-15%;top:-40%;width:60%;height:140%;background:radial-gradient(closest-side,rgba(41,98,255,.18),transparent 70%);pointer-events:none}
-.hero::after{content:"";position:absolute;right:-10%;top:-30%;width:70%;height:160%;background:radial-gradient(closest-side,rgba(247,181,0,.16),transparent 70%);pointer-events:none}
-.hero+main{position:relative}
-.hero{box-shadow:0 1px 0 #1e2433}
+.hero{background:url(/assets/bg/chart-lines.svg) center/cover no-repeat;color:#fff;padding:88px 0 96px;position:relative;overflow:hidden}
 .hgrid{position:relative;z-index:1;display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,.85fr);gap:64px;align-items:center}
 .hero .who{font-size:16px;font-weight:600;color:var(--gold)}
 .hero h1{font-size:clamp(44px,6vw,84px);font-weight:800;line-height:1.03;letter-spacing:-.035em;margin-top:18px}
@@ -124,25 +120,29 @@ button{font:inherit;cursor:pointer}
 .prin p{color:var(--muted);font-size:15px;margin-top:6px}
 
 /* cta cuoi toi */
-.end{margin:72px 0 0;background:radial-gradient(60% 120% at 85% 0%,rgba(247,181,0,.16),transparent 70%),radial-gradient(50% 120% at 10% 100%,rgba(41,98,255,.16),transparent 70%),linear-gradient(180deg,#0b1f3f,#0a0e17);color:#fff;padding:80px 0}
+.end{margin:72px 0 0;color:#fff;padding:80px 0}
 .end .w{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:28px}
 .end h2{font-size:clamp(30px,3.6vw,48px);font-weight:800;letter-spacing:-.03em;line-height:1.1;max-width:760px}
 .end .acts{display:flex;flex-wrap:wrap;gap:12px}
 .end .pill{font-size:16px;padding:15px 26px}
-footer{background:var(--bg0);color:#787b86;font-size:14px;padding:0 0 40px}
-footer .w{display:grid;grid-template-columns:auto minmax(0,1fr);gap:36px;align-items:start;border-top:1px solid #1e2433;padding-top:32px}
+footer{color:#787b86;font-size:14px;padding:0 0 40px}
+footer .w{display:grid;grid-template-columns:auto minmax(0,1fr);gap:36px;align-items:start;border-top:1px solid rgba(255,255,255,.07);padding-top:32px}
 footer img{height:34px}
 footer b{color:#d1d4dc;font-weight:600}
 .mbar{display:none}
 
 
 /* ===== than trang nen toi gradient (29/11: nguoi dung che nen trang) ===== */
-body{background:#0a0e17;color:#e6e9f0}
-main{background:
-  radial-gradient(900px 600px at 100% 8%,rgba(41,98,255,.12),transparent 70%),
-  radial-gradient(800px 600px at 0% 45%,rgba(247,181,0,.07),transparent 70%),
-  radial-gradient(900px 700px at 100% 85%,rgba(41,98,255,.10),transparent 70%),
-  linear-gradient(180deg,#0a0e17 0%,#0d1630 35%,#0b1328 70%,#0a0e17 100%);padding-bottom:8px}
+/* MOT nen trai doc ca trang (khong duong cat giua cac phan): cac quang sang dat theo chieu doc tai lieu */
+html{background:#0a0e17}
+body{color:#e6e9f0;background:
+  radial-gradient(1100px 760px at 6% 0,rgba(41,98,255,.20),transparent 70%),
+  radial-gradient(1000px 760px at 96% 80px,rgba(247,181,0,.13),transparent 70%),
+  radial-gradient(1100px 900px at 104% 38%,rgba(41,98,255,.11),transparent 70%),
+  radial-gradient(1000px 900px at -4% 64%,rgba(247,181,0,.06),transparent 70%),
+  radial-gradient(1300px 800px at 50% 100%,rgba(41,98,255,.16),transparent 70%),
+  linear-gradient(180deg,#0c1a36 0,#0a0e17 900px,#0b1430 50%,#0a0e17 82%,#0b1938 100%)}
+main{padding-bottom:8px}
 .sh h2{color:#fff}
 .lead,.card{background:linear-gradient(160deg,#151d30,#10172a);border-color:#222c44}
 .lead h3,.card h3{color:#fff}
@@ -161,7 +161,7 @@ main{background:
 .follow b{color:#fff}.follow small{color:#8f99ad}
 .follow .ic{background:#fff}
 .follow a:hover b{color:var(--gold)}
-.end{margin-top:56px;border-top:1px solid #1e2433}
+.end{margin-top:40px}
 @media(max-width:1000px){
   .top nav{display:none}
   .hgrid,.lead{grid-template-columns:1fr}

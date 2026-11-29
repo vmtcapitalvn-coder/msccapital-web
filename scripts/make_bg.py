@@ -1,6 +1,7 @@
 """Ve anh nen bieu do (SVG) kieu: duong gia co cham tron, cot volume mo, cot so nho mo.
-Hai ban: sang (chart-bg.svg, net navy tren nen trang) va toi (chart-bg-dark.svg, net sang tren nen #0a0e17
-cho dau trang kieu TradingView). Chay: python scripts/make_bg.py
+Ba ban: sang (chart-bg.svg, nen trang), toi (chart-bg-dark.svg, nen #0a0e17) va TRONG SUOT
+(chart-lines.svg: khong co mau nen, mo dan ben trai/duoi bang mask -> dat len nen gradient cua ca trang
+ma khong tao duong cat). Chay: python scripts/make_bg.py
 Chi la trang tri, khong the hien so lieu that."""
 import random, os
 
@@ -8,6 +9,7 @@ W, H = 1600, 640
 THEMES = {
     "chart-bg.svg":      dict(bg="#ffffff", fg="#0b1f3f", grid=.045, num=.07, bar=.10, l0=.06, l1=.30, l2=.18),
     "chart-bg-dark.svg": dict(bg="#0a0e17", fg="#c9d3e6", grid=.05,  num=.09, bar=.10, l0=.08, l1=.34, l2=.20),
+    "chart-lines.svg":   dict(bg="#0c1324", fg="#c9d3e6", grid=.05,  num=.09, bar=.10, l0=.08, l1=.34, l2=.20, clear=True),
 }
 
 
@@ -31,8 +33,24 @@ def build(t):
     <stop offset=".7" stop-color="{bg}" stop-opacity="0"/>
     <stop offset="1" stop-color="{bg}" stop-opacity="1"/>
   </linearGradient>
+  <linearGradient id="aL" x1="0" y1="0" x2="1" y2="0">
+    <stop offset=".1" stop-color="#fff" stop-opacity="0"/>
+    <stop offset=".64" stop-color="#fff" stop-opacity="1"/>
+  </linearGradient>
+  <linearGradient id="aB" x1="0" y1="0" x2="0" y2="1">
+    <stop offset="0" stop-color="#fff" stop-opacity="0"/>
+    <stop offset=".12" stop-color="#fff" stop-opacity="1"/>
+    <stop offset=".62" stop-color="#fff" stop-opacity="1"/>
+    <stop offset="1" stop-color="#fff" stop-opacity="0"/>
+  </linearGradient>
+  <mask id="mL"><rect width="{W}" height="{H}" fill="url(#aL)"/></mask>
+  <mask id="mB"><rect width="{W}" height="{H}" fill="url(#aB)"/></mask>
 </defs>''')
-    add(f'<rect width="{W}" height="{H}" fill="{bg}"/>')
+    clear = t.get("clear")
+    if clear:
+        add('<g mask="url(#mL)"><g mask="url(#mB)">')
+    else:
+        add(f'<rect width="{W}" height="{H}" fill="{bg}"/>')
 
     # 1. luoi ngang rat mo
     for y in range(80, H, 80):
@@ -78,8 +96,11 @@ def build(t):
     add(f'<circle cx="{x:.0f}" cy="{y:.0f}" r="7" fill="#f7b500"/>')
 
     # 5. lam mo ben trai (cho chu) va day
-    add(f'<rect width="{W}" height="{H}" fill="url(#fadeL)"/>')
-    add(f'<rect width="{W}" height="{H}" fill="url(#fadeB)"/>')
+    if clear:
+        add('</g></g>')
+    else:
+        add(f'<rect width="{W}" height="{H}" fill="url(#fadeL)"/>')
+        add(f'<rect width="{W}" height="{H}" fill="url(#fadeB)"/>')
     add('</svg>')
     return "\n".join(out)
 
