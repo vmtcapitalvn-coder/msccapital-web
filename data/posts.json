@@ -2,8 +2,7 @@
  "page": "https://www.facebook.com/profile.php?id=61587599242203",
  "days": 60,
  "check": {
-  "account": "ca nhan -> Trang MSC Capital",
-  "pages_seen": 3,
+  "account": "Trang",
   "scanned": 100,
   "in_days": 100,
   "long_text": 43,
@@ -111,5 +110,5 @@
    "image": "fbimg/1028103783715218_122136750213253308.jpg"
   }
  ],
- "updated": "2026-11-29 16:00"
+ "updated": "2026-11-29 16:05"
 }
