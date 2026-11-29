@@ -244,7 +244,8 @@ footer strong{color:#d9e0ec}
   const ext = 'target="_blank" rel="noopener"';
   // tieu de MSC Capital: "A | B" -> tit A, phu de B
   const split = t => { const p = t.split(' | '); return [p[0], p.slice(1).join(' · ')]; };
-  const tc = s => s === s.toUpperCase() ? s.charAt(0) + s.slice(1).toLowerCase() : s;
+  // tieu de VIET HOA TOAN BO -> viet thuong, giu nguyen tu co so (F0, VN30...)
+  const tc = s => s !== s.toUpperCase() ? s : s.split(' ').map((w, i) => /\d/.test(w) ? w : (i ? w.toLowerCase() : w.charAt(0) + w.slice(1).toLowerCase())).join(' ');
 
   let lessons = [], mode = 'views', all = false;
 
