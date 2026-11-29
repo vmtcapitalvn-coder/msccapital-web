@@ -1,6 +1,13 @@
 {
  "page": "https://www.facebook.com/profile.php?id=61587599242203",
  "days": 60,
+ "check": {
+  "account": "Na Na (122116743471516468)",
+  "scanned": 0,
+  "in_days": 0,
+  "long_text": 0,
+  "with_media": 0
+ },
  "posts": [],
- "updated": "2026-11-29 15:54"
+ "updated": "2026-11-29 15:56"
 }
