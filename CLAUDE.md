@@ -19,8 +19,8 @@ Website team MSC Capital, host trên GitHub Pages (tên miền trong `CNAME`), r
 - **Luôn chạy `git pull` trước khi sửa** (bot `msc-bot` tự commit video mới).
 - Sửa xong: xem thử bằng `python -m http.server` rồi mở `http://localhost:8000`, sau đó commit + push là web tự đăng lại.
 - Màu: navy `#0b1f3f` + vàng `#f7b500` / cam `#f39220` theo logo; giữ nguyên màu logo. Biến màu nằm ở `:root` trong `index.html`.
-- Phông: **Barlow Condensed** cho tiêu đề/số, **Be Vietnam Pro** cho chữ thường.
+- Phông: trang `ducxoan/` dùng **toàn bộ Be Vietnam Pro** (tít 700–800) — người dùng chốt 29/11/2026, bỏ Barlow Condensed.
 - Phong cách: kiểu bản tin thị trường. **KHÔNG** dùng emoji, thẻ bo tròn, gradient, chữ nhỏ viết hoa giãn cách — tránh giao diện "trông như AI làm".
-- Liên hệ chỉ hiện nhóm Zalo (`zalo.me/g/vktsqm513`) và Facebook MSC Capital. **KHÔNG hiện số điện thoại.**
+- Trang `ducxoan/` (chốt 29/11/2026): đầu trang là phần BÁN HÀNG — vào nhóm Zalo, khóa học (lộ trình Begin → Pro Trend I → II, nội dung lấy từ giáo trình MSC), mở tài khoản MBS tặng khóa Begin 5 buổi; nhận định, video, bài viết để phía sau. Liên hệ: nhóm Zalo `zalo.me/g/ux8l6ptfvc6hzdsjsury`, Zalo cá nhân `zalo.me/0869127908` (chỉ để trong link/nút, KHÔNG in số ra chữ), Facebook `facebook.com/DXchungkhoan`, mở TK MBS `mbs.com.vn/mo-tai-khoan/?broker=TUUV`. Logo MBS ở `assets/icons/`, icon Zalo/Facebook nhúng SVG trong trang. Không ghi ngày khai giảng/ưu đãi cụ thể khi đã qua — ghi "nhắn Zalo nhận lịch khóa gần nhất".
 - Không bịa số liệu, kết quả đầu tư hay lời chứng thực; luôn giữ đoạn miễn trừ trách nhiệm ở cuối trang.
 - Viết tiếng Việt có dấu đầy đủ.
