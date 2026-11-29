@@ -108,18 +108,18 @@ def main():
     check = {}
     try:
         me = get_json(f"{API}/me?" + urllib.parse.urlencode({"fields": "id,name", "access_token": token}))
-        check["account"] = f"{me.get('name')} ({me.get('id')})"
+        check["account"] = "Trang" if me.get("id") == PAGE_ID else "ca nhan"  # khong ghi ten ca nhan (file cong khai)
         if me.get("id") != PAGE_ID:
             # ma ca nhan -> tu doi sang ma cua Trang (can quyen pages_show_list)
             acc = get_json(f"{API}/me/accounts?" + urllib.parse.urlencode(
                 {"fields": "id,name,access_token", "limit": 100, "access_token": token}))
             pages = acc.get("data", [])
-            check["pages_seen"] = [f"{x.get('name')} ({x.get('id')})" for x in pages]
+            check["pages_seen"] = len(pages)
             page = next((x for x in pages if x.get("id") == PAGE_ID), None)                 or next((x for x in pages if (x.get("name") or "").strip() == PAGE_NAME), None)
             if not page:
                 raise RuntimeError("Ma ca nhan khong thay Trang MSC Capital trong me/accounts")
             token = page["access_token"]
-            check["account"] += f" -> Trang {page.get('name')} ({page.get('id')})"
+            check["account"] += f" -> Trang {page.get('name')}"
         raw = fetch_posts(token)
     except Exception as e:
         print(f"[facebook] loi: {e}", file=sys.stderr)
