@@ -102,21 +102,38 @@ def main():
         with open(out_path, encoding="utf-8") as f:
             old = json.load(f)
 
+    # "check": ghi lai ma dang doc duoi ten ai + dem bai, de soat loi ma khong can xem log
+    check = {}
     try:
+        me = get_json(f"{API}/me?" + urllib.parse.urlencode({"fields": "id,name", "access_token": token}))
+        check["account"] = f"{me.get('name')} ({me.get('id')})"
         raw = fetch_posts(token)
     except Exception as e:
         print(f"[facebook] loi: {e}", file=sys.stderr)
-        return  # giu du lieu cu, khong lam hong web
+        check["error"] = str(e)[:300]
+        if old.get("check") != check:  # ghi loi lai, giu nguyen bai cu
+            old["check"] = check
+            with open(out_path, "w", encoding="utf-8") as f:
+                json.dump(old, f, ensure_ascii=False, indent=1)
+        return
 
     since = (datetime.now(VN) - timedelta(days=DAYS)).strftime("%Y-%m-%d")
+    check.update(scanned=len(raw), in_days=0, long_text=0, with_media=0)
     posts = []
     for p in raw:
         msg = p.get("message") or ""
         reacts = p.get("reactions", {}).get("summary", {}).get("total_count", 0)
         published = (datetime.fromisoformat(p["created_time"].replace("+0000", "+00:00"))
                      .astimezone(VN).strftime("%Y-%m-%d"))
-        if published < since or len(msg) < MIN_CHARS or not p.get("full_picture"):
+        if published < since:
+            continue
+        check["in_days"] += 1
+        if len(msg) < MIN_CHARS:
+            continue  # bai ngan: thong bao, tin nhanh
+        check["long_text"] += 1
+        if not p.get("full_picture"):
             continue  # chi lay bai phan tich co anh hoac video
+        check["with_media"] += 1
         title, body, excerpt = split_message(msg)
         posts.append({
             "_reacts": reacts,
@@ -144,7 +161,7 @@ def main():
         if fn.endswith(".jpg") and fn[:-4] not in keep:
             os.remove(os.path.join(idir, fn))
 
-    result = {"page": FB_PAGE, "days": DAYS, "posts": posts}
+    result = {"page": FB_PAGE, "days": DAYS, "check": check, "posts": posts}
     if {k: v for k, v in old.items() if k != "updated"} == result:
         print("Khong co thay doi")
         return
