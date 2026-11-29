@@ -205,7 +205,36 @@ main{padding-bottom:8px}
   .rail{grid-auto-columns:calc((100% - 20px)/2.2)}
   .follow{grid-template-columns:1fr 1fr}
 }
+.prin.style3 b{font-size:34px}.prin.style3 h3{margin-top:6px}
+.calc{display:grid;grid-template-columns:minmax(0,340px) minmax(0,1fr);gap:28px;border-radius:20px;padding:28px;background:linear-gradient(160deg,rgba(22,32,55,.86),rgba(15,22,40,.74));border:1px solid rgba(120,140,180,.18);-webkit-backdrop-filter:blur(6px);backdrop-filter:blur(6px)}
+.c-in{display:flex;flex-direction:column;gap:20px}
+.c-in label{display:flex;flex-direction:column;gap:8px;color:#c3cad8;font-size:15px}
+.c-in label>span:first-child{display:flex;justify-content:space-between;align-items:baseline;font-weight:600;color:#e6e8ee}
+.c-in output{font-size:22px;font-weight:800;color:var(--gold)}
+.c-in small{color:#8f99ad;font-size:13px}
+.c-in .nb{display:flex;align-items:center;gap:8px;background:rgba(255,255,255,.06);border:1px solid rgba(120,140,180,.25);border-radius:12px;padding:0 14px}
+.c-in .nb input{flex:1;min-width:0;background:none;border:0;color:#fff;font:inherit;font-size:17px;font-weight:700;padding:11px 0;outline:none}
+.c-in .nb em{font-style:normal;color:#8f99ad}
+.c-in input[type=range]{width:100%;accent-color:#f7b500;height:24px}
+.c-sum{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:4px}
+.c-sum div{border-radius:14px;padding:14px;background:rgba(239,83,80,.08);border:1px solid rgba(239,83,80,.28)}
+.c-sum small{display:block;color:#c3cad8;font-size:12.5px}
+.c-sum b{display:block;font-size:20px;font-weight:800;color:#ff8a80;margin-top:4px}
+.c-out{min-width:0;display:flex;flex-direction:column}
+.c-h{font-weight:700;color:#fff;font-size:17px}.c-h span{color:#8f99ad;font-weight:400;font-size:14px}
+.c-lg{display:flex;flex-wrap:wrap;gap:8px 18px;margin-top:10px;font-size:13.5px;color:#c3cad8}
+.c-lg i{display:inline-block;width:14px;height:4px;border-radius:2px;margin-right:7px;vertical-align:middle}
+.c-lg i.band{height:10px;opacity:.55}
+.c-ch{position:relative;flex:1;min-height:300px;margin-top:8px}
+.c-ch svg{display:block;width:100%;height:100%;overflow:visible}
+.c-ch .tip{position:absolute;pointer-events:none;background:#0a0e17;border:1px solid rgba(120,140,180,.35);border-radius:10px;padding:8px 10px;font-size:13px;color:#e6e8ee;white-space:nowrap;opacity:0;transition:opacity .1s;z-index:2}
+.c-ch .tip b{display:block;color:#fff;margin-bottom:2px}
+.c-ch .tip i{display:inline-block;width:8px;height:8px;border-radius:50%;margin-right:6px}
+.c-msg{margin-top:8px;color:#e6e8ee;font-size:15px}.c-msg b{color:#ff8a80}
+.c-note{color:#8f99ad;font-size:12.5px;margin-top:10px}
+@media(max-width:900px){.calc{grid-template-columns:1fr}.prin.style3{grid-template-columns:1fr}}
 @media(max-width:640px){
+  .calc{padding:20px;gap:24px}.c-ch{min-height:260px}
   .hero{padding:52px 0 56px;background-size:auto 46%;background-position:right bottom}
   .top .w{height:58px}.top .logo img{height:28px}
   .hero .acts{display:grid;grid-template-columns:1fr 1fr;gap:10px}.hero .acts .pill{font-size:15px;padding:13px 10px;gap:8px}.hero .lf{display:none}.hero .ls{display:inline}
@@ -242,7 +271,7 @@ main{padding-bottom:8px}
     <div>
       <div class="who">Duc Xoan - MSC Capital</div>
       <h1>Nhìn đúng<br><span>xu hướng lớn.</span></h1>
-      <p>Góc nhìn thị trường chứng khoán mỗi ngày từ đội ngũ MSC Capital.</p>
+      <p>Góc nhìn về thị trường và cổ phiếu trong mỗi chu kỳ. Giao dịch từ trung hạn đến dài hạn.</p>
       <div class="acts">
         <a class="pill gold" href="https://zalo.me/g/ux8l6ptfvc6hzdsjsury" target="_blank" rel="noopener"><img class="lg" src="/assets/icons/zalo.png" alt=""><span class="lf">Tham gia nhóm Zalo</span><span class="ls">Nhóm Zalo</span></a>
         <a class="pill ghost" href="https://zalo.me/0869127908" target="_blank" rel="noopener"><img class="lg" src="/assets/icons/zalo.png" alt=""><span class="lf">Nhắn tin trực tiếp</span><span class="ls">Nhắn tin</span></a>
@@ -302,7 +331,7 @@ main{padding-bottom:8px}
         <div class="ab-l">
           <p class="ab-lead">MSC – MSUNFLOWER Capital định hướng phương pháp đầu tư và đồng hành quản lý tài sản, dựa trên tư duy chuẩn mực, kỷ luật và hiệu quả bền vững.</p>
           <p>Phương pháp xây dựng trên nền tảng học thuật của <b>CMT Association</b> (Hiệp hội Phân tích Kỹ thuật Hoa Kỳ), kế thừa từ Lý thuyết Dow và lý thuyết sóng Elliott, được chọn lọc và hiệu chỉnh cho đặc thù thị trường chứng khoán Việt Nam.</p>
-          <p>Chúng tôi chỉ ra quyết định khi đủ các yếu tố theo hệ thống, ưu tiên lệnh trung và dài hạn, chất lượng hơn số lượng — thường chỉ 1–3 vị thế lớn mỗi năm.</p>
+          <p>Đội ngũ giao dịch <b>rất ít</b>: mỗi năm chỉ 1–3 nhịp chính, giữ vị thế từ trung hạn đến dài hạn. Phần lớn thời gian còn lại là quan sát, chờ đủ điều kiện và giữ tiền mặt khi thị trường chưa rõ xu hướng.</p>
           <blockquote>Giá trị của một hệ thống không nằm ở việc giúp bạn đúng – mà ở việc giúp bạn không sai một cách ngẫu nhiên.</blockquote>
         </div>
         <div>
@@ -313,6 +342,34 @@ main{padding-bottom:8px}
           <div><i class="ico"><img src="/assets/icons/ui/song.svg" alt=""></i><span>Sóng</span><p>Tăng, giảm như thế nào?</p></div>
           <div><i class="ico"><img src="/assets/icons/ui/thoi-gian.svg" alt=""></i><span>Thời gian</span><p>Tăng, giảm trong bao lâu?</p></div>
         </div>
+        </div>
+      </div>
+
+      <div class="sh" style="margin-top:56px"><h2>Cách đội ngũ giao dịch</h2></div>
+      <div class="prin style3">
+        <div><b>1–3</b><h3>nhịp chính mỗi năm</h3><p>Chỉ tham gia những con sóng lớn của thị trường. Chưa có cơ hội rõ ràng thì đứng ngoài, tiền mặt cũng là một vị thế.</p></div>
+        <div><b>Chắc</b><h3>mới vào lệnh</h3><p>Chỉ giải ngân khi xu hướng, biên độ, sóng và thời gian cùng ủng hộ, khả năng thắng cao. Thiếu một yếu tố là chờ tiếp.</p></div>
+        <div><b>Không</b><h3>lướt sóng ngắn hạn</h3><p>Ngắn hạn nhiều bẫy: tin nhiễu, rung lắc trong phiên, mua đuổi bán tháo. Mỗi vòng mua–bán còn mất khoảng 0,4% cho phí và thuế.</p></div>
+      </div>
+
+      <div class="sh" style="margin-top:56px" id="phi"><h2>Giao dịch nhiều, mất bao nhiêu phí?</h2></div>
+      <div class="calc">
+        <div class="c-in">
+          <label><span>Vốn ban đầu</span><span class="nb"><input id="cV" type="number" inputmode="decimal" min="1" step="10" value="100"><em>triệu</em></span></label>
+          <label><span>Lãi kỳ vọng mỗi năm<output id="oR">20%</output></span><input id="cR" type="range" min="0" max="60" step="1" value="20"></label>
+          <label><span>Số vòng mua–bán mỗi năm<output id="oN">24</output></span><input id="cN" type="range" min="1" max="100" step="1" value="24"><small>1 vòng = mua full tỷ trọng rồi bán full tỷ trọng</small></label>
+          <label><span>Phí giao dịch mỗi chiều</span><span class="nb"><input id="cF" type="number" inputmode="decimal" min="0" max="1" step="0.01" value="0.15"><em>%</em></span><small>Đa số công ty chứng khoán: 0,15%. Kèm thuế bán 0,1%.</small></label>
+          <div class="c-sum">
+            <div><small>Phí + thuế mỗi năm</small><b id="sY">–</b></div>
+            <div><small>Tổng phí + thuế 10 năm</small><b id="sT">–</b></div>
+          </div>
+        </div>
+        <div class="c-out">
+          <div class="c-h">Tài sản sau 10 năm <span>(triệu đồng, đã trừ phí và thuế)</span></div>
+          <p class="c-msg" id="cMsg"></p>
+          <div class="c-lg" id="cLg"></div>
+          <div class="c-ch" id="cCh"></div>
+          <p class="c-note">Minh họa, giả định lãi đều mỗi năm và mỗi vòng giải ngân toàn bộ tài sản. Chưa tính thuế cổ tức, lãi margin, trượt giá.</p>
         </div>
       </div>
 
@@ -394,6 +451,67 @@ main{padding-bottom:8px}
   $('by-views').onclick = () => { mode = 'views'; $('by-views').setAttribute('aria-pressed', 'true'); $('by-date').setAttribute('aria-pressed', 'false'); renderLessons(); };
   $('by-date').onclick = () => { mode = 'date'; $('by-date').setAttribute('aria-pressed', 'true'); $('by-views').setAttribute('aria-pressed', 'false'); renderLessons(); };
 }
+</script>
+<script>
+(function(){
+  const $=id=>document.getElementById(id), NS='http://www.w3.org/2000/svg';
+  const C={me:'#5b8def',msc:'#f7b500',one:'#1fa38c'};
+  const fmt=v=>v.toLocaleString('vi-VN',{maximumFractionDigits:v<100?1:0});
+  function sim(V,r,n,f){
+    const c=1-(1-f)*(1-f-0.001), g=Math.pow(1+r,1/n); let fee=0; const a=[V];
+    for(let y=0;y<10;y++){for(let k=0;k<n;k++){V*=g;const x=V*c;fee+=x;V-=x;}a.push(V);}
+    return {a,fee};
+  }
+  function el(t,at,p){const e=document.createElementNS(NS,t);for(const k in at)e.setAttribute(k,at[k]);if(p)p.appendChild(e);return e;}
+  function draw(){
+    const V=Math.max(1,+$('cV').value||100), r=+$('cR').value/100, n=+$('cN').value, f=Math.min(1,Math.max(0,+$('cF').value||0))/100;
+    $('oR').textContent=$('cR').value+'%'; $('oN').textContent=n;
+    const me=sim(V,r,n,f), one=sim(V,r,1,f), m1=sim(V,.10,1,f), m3=sim(V,.10,3,f);
+    const c=1-(1-f)*(1-f-0.001);
+    $('sY').textContent='≈ '+fmt((1-Math.pow(1-c,n))*100)+'%';
+    $('sT').textContent=fmt(me.fee)+' triệu';
+    const pr=Math.round(r*100), gap=one.a[10]-me.a[10];
+    $('cMsg').innerHTML=n>1&&gap>0.05?'Sau 10 năm, giao dịch '+n+' vòng/năm để lại ít hơn <b>'+fmt(gap)+' triệu</b> so với cùng mức lãi nhưng chỉ 1 vòng/năm.':'Giao dịch càng ít vòng, phần lãi bị phí và thuế ăn mòn càng nhỏ.';
+    const S=[
+      {k:'me',name:'Bạn: lãi '+pr+'%, '+n+' vòng/năm',a:me.a},
+      {k:'one',name:'Cùng lãi '+pr+'%, chỉ 1 vòng/năm',a:one.a},
+      {k:'msc',name:'Lãi 10%, 1–3 nhịp/năm',a:m1.a,lo:m3.a}];
+    $('cLg').innerHTML=S.map(s=>'<span><i class="'+(s.lo?'band':'')+'" style="background:'+C[s.k]+'"></i>'+s.name+'</span>').join('');
+    const box=$('cCh'); box.innerHTML='';
+    const W=box.clientWidth, H=box.clientHeight, L=44, Rr=78, T=18, B=26, w=W-L-Rr, h=H-T-B;
+    const mx=Math.max(...S.flatMap(s=>s.a));
+    const base=Math.pow(10,Math.floor(Math.log10(mx/4)));
+    const step=[1,2,2.5,5,10,20].map(m=>m*base).find(s=>mx/s<=5);
+    const top=Math.ceil(mx/step)*step, X=i=>L+i*w/10, Y=v=>T+h-v/top*h;
+    const svg=el('svg',{viewBox:'0 0 '+W+' '+H},box);
+    for(let v=0;v<=top+1e-9;v+=step){el('line',{x1:L,x2:L+w,y1:Y(v),y2:Y(v),stroke:'rgba(160,175,205,'+(v?'.12':'.35')+')'},svg);
+      const t=el('text',{x:L-8,y:Y(v)+4,'text-anchor':'end',fill:'#8f99ad','font-size':12},svg);t.textContent=fmt(v);}
+    for(let i=0;i<=10;i+=2){const t=el('text',{x:X(i),y:H-6,'text-anchor':'middle',fill:'#8f99ad','font-size':12},svg);t.textContent=W<520?(i?i+'n':'Nay'):(i?'Năm '+i:'Nay');}
+    const pts=a=>a.map((v,i)=>X(i).toFixed(1)+','+Y(v).toFixed(1));
+    const ms=S[2]; el('polygon',{points:pts(ms.a).concat(pts(ms.lo).reverse()).join(' '),fill:C.msc,'fill-opacity':.28},svg);
+    const ends=[];
+    S.forEach(s=>{
+      if(s.lo){[s.a,s.lo].forEach(a=>el('polyline',{points:pts(a).join(' '),fill:'none',stroke:C[s.k],'stroke-width':1.5,'stroke-linejoin':'round'},svg));}
+      else el('polyline',{points:pts(s.a).join(' '),fill:'none',stroke:C[s.k],'stroke-width':2.5,'stroke-linejoin':'round','stroke-dasharray':s.k==='one'?'7 4':''},svg);
+      const v10=s.lo?(s.a[10]+s.lo[10])/2:s.a[10];
+      ends.push({y:Y(v10),v:s.lo?fmt(s.lo[10])+'–'+fmt(s.a[10]):fmt(v10),c:C[s.k]});});
+    ends.sort((a,b)=>a.y-b.y); for(let i=1;i<ends.length;i++)if(ends[i].y-ends[i-1].y<16)ends[i].y=ends[i-1].y+16;
+    ends.forEach(e=>{el('rect',{x:X(10)+6,y:e.y-5,width:4,height:10,rx:2,fill:e.c},svg);
+      const t=el('text',{x:X(10)+14,y:e.y+4,fill:'#e6e8ee','font-size':12,'font-weight':700},svg);t.textContent=e.v;});
+    const cross=el('line',{y1:T,y2:T+h,stroke:'rgba(255,255,255,.35)','stroke-dasharray':'3 3',opacity:0},svg);
+    const tip=document.createElement('div');tip.className='tip';box.appendChild(tip);
+    const hit=el('rect',{x:L,y:T,width:w,height:h,fill:'transparent'},svg);
+    function mv(ev){const b=svg.getBoundingClientRect(),cx=(ev.touches?ev.touches[0].clientX:ev.clientX)-b.left;
+      const i=Math.max(0,Math.min(10,Math.round((cx-L)/w*10)));cross.setAttribute('x1',X(i));cross.setAttribute('x2',X(i));cross.setAttribute('opacity',1);
+      tip.innerHTML='<b>'+(i?'Năm '+i:'Hiện tại')+'</b>'+S.map(s=>'<div><i style="background:'+C[s.k]+'"></i>'+(s.lo?fmt(s.lo[i])+'–'+fmt(s.a[i]):fmt(s.a[i]))+' triệu</div>').join('');
+      tip.style.opacity=1;const tx=X(i)+12;tip.style.left=(tx+tip.offsetWidth>W?X(i)-12-tip.offsetWidth:tx)+'px';tip.style.top=(T+4)+'px';}
+    function out(){tip.style.opacity=0;cross.setAttribute('opacity',0);}
+    hit.addEventListener('mousemove',mv);hit.addEventListener('touchstart',mv,{passive:true});hit.addEventListener('touchmove',mv,{passive:true});hit.addEventListener('mouseleave',out);hit.addEventListener('touchend',out);
+  }
+  ['cV','cR','cN','cF'].forEach(id=>$(id).addEventListener('input',draw));
+  let rt;addEventListener('resize',()=>{clearTimeout(rt);rt=setTimeout(draw,120)});
+  draw();
+})();
 </script>
 </body>
 </html>
