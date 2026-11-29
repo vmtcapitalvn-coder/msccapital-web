@@ -11,6 +11,7 @@ Website team MSC Capital, host trên GitHub Pages (tên miền trong `CNAME`), r
   - MSC Capital (`@MSCcapital668`) = nhận định, chiến lược theo tháng/năm.
   - Học Viện MSC (`@HọcViệnMSC`) = bài học thị trường.
   - Workflow chạy theo lịch (phút 17 mỗi 3 giờ), khi bấm "Run workflow", và mỗi lần push lên `main` — tức là push là web tự đăng lại.
+- `scripts/update_posts.py`: lấy bài trên trang Facebook MSC Capital qua Graph API (secret `FB_PAGE_TOKEN` = mã truy cập Trang, quyền `pages_read_engagement`), chọn top 10 bài có ảnh/video nhiều cảm xúc nhất trong 60 ngày, lưu toàn văn vào `data/posts.json` + ảnh vào `fbimg/` (cũng KHÔNG sửa tay). Web hiện 3 bài, nút "Xem thêm" ra 10 bài, bấm vào mở khung chi tiết ngay trên trang (`#bai-<id>`, video nhúng trình phát Facebook). Chưa có mã thì mục này tự ẩn.
 - `.nojekyll`: để GitHub Pages phục vụ file nguyên trạng.
 
 ## Quy tắc

@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """Lay cac bai phan tich tren trang Facebook MSC Capital (qua Graph API),
-giu TOP 5 bai nhieu luot cam xuc nhat trong DAYS ngay gan day, tai anh ve fbimg/,
-ghi data/posts.json.
+giu TOP 10 bai CO ANH HOAC VIDEO nhieu luot cam xuc nhat trong DAYS ngay gan day,
+luu toan van (web hien chi tiet ngay tren trang), tai anh ve fbimg/, ghi data/posts.json.
 
 Can bien moi truong FB_PAGE_TOKEN (ma truy cap TRANG, quyen pages_read_engagement),
 dat trong GitHub: Settings -> Secrets and variables -> Actions -> FB_PAGE_TOKEN.
@@ -16,7 +16,7 @@ API = "https://graph.facebook.com/v23.0"
 DAYS = 60               # chi xet bai trong 60 ngay gan day
 MIN_CHARS = 200         # bai ngan hon = thong bao/video ngan, khong phai bai phan tich
 SCAN = 100              # so bai moi nhat duoc quet
-KEEP = 5                # top 5 bai nhieu luot cam xuc nhat (like + yeu thich + haha...)
+KEEP = 10               # top 10 bai nhieu luot cam xuc nhat (like + yeu thich + haha...)
 FB_PAGE = "https://www.facebook.com/profile.php?id=61587599242203"
 UA = {"User-Agent": "Mozilla/5.0 (msccapital.vn post updater)"}
 VN = timezone(timedelta(hours=7))
@@ -38,6 +38,7 @@ def get_json(url):
 
 def fetch_posts(token):
     fields = ("id,message,created_time,permalink_url,full_picture,"
+              "attachments{media_type,url},"
               "reactions.summary(total_count).limit(0)")
     url = f"{API}/me/posts?" + urllib.parse.urlencode(
         {"fields": fields, "limit": 50, "access_token": token})
@@ -71,15 +72,22 @@ def save_image(post_id, src):
 
 
 def split_message(msg):
-    """Dong dau = tieu de, phan con lai = doan trich."""
-    lines = [l.strip() for l in msg.strip().splitlines() if l.strip()]
-    title = lines[0] if lines else ""
-    body = " ".join(lines[1:])
-    if len(title) > 160:
-        title = title[:157].rsplit(" ", 1)[0] + "…"
-    if len(body) > 280:
-        body = body[:277].rsplit(" ", 1)[0] + "…"
-    return title, body
+    """Dong dau = tieu de; phan con lai = toan van (giu xuong dong) + doan trich ngan."""
+    lines = [l.rstrip() for l in msg.strip().splitlines()]
+    title = lines[0].strip() if lines else ""
+    body = "\n".join(lines[1:]).strip().lstrip("-—_ \n")
+    excerpt = " ".join(l.strip() for l in lines[1:] if l.strip() and set(l.strip()) != {"-"})
+    if len(excerpt) > 280:
+        excerpt = excerpt[:277].rsplit(" ", 1)[0] + "…"
+    return title, body, excerpt
+
+
+def video_of(p):
+    """Bai co video/reel -> tra ve link de nhung trinh phat Facebook."""
+    for a in p.get("attachments", {}).get("data", []):
+        if "video" in (a.get("media_type") or "").lower():
+            return a.get("url") or p.get("permalink_url")
+    return None
 
 
 def main():
@@ -107,16 +115,18 @@ def main():
         reacts = p.get("reactions", {}).get("summary", {}).get("total_count", 0)
         published = (datetime.fromisoformat(p["created_time"].replace("+0000", "+00:00"))
                      .astimezone(VN).strftime("%Y-%m-%d"))
-        if published < since or len(msg) < MIN_CHARS:
-            continue
-        title, body = split_message(msg)
+        if published < since or len(msg) < MIN_CHARS or not p.get("full_picture"):
+            continue  # chi lay bai phan tich co anh hoac video
+        title, body, excerpt = split_message(msg)
         posts.append({
             "_reacts": reacts,
             "id": p["id"],
             "title": title,
-            "excerpt": body,
+            "excerpt": excerpt,
+            "body": body,
             "published": published,
             "url": p.get("permalink_url") or FB_PAGE,
+            "video": video_of(p),
             "full_picture": p.get("full_picture"),
         })
     # xep theo luot cam xuc, lay top KEEP (khong luu so luot de tranh commit thua moi 3 gio)
