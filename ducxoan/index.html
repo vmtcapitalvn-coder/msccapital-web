@@ -7,7 +7,11 @@
 <meta name="description" content="Đức Xoăn – MSC Capital: góc nhìn thị trường chứng khoán mỗi ngày trong nhóm Zalo. Mở tài khoản chứng khoán MBS, tặng khóa học 5 buổi PTKT do MSC Capital trực tiếp đào tạo.">
 <meta property="og:title" content="Đức Xoăn · MSC Capital">
 <meta property="og:description" content="Góc nhìn thị trường chứng khoán mỗi ngày từ đội ngũ MSC Capital.">
-<meta property="og:image" content="https://msccapital.vn/assets/msc_logo.png">
+<meta property="og:image" content="https://msccapital.vn/assets/share.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:type" content="website">
+<meta name="twitter:card" content="summary_large_image">
 <meta property="og:url" content="https://msccapital.vn/ducxoan/">
 <link rel="apple-touch-icon" href="/assets/apple-touch-icon.png">
 <link rel="icon" type="image/svg+xml" href="/assets/favicon.svg">
@@ -97,6 +101,7 @@ button{font:inherit;cursor:pointer}
 .card .thumb{aspect-ratio:16/9;position:relative;background:var(--soft)}
 .card .b{padding:14px 16px 16px;display:flex;flex-direction:column;flex:1}
 .card h3{font-size:16px;font-weight:700;line-height:1.4;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.card .sub{font-size:13px;line-height:1.45;color:#8f99ad;margin-top:4px;display:-webkit-box;-webkit-line-clamp:1;-webkit-box-orient:vertical;overflow:hidden}
 .card .m{display:flex;justify-content:space-between;gap:8px;margin-top:auto;padding-top:12px;font-size:13px;color:var(--muted)}
 .rank{position:absolute;top:10px;left:10px;background:var(--g-gold);color:#111;font-size:12px;font-weight:700;padding:3px 9px;border-radius:999px}
 .all{display:inline-flex;align-items:center;gap:6px;margin-top:18px;font-weight:600;font-size:15px;color:#2962ff}
@@ -126,9 +131,9 @@ button{font:inherit;cursor:pointer}
 .end h2{font-size:clamp(30px,3.6vw,48px);font-weight:800;letter-spacing:-.03em;line-height:1.1;max-width:760px}
 .end .acts{display:flex;flex-wrap:wrap;gap:12px}
 .end .pill{font-size:16px;padding:15px 26px}
-footer{color:#787b86;font-size:14px;padding:0 0 40px}
+footer{color:#787b86;font-size:14px;padding:32px 0 40px}
 footer .w{display:grid;grid-template-columns:auto minmax(0,1fr);gap:36px;align-items:start;border-top:1px solid rgba(255,255,255,.07);padding-top:32px}
-footer img{height:34px}
+footer img{height:30px;display:block}.fbrand small{display:block;margin-top:8px;font-size:12px;letter-spacing:.06em;text-transform:uppercase;color:#a88a3a}
 footer b{color:#d1d4dc;font-weight:600}
 .mbar{display:none}
 
@@ -194,7 +199,7 @@ main{padding-bottom:8px}
 @media(max-width:640px){
   body{padding-bottom:58px}
   .hero{padding:52px 0 56px;background-size:auto 46%;background-position:right bottom}
-  .hero .acts .pill{width:100%}
+  .top .pill,.hero .acts{display:none}
   .offer{padding:22px}
   .lead .info{padding:22px}
   .rail{grid-auto-columns:78%}
@@ -204,7 +209,6 @@ main{padding-bottom:8px}
   .prin.five .ico{grid-row:span 2;margin:0}
   .prin.five h3{margin-top:0}
   .prin.five p{margin-top:2px}
-  .end .acts,.end .pill{width:100%}
   footer .w{grid-template-columns:1fr}
   .mbar{display:grid;grid-template-columns:1fr 1fr;gap:8px;position:fixed;left:0;right:0;bottom:0;z-index:30;padding:8px;background:rgba(10,14,23,.96)}
   .mbar a{padding:12px 8px;font-size:15px}
@@ -216,7 +220,7 @@ main{padding-bottom:8px}
 
 <header class="top">
   <div class="w">
-    <a class="logo" href="#"><img src="/assets/msc_logo.png" alt="MSC Capital"></a>
+    <a class="logo" href="#"><img src="/assets/msc_logo_mark.png" alt="MSC Capital"></a>
     <nav>
       <a href="#nhan-dinh">Nhận định</a>
       <a href="#bai-hoc">Bài học</a>
@@ -232,16 +236,16 @@ main{padding-bottom:8px}
     <div>
       <div class="who">Duc Xoan - MSC Capital</div>
       <h1>Nhìn đúng<br><span>xu hướng lớn.</span></h1>
-      <p>Góc nhìn thị trường chứng khoán mỗi ngày từ đội ngũ MSC Capital, chia sẻ trong nhóm Zalo.</p>
+      <p>Góc nhìn thị trường chứng khoán mỗi ngày từ đội ngũ MSC Capital.</p>
       <div class="acts">
-        <a class="pill gold" href="https://zalo.me/g/ux8l6ptfvc6hzdsjsury" target="_blank" rel="noopener"><img class="lg" src="/assets/icons/zalo.png" alt="">Nhóm chia sẻ góc nhìn về thị trường</a>
+        <a class="pill gold" href="https://zalo.me/g/ux8l6ptfvc6hzdsjsury" target="_blank" rel="noopener"><img class="lg" src="/assets/icons/zalo.png" alt="">Tham gia nhóm Zalo</a>
         <a class="pill ghost" href="https://zalo.me/0869127908" target="_blank" rel="noopener"><img class="lg" src="/assets/icons/zalo.png" alt="">Nhắn tin trực tiếp</a>
       </div>
     </div>
     <aside class="offer">
       <span class="mbs"><img src="/assets/icons/mbs-logo.png" alt="MBS"></span>
       <h2>Mở tài khoản<br>chứng khoán MBS,<br><span>tặng khóa học 5 buổi PTKT</span></h2>
-      <p>Do MSC Capital trực tiếp đào tạo.</p>
+      <p>Do MSC Capital trực tiếp đào&nbsp;tạo.</p>
       <a class="pill gold" href="https://www.mbs.com.vn/mo-tai-khoan/?broker=TUUV" target="_blank" rel="noopener">Mở tài khoản online</a>
       <a class="sm" href="https://zalo.me/0869127908" target="_blank" rel="noopener">Đã mở tài khoản? Nhắn tin để nhận khóa ›</a>
     </aside>
@@ -324,18 +328,9 @@ main{padding-bottom:8px}
   </section>
 </main>
 
-<section class="end">
-  <div class="w">
-    <h2>Thị trường thay đổi mỗi ngày.<br><span>Đừng theo dõi một mình.</span></h2>
-    <div class="acts">
-      <a class="pill gold" href="https://zalo.me/g/ux8l6ptfvc6hzdsjsury" target="_blank" rel="noopener"><img class="lg" src="/assets/icons/zalo.png" alt="">Tham gia nhóm Zalo</a>
-      <a class="pill ghost" href="https://zalo.me/0869127908" target="_blank" rel="noopener">Nhắn tin trực tiếp</a>
-    </div>
-  </div>
-</section>
 <footer>
   <div class="w">
-    <img src="/assets/msc_logo.png" alt="MSC Capital">
+    <div class="fbrand"><img src="/assets/msc_logo_mark.png" alt="MSC Capital"><small>Hãy để bình minh gõ cửa bạn</small></div>
     <p><b>Miễn trừ trách nhiệm:</b> Nội dung trên website và các kênh của MSC Capital chỉ nhằm mục đích tham khảo và giáo dục, không phải lời khuyên hay khuyến nghị mua bán chứng khoán. Đầu tư chứng khoán có rủi ro; nhà đầu tư tự chịu trách nhiệm với quyết định của mình.<br>© 2026 MSC Capital · msccapital.vn</p>
   </div>
 </footer>
@@ -355,10 +350,12 @@ main{padding-bottom:8px}
   const img = (v, eager) => `<img src="${esc(abs(v.thumb))}" alt="" ${eager ? '' : 'loading="lazy"'} onerror="this.onerror=null;this.src='https://i.ytimg.com/vi/${esc(v.id)}/hqdefault.jpg'">`;
   const ext = 'target="_blank" rel="noopener"';
   const split = t => { const p = t.split(' | '); return [p[0], p.slice(1).join(' · ')]; };
-  const tc = s => s !== s.toUpperCase() ? s : s.split(' ').map((w, i) => /\d/.test(w) ? w : (i ? w.toLowerCase() : w.charAt(0) + w.slice(1).toLowerCase())).join(' ');
-  const card = (v, rank) => { const [h] = split(v.title); return `<a class="card" href="${esc(v.url)}" ${ext}>
+  const KEEP = { 'VN-INDEX':1, 'VNINDEX':1, 'VN30':1, 'ETF':1, 'MSC':1, 'PTKT':1, 'GDP':1, 'USD':1, 'FED':1, 'MBS':1 };
+  const PROPER = { 'VIỆT':'Việt', 'NAM':'Nam', 'ZOOM':'Zoom', 'MỸ':'Mỹ', 'WARREN':'Warren', 'BUFFETT':'Buffett' };
+  const tc = s => s !== s.toUpperCase() ? s : s.split(' ').map((w, i) => { const k = w.replace(/[.,!?:;]+$/, ''); if (/\d/.test(w) || KEEP[k]) return w; if (PROPER[k]) return PROPER[k] + w.slice(k.length); return i ? w.toLowerCase() : w.charAt(0) + w.slice(1).toLowerCase(); }).join(' ');
+  const card = (v, rank) => { const [h, sub] = split(v.title); return `<a class="card" href="${esc(v.url)}" ${ext}>
       <div class="thumb">${img(v)}${rank ? `<span class="rank">Top ${rank}</span>` : ''}</div>
-      <div class="b"><h3>${esc(tc(h))}</h3><div class="m"><span>${fmtDate(v.published)}</span><span>${fmtViews(v.views)}</span></div></div></a>`; };
+      <div class="b"><h3>${esc(tc(h))}</h3>${sub ? `<p class="sub">${esc(tc(sub))}</p>` : ''}<div class="m"><span>${fmtDate(v.published)}</span><span>${fmtViews(v.views)}</span></div></div></a>`; };
 
   let lessons = [], mode = 'views';
   const renderLessons = () => {
