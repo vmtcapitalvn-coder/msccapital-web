@@ -27,5 +27,5 @@ Website team MSC Capital, host trên GitHub Pages (tên miền trong `CNAME`), r
 - Không bịa số liệu, kết quả đầu tư hay lời chứng thực; luôn giữ đoạn miễn trừ trách nhiệm ở cuối trang.
 - Viết tiếng Việt có dấu đầy đủ.
 
-- Rà soát 29/11/2026 (người dùng: "cái gì thừa, lặp lại nhiều thì bỏ"): bỏ khối CTA cuối "Đừng theo dõi một mình" (trùng mục Theo dõi); trên điện thoại ẩn nút Zalo ở header và 2 nút ở hero vì thanh dưới (mbar) đã có; nút hero ghi "Tham gia nhóm Zalo". Thẻ video hiện thêm dòng phụ (phần sau dấu " | " của tiêu đề) để 2 video cùng tên phân biệt được. Không thêm lại nút/khối lặp.
+- Rà soát 29/11/2026 (người dùng: "cái gì thừa, lặp lại nhiều thì bỏ"): bỏ khối CTA cuối "Đừng theo dõi một mình" (trùng mục Theo dõi); trên điện thoại KHÔNG có thanh nút cố định dưới đáy (người dùng bỏ 29/11) — 2 nút "Nhóm Zalo" + "Nhắn tin" nằm trên thanh header (dính trên cùng) cả máy tính lẫn điện thoại, ẩn 2 nút ở hero trên điện thoại; nút hero ghi "Tham gia nhóm Zalo". Thẻ video hiện thêm dòng phụ (phần sau dấu " | " của tiêu đề) để 2 video cùng tên phân biệt được. Không thêm lại nút/khối lặp.
 - Không dùng "cố vấn quản lý tài sản"/"tư vấn đầu tư" (dễ hiểu là dịch vụ cần giấy phép) — dùng "đồng hành quản lý tài sản" (chốt 29/11/2026).
