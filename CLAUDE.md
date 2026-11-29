@@ -3,7 +3,8 @@
 Website team MSC Capital, host trên GitHub Pages (tên miền trong `CNAME`), repo `vmtcapitalvn-coder/msccapital-web`. Trả lời người dùng bằng tiếng Việt.
 
 ## Cấu trúc
-- `index.html`: toàn bộ giao diện (HTML + CSS + JS trong 1 file). Các mục: header (logo + nút Zalo) → trang nhất (video nhận định mới nhất của MSC Capital + 4 bài mới của Học Viện MSC) → `#chien-luoc` (lưu trữ video MSC Capital theo ngày) → `#bai-hoc` (lưới bài học, sắp theo lượt xem/mới nhất) → `#cach-giao-dich` (1–3 vị thế swing mỗi năm) → `#ket-noi` (khóa học MSC Pro Trend I + liên kết) → footer (miễn trừ trách nhiệm). JS đọc `data/videos.json` rồi dựng nội dung; video Shorts bị lọc bỏ.
+- **Trang theo thành viên (từ 29/11/2026):** mỗi thành viên MSC một thư mục con, vd `ducxoan/` → msccapital.vn/ducxoan. `index.html` ở gốc hiện chỉ CHUYỂN HƯỚNG về `/ducxoan/` (giữ nguyên `#...`). Thêm thành viên: chép thư mục, sửa nội dung. Trong trang con dùng đường dẫn tuyệt đối (`/assets/…`, `/data/…`); ảnh trong `data/*.json` là đường dẫn từ gốc nên bọc bằng hàm `abs()`.
+- `ducxoan/index.html`: toàn bộ giao diện (HTML + CSS + JS trong 1 file). Các mục: header (logo + nút Zalo) → trang nhất (video nhận định mới nhất của MSC Capital + 4 bài mới của Học Viện MSC) → `#chien-luoc` (lưu trữ video MSC Capital theo ngày) → `#bai-hoc` (lưới bài học, sắp theo lượt xem/mới nhất) → `#cach-giao-dich` (1–3 vị thế swing mỗi năm) → `#ket-noi` (khóa học MSC Pro Trend I + liên kết) → footer (miễn trừ trách nhiệm). JS đọc `data/videos.json` rồi dựng nội dung; video Shorts bị lọc bỏ.
 - `assets/`: logo MSC (`msc_logo.png`), favicon, apple-touch-icon.
 - `covers/`: ảnh bìa riêng, đặt tên theo mã video YouTube (vd `aPYV93omc-Q.jpg`, nhận .jpg/.jpeg/.png/.webp, tỉ lệ 16:9), ưu tiên hơn ảnh YouTube.
 - `data/videos.json`, `thumbs/`: do GitHub Actions tự cập nhật mỗi 3 giờ — **KHÔNG sửa tay**.
