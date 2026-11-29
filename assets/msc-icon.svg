@@ -1,0 +1,46 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256">
+<defs>
+  <radialGradient id="disk" cx=".4" cy=".35" r=".75">
+    <stop offset="0" stop-color="#f7961f"/><stop offset="1" stop-color="#ea7a12"/>
+  </radialGradient>
+  <clipPath id="inner"><circle cx="128" cy="128" r="58"/></clipPath>
+  <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+    <stop offset="0" stop-color="#16203a"/><stop offset="1" stop-color="#0a0e17"/>
+  </linearGradient>
+</defs>
+<polygon points="133.6,6.4 184.0,19.9 150.1,45.4" fill="#ffd21f"/>
+<polygon points="153.9,50.0 187.8,24.5 182.6,66.5" fill="#f39220"/>
+<polygon points="193.6,25.5 230.5,62.4 188.5,67.5" fill="#f39220"/>
+<polygon points="189.5,73.4 231.5,68.2 206.0,102.1" fill="#ffd21f"/>
+<polygon points="236.1,72.0 249.6,122.4 210.6,105.9" fill="#ffd21f"/>
+<polygon points="208.5,111.4 247.5,128.0 208.5,144.6" fill="#f39220"/>
+<polygon points="249.6,133.6 236.1,184.0 210.6,150.1" fill="#f39220"/>
+<polygon points="206.0,153.9 231.5,187.8 189.5,182.6" fill="#ffd21f"/>
+<polygon points="230.5,193.6 193.6,230.5 188.5,188.5" fill="#ffd21f"/>
+<polygon points="182.6,189.5 187.8,231.5 153.9,206.0" fill="#f39220"/>
+<polygon points="184.0,236.1 133.6,249.6 150.1,210.6" fill="#f39220"/>
+<polygon points="144.6,208.5 128.0,247.5 111.4,208.5" fill="#ffd21f"/>
+<polygon points="122.4,249.6 72.0,236.1 105.9,210.6" fill="#ffd21f"/>
+<polygon points="102.1,206.0 68.2,231.5 73.4,189.5" fill="#f39220"/>
+<polygon points="62.4,230.5 25.5,193.6 67.5,188.5" fill="#f39220"/>
+<polygon points="66.5,182.6 24.5,187.8 50.0,153.9" fill="#ffd21f"/>
+<polygon points="19.9,184.0 6.4,133.6 45.4,150.1" fill="#ffd21f"/>
+<polygon points="47.5,144.6 8.5,128.0 47.5,111.4" fill="#f39220"/>
+<polygon points="6.4,122.4 19.9,72.0 45.4,105.9" fill="#f39220"/>
+<polygon points="50.0,102.1 24.5,68.2 66.5,73.4" fill="#ffd21f"/>
+<polygon points="25.5,62.4 62.4,25.5 67.5,67.5" fill="#ffd21f"/>
+<polygon points="73.4,66.5 68.2,24.5 102.1,50.0" fill="#f39220"/>
+<polygon points="72.0,19.9 122.4,6.4 105.9,45.4" fill="#f39220"/>
+<polygon points="111.4,47.5 128.0,8.5 144.6,47.5" fill="#ffd21f"/>
+<circle cx="128" cy="128" r="72" fill="url(#disk)"/>
+<circle cx="128" cy="128" r="63" fill="none" stroke="#ffd21f" stroke-width="3.5"/>
+<g clip-path="url(#inner)">
+<polygon points="80.0,102.0 97.0,116.0 97.0,196.0 80.0,196.0" fill="#ffd21f"/>
+<polygon points="102.0,110.0 119.0,124.0 119.0,196.0 102.0,196.0" fill="#ffd21f"/>
+<polygon points="124.0,118.0 141.0,132.0 141.0,196.0 124.0,196.0" fill="#ffd21f"/>
+<polygon points="146.0,126.0 163.0,140.0 163.0,196.0 146.0,196.0" fill="#ffd21f"/>
+</g>
+<polygon points="106.0,82.0 108.5,88.6 115.5,88.9 110.0,93.3 111.9,100.1 106.0,96.2 100.1,100.1 102.0,93.3 96.5,88.9 103.5,88.6" fill="#ffd21f"/>
+<polygon points="128.0,69.0 130.7,76.3 138.5,76.6 132.4,81.4 134.5,88.9 128.0,84.6 121.5,88.9 123.6,81.4 117.5,76.6 125.3,76.3" fill="#ffd21f"/>
+<polygon points="150.0,82.0 152.5,88.6 159.5,88.9 154.0,93.3 155.9,100.1 150.0,96.2 144.1,100.1 146.0,93.3 140.5,88.9 147.5,88.6" fill="#ffd21f"/>
+</svg>
