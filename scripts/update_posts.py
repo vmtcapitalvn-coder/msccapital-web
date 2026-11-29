@@ -17,8 +17,9 @@ DAYS = 60               # chi xet bai trong 60 ngay gan day
 MIN_CHARS = 200         # bai ngan hon = thong bao/video ngan, khong phai bai phan tich
 SCAN = 100              # so bai moi nhat duoc quet
 KEEP = 10               # top 10 bai nhieu luot cam xuc nhat (like + yeu thich + haha...)
-PAGE_ID = "61587599242203"
-FB_PAGE = f"https://www.facebook.com/profile.php?id={PAGE_ID}"
+PAGE_ID = "1028103783715218"   # id Trang "MSC Capital" trong Graph API (KHONG phai trang Duc Xoan / Triet Ly Co Ban)
+PAGE_NAME = "MSC Capital"
+FB_PAGE = "https://www.facebook.com/profile.php?id=61587599242203"
 UA = {"User-Agent": "Mozilla/5.0 (msccapital.vn post updater)"}
 VN = timezone(timedelta(hours=7))
 
@@ -114,7 +115,7 @@ def main():
                 {"fields": "id,name,access_token", "limit": 100, "access_token": token}))
             pages = acc.get("data", [])
             check["pages_seen"] = [f"{x.get('name')} ({x.get('id')})" for x in pages]
-            page = next((x for x in pages if x.get("id") == PAGE_ID), None)                 or next((x for x in pages if "msc" in (x.get("name") or "").lower()), None)
+            page = next((x for x in pages if x.get("id") == PAGE_ID), None)                 or next((x for x in pages if (x.get("name") or "").strip() == PAGE_NAME), None)
             if not page:
                 raise RuntimeError("Ma ca nhan khong thay Trang MSC Capital trong me/accounts")
             token = page["access_token"]
