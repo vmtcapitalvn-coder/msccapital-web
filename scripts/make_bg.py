@@ -1,7 +1,8 @@
 """Ve anh nen bieu do (SVG) kieu: duong gia co cham tron, cot volume mo, cot so nho mo.
 Ba ban: sang (chart-bg.svg, nen trang), toi (chart-bg-dark.svg, nen #0a0e17) va TRONG SUOT
 (chart-lines.svg: khong co mau nen, mo dan ben trai/duoi bang mask -> dat len nen gradient cua ca trang
-ma khong tao duong cat). Chay: python scripts/make_bg.py
+ma khong tao duong cat). Them cac DAI chart-band-*.svg (trong suot, mo 2 dau tren/duoi, mo 1 ben trai/phai
+hoac ca 2 ben) de rai doc ca trang lam nen phia duoi. Chay: python scripts/make_bg.py
 Chi la trang tri, khong the hien so lieu that."""
 import random, os
 
@@ -10,11 +11,22 @@ THEMES = {
     "chart-bg.svg":      dict(bg="#ffffff", fg="#0b1f3f", grid=.045, num=.07, bar=.10, l0=.06, l1=.30, l2=.18),
     "chart-bg-dark.svg": dict(bg="#0a0e17", fg="#c9d3e6", grid=.05,  num=.09, bar=.10, l0=.08, l1=.34, l2=.20),
     "chart-lines.svg":   dict(bg="#0c1324", fg="#c9d3e6", grid=.05,  num=.09, bar=.10, l0=.08, l1=.34, l2=.20, clear=True),
+    # dai nen phia duoi: mo hon, moi dai mot kieu duong, khong cham vang
+    "chart-band-1.svg":  dict(bg="#0b1328", fg="#c9d3e6", grid=.05, num=.10, bar=.13, l0=.08, l1=.30, l2=.18, clear=True, seed=41, side="R", gold=False),
+    "chart-band-2.svg":  dict(bg="#0b1328", fg="#c9d3e6", grid=.05, num=.10, bar=.13, l0=.08, l1=.30, l2=.18, clear=True, seed=57, side="L", gold=False),
+    "chart-band-3.svg":  dict(bg="#0b1328", fg="#c9d3e6", grid=.05, num=.10, bar=.13, l0=.08, l1=.30, l2=.18, clear=True, seed=73, side="N", gold=True),
+}
+SIDES = {  # do dam theo chieu ngang cua mask
+    "L": [(.1, 0), (.64, 1)],
+    "R": [(.36, 1), (.9, 0)],
+    "N": [(0, 0), (.22, 1), (.78, 1), (1, 0)],
 }
 
 
 def build(t):
-    random.seed(26)
+    sd = t.get("seed", 26)
+    random.seed(sd)
+    off = sd - 26
     bg, fg = t["bg"], t["fg"]
     out = []
     add = out.append
@@ -34,8 +46,7 @@ def build(t):
     <stop offset="1" stop-color="{bg}" stop-opacity="1"/>
   </linearGradient>
   <linearGradient id="aL" x1="0" y1="0" x2="1" y2="0">
-    <stop offset=".1" stop-color="#fff" stop-opacity="0"/>
-    <stop offset=".64" stop-color="#fff" stop-opacity="1"/>
+    {"".join(f'<stop offset="{o}" stop-color="#fff" stop-opacity="{a}"/>' for o, a in SIDES[t.get("side", "L")])}
   </linearGradient>
   <linearGradient id="aB" x1="0" y1="0" x2="0" y2="1">
     <stop offset="0" stop-color="#fff" stop-opacity="0"/>
@@ -87,13 +98,14 @@ def build(t):
             for x, y in pts[1:-1]:
                 add(f'<circle cx="{x:.0f}" cy="{y:.0f}" r="7" fill="{bg}" stroke="{fg}" stroke-opacity="{op}" stroke-width="{sw}"/>')
 
-    line(path(60, 330, 34, 1.6, 7), t["l0"], 1.2, False)
-    main = path(22, 360, 70, 4.5, 3)
+    line(path(60, 330, 34, 1.6, 7 + off), t["l0"], 1.2, False)
+    main = path(22, 360, 70, 4.5 if not off else 0.5, 3 + off)
     line(main, t["l1"], 2, True)
-    line(path(18, 420, 55, 3.2, 11), t["l2"], 2, True)
+    line(path(18, 420, 55, 3.2 if not off else 0.2, 11 + off), t["l2"], 2, True)
     # cham vang mau logo o dinh cao nhat gan cuoi duong chinh
-    x, y = min(main[-6:-1], key=lambda p: p[1])
-    add(f'<circle cx="{x:.0f}" cy="{y:.0f}" r="7" fill="#f7b500"/>')
+    if t.get("gold", True):
+        x, y = min(main[-6:-1], key=lambda p: p[1])
+        add(f'<circle cx="{x:.0f}" cy="{y:.0f}" r="7" fill="#f7b500" fill-opacity=".85"/>')
 
     # 5. lam mo ben trai (cho chu) va day
     if clear:
