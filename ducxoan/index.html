@@ -57,14 +57,7 @@ a:hover .thumb img{transform:scale(1.03)}
 .kicker{font-size:14px;color:var(--gold);font-weight:600;margin:18px 0 6px}
 .lead-v .lt{font-size:clamp(24px,2.8vw,34px);font-weight:700;color:#fff}
 .lead-v p{color:#b9c5d9;margin-top:10px;max-width:640px}
-.side h3{font-size:24px;font-weight:600;border-bottom:1px solid #22406f;padding-bottom:10px}
-.side ol{list-style:none}
-.side li a{display:grid;grid-template-columns:132px minmax(0,1fr);gap:14px;padding:14px 0;border-bottom:1px solid #1b3663}
-.side .thumb{aspect-ratio:16/9;border-radius:3px;overflow:hidden;background:#16315e}
-.side .t{font-size:15px;line-height:1.4;font-weight:500;display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden}
-.side a:hover .t{color:var(--gold)}
 .meta{font-size:13px;color:#8fa1bf;margin-top:4px}
-.side .more{display:inline-block;margin-top:16px;color:#fff}
 
 /* chien luoc */
 .band{padding:72px 0}
@@ -73,11 +66,10 @@ a:hover .thumb img{transform:scale(1.03)}
 .xm:hover{border-color:var(--gold);color:var(--gold)}
 .xm::after{content:" ▾";color:var(--gold)}
 .xm[aria-expanded=true]::after{content:" ▴"}
-.arch{margin-top:14px;border-top:1px solid #22406f}
-.arch a{display:grid;grid-template-columns:96px minmax(0,1fr) 128px;gap:18px;align-items:center;padding:14px 0;border-bottom:1px solid #1b3663}
-.arch .n{font-size:14px;color:#8fa1bf;line-height:1.3}
-.arch .t{font-size:16px;font-weight:600;line-height:1.4;color:#fff}
-.arch .t span{display:block;font-weight:400;font-size:14px;color:#9fb0cb;margin-top:2px}
+.arch{border-top:1px solid #22406f;align-self:start}
+.arch a{display:grid;grid-template-columns:132px minmax(0,1fr);gap:14px;align-items:center;padding:12px 0;border-bottom:1px solid #1b3663}
+.arch .n{font-size:13px;color:#8fa1bf;margin-top:4px}
+.arch .t{font-size:15px;font-weight:600;line-height:1.4;color:#fff;display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden}
 .arch a:hover .t{color:var(--gold)}
 .arch .thumb{aspect-ratio:16/9;border-radius:3px;overflow:hidden;background:#16315e}
 .arch .all{display:inline-block;margin-top:16px;color:#fff;font-weight:600;border-bottom:2px solid var(--gold);padding:0 0 2px}
@@ -172,13 +164,10 @@ footer strong{color:#d9e0ec}
   .top nav a:not(.btn){display:none}
   .fgrid,.how,.jgrid{grid-template-columns:1fr;gap:36px}
   .grid{grid-template-columns:repeat(2,minmax(0,1fr))}
-  .arch a{grid-template-columns:90px minmax(0,1fr) 112px}
 }
 @media(max-width:600px){
   .grid{grid-template-columns:1fr}
-  .side li a{grid-template-columns:110px minmax(0,1fr)}
-  .arch a{grid-template-columns:minmax(0,1fr) 96px;gap:14px}
-  .arch .n{grid-column:1/-1;margin-bottom:-8px}
+    .arch a{grid-template-columns:110px minmax(0,1fr)}
   .band{padding:52px 0}
   footer .w{grid-template-columns:1fr}
 }
@@ -234,14 +223,9 @@ footer strong{color:#d9e0ec}
     <div class="fgrid">
       <div>
         <article class="lead-v" id="lead"></article>
-        <button class="xm" id="more-nd" aria-expanded="false" hidden>Xem thêm nhận định</button>
-        <div class="arch" id="arch" hidden></div>
+        <button class="xm" id="more-nd" aria-expanded="false" aria-controls="arch" hidden>Xem thêm nhận định</button>
       </div>
-      <aside class="side">
-        <h3>Mới trên Học Viện MSC</h3>
-        <ol id="latest"></ol>
-        <a class="more" id="hv-link" href="https://www.youtube.com/@H%E1%BB%8DcVi%E1%BB%87nMSC" target="_blank" rel="noopener">Tất cả bài học trên YouTube</a>
-      </aside>
+      <aside class="arch" id="arch" hidden aria-label="Các nhận định trước"></aside>
     </div>
   </div>
 </section>
@@ -354,17 +338,13 @@ footer strong{color:#d9e0ec}
         <div class="kicker">Nhận định mới nhất · ${fmtDate(L.published)}</div>
         <h2 class="lt">${esc(tc(h))}</h2>${sub ? `<p>${esc(tc(sub))}</p>` : ''}</a>`;
     }
-    $('latest').innerHTML = hv.slice(0, 4).map(v => `<li><a href="${esc(v.url)}" ${ext}>
-        <div class="thumb">${img(v)}</div>
-        <div><div class="t">${esc(tc(v.title))}</div><div class="meta">${fmtDate(v.published)} · ${fmtViews(v.views)}</div></div></a></li>`).join('');
 
     // cac nhan dinh truoc: an sau nut "Xem them nhan dinh"
     $('arch').innerHTML = cap.slice(1, 8).map(v => {
       const [h, sub] = split(v.title);
       return `<a href="${esc(v.url)}" ${ext}>
-        <div class="n">${fmtDate(v.published)}</div>
-        <div class="t">${esc(tc(h))}${sub ? `<span>${esc(tc(sub))}</span>` : ''}</div>
-        <div class="thumb">${img(v)}</div></a>`;
+        <div class="thumb">${img(v)}</div>
+        <div><div class="t">${esc(tc(h))}</div><div class="n">${fmtDate(v.published)}</div></div></a>`;
     }).join('') + `<a class="all" href="https://www.youtube.com/@MSCcapital668" ${ext}>Tất cả trên kênh MSC Capital</a>`;
     $('more-nd').hidden = cap.length < 2;
 
