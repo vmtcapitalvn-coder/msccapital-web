@@ -13,6 +13,7 @@ Website team MSC Capital, host trên GitHub Pages (tên miền trong `CNAME`), r
   - Học Viện MSC (`@HọcViệnMSC`) = bài học thị trường.
   - Workflow chạy theo lịch (phút 17 mỗi 3 giờ), khi bấm "Run workflow", và mỗi lần push lên `main` — tức là push là web tự đăng lại.
 - `scripts/update_posts.py`: lấy bài trên trang Facebook MSC Capital qua Graph API (secret `FB_PAGE_TOKEN` = mã truy cập Trang, quyền `pages_read_engagement`), chọn top 10 bài có ảnh/video nhiều cảm xúc nhất trong 60 ngày, lưu toàn văn vào `data/posts.json` + ảnh vào `fbimg/` (cũng KHÔNG sửa tay). Từ 29/11/2026 trang `ducxoan/` KHÔNG hiện mục bài phân tích Facebook nữa (người dùng bỏ); script vẫn chạy, dữ liệu để dành nếu cần lại (bản giao diện cũ có trong lịch sử git, commit 97a1327).
+- Mục `#gioi-thieu` "Về MSC Capital" (29/11/2026): nội dung CHỌN LỌC từ tài liệu đào tạo MSC (thư ngỏ, giới thiệu MSUNFLOWER Capital, phương pháp CMT, triết lý, nguyên tắc vàng) — 1 câu giới thiệu, nền tảng CMT/Dow/Elliott, triết lý 1–3 vị thế, câu trích "không sai một cách ngẫu nhiên", 4 trụ cột (Xu hướng – Biên độ – Sóng – Thời gian), 5 nguyên tắc vàng. Thay cho mục "1–3 vị thế lớn mỗi năm" cũ. Không đưa các câu kiểu "độ chính xác cao", "lợi nhuận cao nhất" lên web.
 - `.nojekyll`: để GitHub Pages phục vụ file nguyên trạng.
 
 ## Quy tắc
