@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Đức Xoăn · MSC Capital</title>
-<meta name="description" content="Đức Xoăn – MSC Capital: góc nhìn thị trường chứng khoán mỗi ngày trong nhóm Zalo. Mở tài khoản MBS tặng khóa Begin cho người mới.">
+<meta name="description" content="Đức Xoăn – MSC Capital: góc nhìn thị trường chứng khoán mỗi ngày trong nhóm Zalo. Mở tài khoản chứng khoán MBS, tặng khóa học 5 buổi PTKT do MSC Capital trực tiếp đào tạo.">
 <meta property="og:title" content="Đức Xoăn · MSC Capital">
 <meta property="og:description" content="Góc nhìn thị trường chứng khoán mỗi ngày từ đội ngũ MSC Capital.">
 <meta property="og:image" content="https://msccapital.vn/assets/msc_logo.png">
@@ -20,7 +20,7 @@
    - thân trang trắng: tiêu đề mục đậm có dấu "›", hàng thẻ trượt ngang có nút mũi tên tròn,
      tab dạng viên thuốc, thẻ bo 16px viền xám nhạt, danh sách có logo tròn
    - giữ màu MSC: navy + vàng logo. Toàn bộ Be Vietnam Pro. */
-:root{--bg0:#0a0e17;--bg1:#121826;--navy:#0b1f3f;--gold:#f7b500;--ink:#131722;--muted:#6a7180;--line:#e0e3eb;--soft:#f0f3fa}
+:root{--g-gold:linear-gradient(135deg,#ffd54a 0%,#f7b500 45%,#f39220 100%);--g-gold-h:linear-gradient(135deg,#ffe07a 0%,#ffc21a 45%,#f7a23a 100%);--bg0:#0a0e17;--bg1:#121826;--navy:#0b1f3f;--gold:#f7b500;--ink:#131722;--muted:#6a7180;--line:#e0e3eb;--soft:#f0f3fa}
 *{box-sizing:border-box;margin:0;padding:0;min-width:0}
 html{scroll-behavior:smooth;scroll-padding-top:72px}
 body{font:16px/1.6 "Be Vietnam Pro",system-ui,sans-serif;color:var(--ink);background:#fff;overflow-x:clip;-webkit-font-smoothing:antialiased}
@@ -30,9 +30,9 @@ button{font:inherit;cursor:pointer}
 .w{max-width:1280px;margin:0 auto;padding:0 max(3vw,16px)}
 .lg{width:22px;height:22px;flex:none;border-radius:6px;object-fit:contain}
 .pill{display:inline-flex;align-items:center;justify-content:center;gap:10px;font-weight:600;border-radius:999px;white-space:nowrap;transition:background .15s,border-color .15s}
-.pill.gold{background:var(--gold);color:#111}.pill.gold:hover{background:#ffc93a}
-.pill.dark{background:var(--ink);color:#fff}.pill.dark:hover{background:#2a2e39}
-.pill.ghost{border:1px solid #434651;color:#fff}.pill.ghost:hover{border-color:#fff}
+.pill.gold{background:var(--g-gold);color:#111;box-shadow:0 6px 20px rgba(247,160,0,.25)}.pill.gold:hover{background:var(--g-gold-h)}
+.pill.dark{background:linear-gradient(135deg,#1c2436,#0b1f3f);color:#fff}.pill.dark:hover{background:linear-gradient(135deg,#27324a,#13306a)}
+.pill.ghost{border:1px solid rgba(255,255,255,.22);color:#fff;background:linear-gradient(180deg,rgba(255,255,255,.08),rgba(255,255,255,.02))}.pill.ghost:hover{border-color:#fff}
 
 /* header */
 .top{background:var(--bg0);position:sticky;top:0;z-index:20;border-bottom:1px solid #1e2433}
@@ -44,20 +44,23 @@ button{font:inherit;cursor:pointer}
 .top .pill{margin-left:auto;font-size:14px;padding:10px 18px}
 
 /* hero toi */
-.hero{background:var(--bg0) url(/assets/bg/chart-bg-dark.svg) center/cover no-repeat;color:#fff;padding:88px 0 96px;position:relative;overflow:hidden}
-.hero::after{content:"";position:absolute;right:-10%;top:-30%;width:70%;height:160%;background:radial-gradient(closest-side,rgba(247,181,0,.13),transparent 70%);pointer-events:none}
+.hero{background:url(/assets/bg/chart-bg-dark.svg) center/cover no-repeat,linear-gradient(160deg,#0b1f3f 0%,#0a0e17 55%,#0a0e17 100%);color:#fff;padding:88px 0 96px;position:relative;overflow:hidden}
+.hero::before{content:"";position:absolute;left:-15%;top:-40%;width:60%;height:140%;background:radial-gradient(closest-side,rgba(41,98,255,.18),transparent 70%);pointer-events:none}
+.hero::after{content:"";position:absolute;right:-10%;top:-30%;width:70%;height:160%;background:radial-gradient(closest-side,rgba(247,181,0,.16),transparent 70%);pointer-events:none}
+.hero+main{position:relative}
+.hero{box-shadow:0 1px 0 #1e2433}
 .hgrid{position:relative;z-index:1;display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,.85fr);gap:64px;align-items:center}
 .hero .who{font-size:16px;font-weight:600;color:var(--gold)}
 .hero h1{font-size:clamp(44px,6vw,84px);font-weight:800;line-height:1.03;letter-spacing:-.035em;margin-top:18px}
-.hero h1 span{color:var(--gold)}
+.hero h1 span,.offer h2 span,.end h2 span{background:var(--g-gold);-webkit-background-clip:text;background-clip:text;color:transparent}
 .hero p{font-size:19px;color:#b2b5be;margin-top:22px;max-width:520px}
 .hero .acts{display:flex;flex-wrap:wrap;gap:12px;margin-top:36px}
 .hero .acts .pill{font-size:16px;padding:15px 26px}
-.offer{background:rgba(255,255,255,.03);border:1px solid #2a2e39;border-radius:20px;padding:30px;backdrop-filter:blur(6px)}
+.offer{position:relative;background:linear-gradient(160deg,rgba(255,255,255,.08),rgba(255,255,255,.02));border-radius:20px;padding:30px;backdrop-filter:blur(8px)}
+.offer::before{content:"";position:absolute;inset:0;border-radius:20px;padding:1px;background:linear-gradient(140deg,rgba(247,181,0,.7),rgba(255,255,255,.08) 40%,rgba(41,98,255,.5));-webkit-mask:linear-gradient(#000 0 0) content-box,linear-gradient(#000 0 0);-webkit-mask-composite:xor;mask-composite:exclude;pointer-events:none}
 .offer .mbs{background:#fff;border-radius:10px;padding:8px 12px;display:inline-block}
 .offer .mbs img{height:22px}
-.offer h2{font-size:30px;font-weight:800;letter-spacing:-.02em;line-height:1.15;margin-top:22px}
-.offer h2 span{color:var(--gold)}
+.offer h2{font-size:clamp(22px,1.9vw,27px);font-weight:800;letter-spacing:-.02em;line-height:1.15;margin-top:22px}
 .offer p{color:#b2b5be;margin-top:10px}
 .offer .pill{width:100%;margin-top:22px;padding:14px}
 .offer .sm{display:block;text-align:center;margin-top:14px;color:#d1d4dc;font-size:14px}
@@ -75,7 +78,7 @@ button{font:inherit;cursor:pointer}
 .arrows button:hover{background:var(--soft)}
 .tabs{display:flex;gap:8px;margin-bottom:20px}
 .tabs button{border:0;background:var(--soft);color:var(--ink);font-size:14px;font-weight:600;padding:8px 16px;border-radius:999px}
-.tabs button[aria-pressed=true]{background:var(--ink);color:#fff}
+.tabs button[aria-pressed=true]{background:linear-gradient(135deg,#1c2436,#0b1f3f);color:#fff}
 
 /* nhan dinh moi nhat (lon) */
 .lead{display:grid;grid-template-columns:minmax(0,1.5fr) minmax(0,1fr);gap:0;border:1px solid var(--line);border-radius:16px;overflow:hidden}
@@ -98,7 +101,7 @@ button{font:inherit;cursor:pointer}
 .card .b{padding:14px 16px 16px;display:flex;flex-direction:column;flex:1}
 .card h3{font-size:16px;font-weight:700;line-height:1.4;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
 .card .m{display:flex;justify-content:space-between;gap:8px;margin-top:auto;padding-top:12px;font-size:13px;color:var(--muted)}
-.rank{position:absolute;top:10px;left:10px;background:var(--gold);color:#111;font-size:12px;font-weight:700;padding:3px 9px;border-radius:999px}
+.rank{position:absolute;top:10px;left:10px;background:var(--g-gold);color:#111;font-size:12px;font-weight:700;padding:3px 9px;border-radius:999px}
 .all{display:inline-flex;align-items:center;gap:6px;margin-top:18px;font-weight:600;font-size:15px;color:#2962ff}
 .all::after{content:"›"}
 .all:hover{text-decoration:underline}
@@ -115,16 +118,15 @@ button{font:inherit;cursor:pointer}
 
 /* nguyen tac */
 .prin{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px}
-.prin div{background:var(--soft);border-radius:16px;padding:28px}
-.prin b{font-size:40px;font-weight:800;letter-spacing:-.03em;color:var(--gold);line-height:1}
+.prin div{background:linear-gradient(160deg,#f5f7fc,#eef2fa);border-radius:16px;padding:28px}
+.prin b{font-size:40px;font-weight:800;letter-spacing:-.03em;line-height:1;background:var(--g-gold);-webkit-background-clip:text;background-clip:text;color:transparent}
 .prin h3{font-size:19px;font-weight:700;margin-top:14px}
 .prin p{color:var(--muted);font-size:15px;margin-top:6px}
 
 /* cta cuoi toi */
-.end{margin:72px 0 0;background:var(--bg0);color:#fff;padding:72px 0}
+.end{margin:72px 0 0;background:radial-gradient(60% 120% at 85% 0%,rgba(247,181,0,.16),transparent 70%),radial-gradient(50% 120% at 10% 100%,rgba(41,98,255,.16),transparent 70%),linear-gradient(180deg,#0b1f3f,#0a0e17);color:#fff;padding:80px 0}
 .end .w{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:28px}
 .end h2{font-size:clamp(30px,3.6vw,48px);font-weight:800;letter-spacing:-.03em;line-height:1.1;max-width:760px}
-.end h2 span{color:var(--gold)}
 .end .acts{display:flex;flex-wrap:wrap;gap:12px}
 .end .pill{font-size:16px;padding:15px 26px}
 footer{background:var(--bg0);color:#787b86;font-size:14px;padding:0 0 40px}
@@ -173,7 +175,7 @@ footer b{color:#d1d4dc;font-weight:600}
 <section class="hero">
   <div class="w hgrid">
     <div>
-      <div class="who">Đức Xoăn · MSC Capital</div>
+      <div class="who">Duc Xoan - MSC Capital</div>
       <h1>Nhìn đúng<br><span>xu hướng lớn.</span></h1>
       <p>Góc nhìn thị trường chứng khoán mỗi ngày từ đội ngũ MSC Capital, chia sẻ trong nhóm Zalo.</p>
       <div class="acts">
@@ -183,8 +185,8 @@ footer b{color:#d1d4dc;font-weight:600}
     </div>
     <aside class="offer">
       <span class="mbs"><img src="/assets/icons/mbs-logo.png" alt="MBS"></span>
-      <h2>Mở tài khoản MBS,<br><span>tặng khóa Begin</span></h2>
-      <p>Nhập môn phân tích kỹ thuật cho người mới bắt đầu.</p>
+      <h2>Mở tài khoản<br>chứng khoán MBS,<br><span>tặng khóa học 5 buổi PTKT</span></h2>
+      <p>Do MSC Capital trực tiếp đào tạo.</p>
       <a class="pill gold" href="https://www.mbs.com.vn/mo-tai-khoan/?broker=TUUV" target="_blank" rel="noopener">Mở tài khoản online</a>
       <a class="sm" href="https://zalo.me/0869127908" target="_blank" rel="noopener">Đã mở tài khoản? Nhắn tin để nhận khóa ›</a>
     </aside>
