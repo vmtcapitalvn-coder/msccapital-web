@@ -466,7 +466,7 @@ main{padding-bottom:8px}
   function draw(){
     const V=Math.max(1,+$('cV').value||100), r=+$('cR').value/100, n=+$('cN').value, f=Math.min(1,Math.max(0,+$('cF').value||0))/100;
     $('oR').textContent=$('cR').value+'%'; $('oN').textContent=n;
-    const me=sim(V,r,n,f), one=sim(V,r,1,f), m1=sim(V,.10,1,f), m3=sim(V,.10,3,f);
+    const me=sim(V,r,n,f), one=sim(V,r,1,f), m1=sim(V,r,1,f), m3=sim(V,r,3,f);
     const c=1-(1-f)*(1-f-0.001);
     $('sY').textContent='≈ '+fmt((1-Math.pow(1-c,n))*100)+'%';
     $('sT').textContent=fmt(me.fee)+' triệu';
@@ -474,11 +474,11 @@ main{padding-bottom:8px}
     $('cMsg').innerHTML=n>1&&gap>0.05?'Sau 10 năm, giao dịch '+n+' vòng/năm để lại ít hơn <b>'+fmt(gap)+' triệu</b> so với cùng mức lãi nhưng chỉ 1 vòng/năm.':'Giao dịch càng ít vòng, phần lãi bị phí và thuế ăn mòn càng nhỏ.';
     const S=[
       {k:'me',name:'Bạn: lãi '+pr+'%, '+n+' vòng/năm',a:me.a},
-      {k:'one',name:'Cùng lãi '+pr+'%, chỉ 1 vòng/năm',a:one.a},
-      {k:'msc',name:'Lãi 10%, 1–3 nhịp/năm',a:m1.a,lo:m3.a}];
+      {k:'msc',name:'Cùng lãi '+pr+'%, 1–3 nhịp/năm',a:m1.a,lo:m3.a},
+      {k:'one',name:'Cùng lãi '+pr+'%, chỉ 1 vòng/năm',a:one.a}];
     $('cLg').innerHTML=S.map(s=>'<span><i class="'+(s.lo?'band':'')+'" style="background:'+C[s.k]+'"></i>'+s.name+'</span>').join('');
     const box=$('cCh'); box.innerHTML='';
-    const W=box.clientWidth, H=box.clientHeight, L=44, Rr=78, T=18, B=26, w=W-L-Rr, h=H-T-B;
+    const W=box.clientWidth, H=box.clientHeight, L=44, Rr=W<520?96:120, T=18, B=26, w=W-L-Rr, h=H-T-B;
     const mx=Math.max(...S.flatMap(s=>s.a));
     const base=Math.pow(10,Math.floor(Math.log10(mx/4)));
     const step=[1,2,2.5,5,10,20].map(m=>m*base).find(s=>mx/s<=5);
@@ -488,13 +488,13 @@ main{padding-bottom:8px}
       const t=el('text',{x:L-8,y:Y(v)+4,'text-anchor':'end',fill:'#8f99ad','font-size':12},svg);t.textContent=fmt(v);}
     for(let i=0;i<=10;i+=2){const t=el('text',{x:X(i),y:H-6,'text-anchor':'middle',fill:'#8f99ad','font-size':12},svg);t.textContent=W<520?(i?i+'n':'Nay'):(i?'Năm '+i:'Nay');}
     const pts=a=>a.map((v,i)=>X(i).toFixed(1)+','+Y(v).toFixed(1));
-    const ms=S[2]; el('polygon',{points:pts(ms.a).concat(pts(ms.lo).reverse()).join(' '),fill:C.msc,'fill-opacity':.28},svg);
+    const ms=S[1]; el('polygon',{points:pts(ms.a).concat(pts(ms.lo).reverse()).join(' '),fill:C.msc,'fill-opacity':.28},svg);
     const ends=[];
     S.forEach(s=>{
-      if(s.lo){[s.a,s.lo].forEach(a=>el('polyline',{points:pts(a).join(' '),fill:'none',stroke:C[s.k],'stroke-width':1.5,'stroke-linejoin':'round'},svg));}
+      if(s.lo){[s.lo].forEach(a=>el('polyline',{points:pts(a).join(' '),fill:'none',stroke:C[s.k],'stroke-width':1.5,'stroke-linejoin':'round'},svg));}
       else el('polyline',{points:pts(s.a).join(' '),fill:'none',stroke:C[s.k],'stroke-width':2.5,'stroke-linejoin':'round','stroke-dasharray':s.k==='one'?'7 4':''},svg);
-      const v10=s.lo?(s.a[10]+s.lo[10])/2:s.a[10];
-      ends.push({y:Y(v10),v:s.lo?fmt(s.lo[10])+'–'+fmt(s.a[10]):fmt(v10),c:C[s.k]});});
+      const v10=s.lo?s.lo[10]:s.a[10];
+      ends.push({y:Y(v10),v:fmt(v10)+(s.lo?' (3 nhịp)':''),c:C[s.k]});});
     ends.sort((a,b)=>a.y-b.y); for(let i=1;i<ends.length;i++)if(ends[i].y-ends[i-1].y<16)ends[i].y=ends[i-1].y+16;
     ends.forEach(e=>{el('rect',{x:X(10)+6,y:e.y-5,width:4,height:10,rx:2,fill:e.c},svg);
       const t=el('text',{x:X(10)+14,y:e.y+4,fill:'#e6e8ee','font-size':12,'font-weight':700},svg);t.textContent=e.v;});
