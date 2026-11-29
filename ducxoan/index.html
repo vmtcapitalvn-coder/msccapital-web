@@ -69,14 +69,18 @@ a:hover .thumb img{transform:scale(1.03)}
 /* chien luoc */
 .band{padding:72px 0}
 .head{display:flex;justify-content:space-between;align-items:end;gap:20px;flex-wrap:wrap;margin-bottom:28px}
-.arch{border-top:2px solid var(--navy)}
-.arch a{display:grid;grid-template-columns:120px minmax(0,1fr) 200px;gap:28px;align-items:center;padding:20px 0;border-bottom:1px solid var(--line)}
-.arch .n{font-size:40px;font-weight:600;color:var(--navy);line-height:1}
-.arch .n small{display:block;font-size:15px;color:var(--muted);font-family:"Be Vietnam Pro";font-weight:400;margin-top:4px}
-.arch .t{font-size:18px;font-weight:600;line-height:1.4}
-.arch .t span{display:block;font-weight:400;font-size:15px;color:var(--muted);margin-top:4px}
-.arch a:hover .t{color:var(--orange)}
-.arch .thumb{aspect-ratio:16/9;border-radius:3px;overflow:hidden;background:var(--paper)}
+.xm{font:inherit;font-weight:600;font-size:15px;margin-top:22px;background:none;color:#fff;border:1px solid #3a5585;padding:10px 18px;border-radius:4px;cursor:pointer}
+.xm:hover{border-color:var(--gold);color:var(--gold)}
+.xm::after{content:" ▾";color:var(--gold)}
+.xm[aria-expanded=true]::after{content:" ▴"}
+.arch{margin-top:14px;border-top:1px solid #22406f}
+.arch a{display:grid;grid-template-columns:96px minmax(0,1fr) 128px;gap:18px;align-items:center;padding:14px 0;border-bottom:1px solid #1b3663}
+.arch .n{font-size:14px;color:#8fa1bf;line-height:1.3}
+.arch .t{font-size:16px;font-weight:600;line-height:1.4;color:#fff}
+.arch .t span{display:block;font-weight:400;font-size:14px;color:#9fb0cb;margin-top:2px}
+.arch a:hover .t{color:var(--gold)}
+.arch .thumb{aspect-ratio:16/9;border-radius:3px;overflow:hidden;background:#16315e}
+.arch .all{display:inline-block;margin-top:16px;color:#fff;font-weight:600;border-bottom:2px solid var(--gold);padding:0 0 2px}
 
 
 /* bai hoc */
@@ -168,14 +172,13 @@ footer strong{color:#d9e0ec}
   .top nav a:not(.btn){display:none}
   .fgrid,.how,.jgrid{grid-template-columns:1fr;gap:36px}
   .grid{grid-template-columns:repeat(2,minmax(0,1fr))}
-  .arch a{grid-template-columns:90px minmax(0,1fr)}
-  .arch .thumb{display:none}
+  .arch a{grid-template-columns:90px minmax(0,1fr) 112px}
 }
 @media(max-width:600px){
   .grid{grid-template-columns:1fr}
   .side li a{grid-template-columns:110px minmax(0,1fr)}
-  .arch a{grid-template-columns:72px minmax(0,1fr);gap:16px}
-  .arch .n{font-size:30px}
+  .arch a{grid-template-columns:minmax(0,1fr) 96px;gap:14px}
+  .arch .n{grid-column:1/-1;margin-bottom:-8px}
   .band{padding:52px 0}
   footer .w{grid-template-columns:1fr}
 }
@@ -229,7 +232,11 @@ footer strong{color:#d9e0ec}
   <div class="w">
     <div class="dateline"><span><b>MSC Capital</b> · Phân tích kỹ thuật &amp; chiến lược theo chu kỳ</span><span id="updated">Thị trường chứng khoán Việt Nam</span></div>
     <div class="fgrid">
-      <article class="lead-v" id="lead"></article>
+      <div>
+        <article class="lead-v" id="lead"></article>
+        <button class="xm" id="more-nd" aria-expanded="false" hidden>Xem thêm nhận định</button>
+        <div class="arch" id="arch" hidden></div>
+      </div>
       <aside class="side">
         <h3>Mới trên Học Viện MSC</h3>
         <ol id="latest"></ol>
@@ -238,21 +245,6 @@ footer strong{color:#d9e0ec}
     </div>
   </div>
 </section>
-
-<section class="band" id="chien-luoc">
-  <div class="w">
-    <div class="head">
-      <div>
-        <h2>Chiến lược theo chu kỳ</h2>
-        <p class="lede">Nhận định quan trọng và kế hoạch giao dịch theo tháng, theo năm của team MSC Capital.</p>
-      </div>
-      <a class="more" href="https://www.youtube.com/@MSCcapital668" target="_blank" rel="noopener">Kênh MSC Capital</a>
-    </div>
-    <div class="arch" id="arch"></div>
-  </div>
-</section>
-
-
 
 <section class="band lessons" id="bai-hoc">
   <div class="w">
@@ -366,19 +358,21 @@ footer strong{color:#d9e0ec}
         <div class="thumb">${img(v)}</div>
         <div><div class="t">${esc(tc(v.title))}</div><div class="meta">${fmtDate(v.published)} · ${fmtViews(v.views)}</div></div></a></li>`).join('');
 
+    // cac nhan dinh truoc: an sau nut "Xem them nhan dinh"
     $('arch').innerHTML = cap.slice(1, 8).map(v => {
-      const [y, m, d] = v.published.split('-');
       const [h, sub] = split(v.title);
       return `<a href="${esc(v.url)}" ${ext}>
-        <div class="n">${m}/${y.slice(2)}<small>${d}/${m}/${y}</small></div>
+        <div class="n">${fmtDate(v.published)}</div>
         <div class="t">${esc(tc(h))}${sub ? `<span>${esc(tc(sub))}</span>` : ''}</div>
         <div class="thumb">${img(v)}</div></a>`;
-    }).join('');
+    }).join('') + `<a class="all" href="https://www.youtube.com/@MSCcapital668" ${ext}>Tất cả trên kênh MSC Capital</a>`;
+    $('more-nd').hidden = cap.length < 2;
 
     lessons = hv;
     renderLessons();
   }
 
+  $('more-nd').onclick = () => { const open = $('arch').hidden; $('arch').hidden = !open; $('more-nd').setAttribute('aria-expanded', open); $('more-nd').textContent = open ? 'Thu gọn' : 'Xem thêm nhận định'; };
   $('by-views').onclick = () => { mode = 'views'; $('by-views').setAttribute('aria-pressed', 'true'); $('by-date').setAttribute('aria-pressed', 'false'); renderLessons(); };
   $('by-date').onclick = () => { mode = 'date'; $('by-date').setAttribute('aria-pressed', 'true'); $('by-views').setAttribute('aria-pressed', 'false'); renderLessons(); };
   $('show-all').onclick = () => { all = !all; renderLessons(); if (!all) $('bai-hoc').scrollIntoView(); };
