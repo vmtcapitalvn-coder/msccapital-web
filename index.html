@@ -77,6 +77,19 @@ a:hover .thumb img{transform:scale(1.03)}
 .arch a:hover .t{color:var(--orange)}
 .arch .thumb{aspect-ratio:16/9;border-radius:3px;overflow:hidden;background:var(--paper)}
 
+/* phan tich facebook */
+.posts{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:28px;align-items:start}
+.post{display:block;border:1px solid var(--line);border-top:3px solid var(--navy);background:#fff;padding:18px 18px 16px}
+.post .by{display:flex;align-items:center;gap:10px;font-size:14px;color:var(--muted)}
+.post .by img{width:34px;height:34px;object-fit:contain;background:var(--navy);padding:3px}
+.post .by b{display:block;color:var(--ink);font-weight:600;font-size:15px;line-height:1.2}
+.post h3{font-size:24px;font-weight:600;color:var(--navy);margin-top:14px}
+.post p{color:var(--ink);font-size:15px;margin-top:6px;display:-webkit-box;-webkit-line-clamp:4;-webkit-box-orient:vertical;overflow:hidden}
+.post .pic{margin:14px -18px 0;background:var(--paper)}
+.post .pic img{width:100%;max-height:460px;object-fit:cover;object-position:top}
+.post .go{display:inline-block;margin-top:14px;font-size:15px;font-weight:600;border-bottom:2px solid var(--gold)}
+.post:hover h3,.post:hover .go{color:var(--orange)}
+
 /* bai hoc */
 .lessons{background:var(--paper)}
 .tabs{display:flex;gap:4px;background:#fff;border:1px solid var(--line);border-radius:5px;padding:4px}
@@ -121,12 +134,12 @@ footer strong{color:#d9e0ec}
 @media(max-width:900px){
   .top nav a:not(.btn){display:none}
   .fgrid,.how,.jgrid{grid-template-columns:1fr;gap:36px}
-  .grid{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .grid,.posts{grid-template-columns:repeat(2,minmax(0,1fr))}
   .arch a{grid-template-columns:90px minmax(0,1fr)}
   .arch .thumb{display:none}
 }
 @media(max-width:600px){
-  .grid{grid-template-columns:1fr}
+  .grid,.posts{grid-template-columns:1fr}
   .side li a{grid-template-columns:110px minmax(0,1fr)}
   .arch a{grid-template-columns:72px minmax(0,1fr);gap:16px}
   .arch .n{font-size:30px}
@@ -143,6 +156,7 @@ footer strong{color:#d9e0ec}
     <a href="#"><img src="assets/msc_logo.png" alt="MSC Capital — Hãy để bình minh gõ cửa bạn"></a>
     <nav>
       <a href="#chien-luoc">Chiến lược</a>
+      <a href="#phan-tich" id="nav-pt" hidden>Phân tích</a>
       <a href="#bai-hoc">Bài học</a>
       <a href="#cach-giao-dich">Cách giao dịch</a>
       <a href="#ket-noi">Khóa học &amp; kết nối</a>
@@ -175,6 +189,19 @@ footer strong{color:#d9e0ec}
       <a class="more" href="https://www.youtube.com/@MSCcapital668" target="_blank" rel="noopener">Kênh MSC Capital</a>
     </div>
     <div class="arch" id="arch"></div>
+  </div>
+</section>
+
+<section class="band" id="phan-tich" hidden style="padding-top:0">
+  <div class="w">
+    <div class="head">
+      <div>
+        <h2>Bài phân tích được quan tâm</h2>
+        <p class="lede">5 bài viết trên trang Facebook MSC Capital được nhà đầu tư tương tác nhiều nhất trong 60 ngày gần đây.</p>
+      </div>
+      <a class="more" href="https://www.facebook.com/profile.php?id=61587599242203" target="_blank" rel="noopener">Trang Facebook MSC Capital</a>
+    </div>
+    <div class="posts" id="posts"></div>
   </div>
 </section>
 
@@ -295,6 +322,17 @@ footer strong{color:#d9e0ec}
   $('by-views').onclick = () => { mode = 'views'; $('by-views').setAttribute('aria-pressed', 'true'); $('by-date').setAttribute('aria-pressed', 'false'); renderLessons(); };
   $('by-date').onclick = () => { mode = 'date'; $('by-date').setAttribute('aria-pressed', 'true'); $('by-views').setAttribute('aria-pressed', 'false'); renderLessons(); };
   $('show-all').onclick = () => { all = !all; renderLessons(); if (!all) $('bai-hoc').scrollIntoView(); };
+
+  fetch('data/posts.json', { cache: 'no-cache' }).then(r => r.ok ? r.json() : null).then(d => {
+    const ps = d?.posts || [];
+    if (!ps.length) return;
+    $('posts').innerHTML = ps.slice(0, 5).map(p => `<a class="post" href="${esc(p.url)}" ${ext}>
+        <div class="by"><img src="assets/favicon.png" alt=""><span><b>MSC Capital</b>${p.published ? fmtDate(p.published) + ' · ' : ''}Facebook</span></div>
+        <h3>${esc(p.title)}</h3>${p.excerpt ? `<p>${esc(p.excerpt)}</p>` : ''}
+        ${p.image ? `<div class="pic"><img src="${esc(p.image)}" alt="" loading="lazy" onerror="this.parentNode.remove()"></div>` : ''}
+        <span class="go">Đọc trên Facebook</span></a>`).join('');
+    $('phan-tich').hidden = false; $('nav-pt').hidden = false;
+  }).catch(() => {});
 
   fetch('data/videos.json', { cache: 'no-cache' }).then(r => r.json()).then(render).catch(() => {
     $('lead').innerHTML = '<p>Xem video mới nhất trên <a class="more" href="https://www.youtube.com/@MSCcapital668">kênh YouTube MSC Capital</a>.</p>';

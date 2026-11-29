@@ -29,11 +29,16 @@ jobs:
           python-version: "3.12"
       - name: Lay video moi tu YouTube
         run: python scripts/update_videos.py
+      - name: Lay bai phan tich Facebook (>= 50 cam xuc)
+        env:
+          FB_PAGE_TOKEN: ${{ secrets.FB_PAGE_TOKEN }}
+        run: python scripts/update_posts.py
       - name: Luu du lieu video vao repo
         run: |
           git config user.name "msc-bot"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
           git add -A data thumbs
+          git add -A fbimg 2>/dev/null || true
           if git diff --cached --quiet; then
             echo "Khong co gi moi"
           else
