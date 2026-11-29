@@ -17,7 +17,8 @@ DAYS = 60               # chi xet bai trong 60 ngay gan day
 MIN_CHARS = 200         # bai ngan hon = thong bao/video ngan, khong phai bai phan tich
 SCAN = 100              # so bai moi nhat duoc quet
 KEEP = 10               # top 10 bai nhieu luot cam xuc nhat (like + yeu thich + haha...)
-FB_PAGE = "https://www.facebook.com/profile.php?id=61587599242203"
+PAGE_ID = "61587599242203"
+FB_PAGE = f"https://www.facebook.com/profile.php?id={PAGE_ID}"
 UA = {"User-Agent": "Mozilla/5.0 (msccapital.vn post updater)"}
 VN = timezone(timedelta(hours=7))
 
@@ -107,6 +108,17 @@ def main():
     try:
         me = get_json(f"{API}/me?" + urllib.parse.urlencode({"fields": "id,name", "access_token": token}))
         check["account"] = f"{me.get('name')} ({me.get('id')})"
+        if me.get("id") != PAGE_ID:
+            # ma ca nhan -> tu doi sang ma cua Trang (can quyen pages_show_list)
+            acc = get_json(f"{API}/me/accounts?" + urllib.parse.urlencode(
+                {"fields": "id,name,access_token", "limit": 100, "access_token": token}))
+            pages = acc.get("data", [])
+            check["pages_seen"] = [f"{x.get('name')} ({x.get('id')})" for x in pages]
+            page = next((x for x in pages if x.get("id") == PAGE_ID), None)                 or next((x for x in pages if "msc" in (x.get("name") or "").lower()), None)
+            if not page:
+                raise RuntimeError("Ma ca nhan khong thay Trang MSC Capital trong me/accounts")
+            token = page["access_token"]
+            check["account"] += f" -> Trang {page.get('name')} ({page.get('id')})"
         raw = fetch_posts(token)
     except Exception as e:
         print(f"[facebook] loi: {e}", file=sys.stderr)
