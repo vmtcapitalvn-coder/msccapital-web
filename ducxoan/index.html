@@ -177,9 +177,12 @@ main{padding-bottom:8px}
 .pillars div{border-radius:16px;padding:22px;background:linear-gradient(160deg,rgba(22,32,55,.82),rgba(15,22,40,.7));border:1px solid rgba(120,140,180,.18);-webkit-backdrop-filter:blur(6px);backdrop-filter:blur(6px)}
 .pillars span{font-size:20px;font-weight:800;letter-spacing:-.01em;background:var(--g-gold);-webkit-background-clip:text;background-clip:text;color:transparent}
 .pillars p{color:#c3cad8;font-size:15px;margin-top:6px}
+.ico{display:grid;place-items:center;width:46px;height:46px;border-radius:12px;background:linear-gradient(160deg,rgba(247,181,0,.16),rgba(243,146,32,.06));border:1px solid rgba(247,181,0,.22)}
+.ico img{width:26px;height:26px}
+.pillars .ico{margin-bottom:14px}.pillars span{display:block}
+.prin.five .ico{margin-bottom:4px}
 .prin.five{grid-template-columns:repeat(5,minmax(0,1fr));gap:14px}
 .prin.five div{padding:22px}
-.prin.five b{font-size:30px}
 .prin.five h3{font-size:18px;margin-top:10px}
 @media(max-width:1000px){
   .top nav{display:none}
@@ -197,8 +200,8 @@ main{padding-bottom:8px}
   .rail{grid-auto-columns:78%}
   .arrows{display:none}
   .follow,.prin,.prin.five{grid-template-columns:1fr}
-  .prin.five div{display:grid;grid-template-columns:48px minmax(0,1fr);column-gap:8px;padding:16px 18px}
-  .prin.five b{grid-row:span 2;font-size:26px;padding-top:2px}
+  .prin.five div{display:grid;grid-template-columns:46px minmax(0,1fr);column-gap:14px;padding:16px 18px}
+  .prin.five .ico{grid-row:span 2;margin:0}
   .prin.five h3{margin-top:0}
   .prin.five p{margin-top:2px}
   .end .acts,.end .pill{width:100%}
@@ -287,21 +290,21 @@ main{padding-bottom:8px}
         <div>
         <div class="pl-t">4 trụ cột của chuyển động giá</div>
         <div class="pillars">
-          <div><span>Xu hướng</span><p>Giá đang tăng hay giảm?</p></div>
-          <div><span>Biên độ</span><p>Tăng, giảm bao nhiêu?</p></div>
-          <div><span>Sóng</span><p>Tăng, giảm như thế nào?</p></div>
-          <div><span>Thời gian</span><p>Tăng, giảm trong bao lâu?</p></div>
+          <div><i class="ico"><img src="/assets/icons/ui/xu-huong.svg" alt=""></i><span>Xu hướng</span><p>Giá đang tăng hay giảm?</p></div>
+          <div><i class="ico"><img src="/assets/icons/ui/bien-do.svg" alt=""></i><span>Biên độ</span><p>Tăng, giảm bao nhiêu?</p></div>
+          <div><i class="ico"><img src="/assets/icons/ui/song.svg" alt=""></i><span>Sóng</span><p>Tăng, giảm như thế nào?</p></div>
+          <div><i class="ico"><img src="/assets/icons/ui/thoi-gian.svg" alt=""></i><span>Thời gian</span><p>Tăng, giảm trong bao lâu?</p></div>
         </div>
         </div>
       </div>
 
       <div class="sh" style="margin-top:56px"><h2>Nguyên tắc vàng</h2></div>
       <div class="prin five">
-        <div><b>01</b><h3>Tổng quan</h3><p>Mọi chiến lược bắt đầu từ một tầm nhìn đúng về bức tranh lớn.</p></div>
-        <div><b>02</b><h3>Đồng pha</h3><p>Xu hướng các khung thời gian cùng chiều thì sức mạnh cộng hưởng.</p></div>
-        <div><b>03</b><h3>Tập trung</h3><p>Dồn nguồn lực cho xu hướng chính, hạn chế giao dịch trong pha điều chỉnh.</p></div>
-        <div><b>04</b><h3>Quy luật</h3><p>Hành động theo nguyên lý, không để tin tức nhiễu loạn dẫn dắt.</p></div>
-        <div><b>05</b><h3>Bản lĩnh</h3><p>Chấp nhận biến động ngắn hạn để đi đến hiệu quả dài hạn.</p></div>
+        <div><i class="ico"><img src="/assets/icons/ui/tong-quan.svg" alt=""></i><h3>Tổng quan</h3><p>Mọi chiến lược bắt đầu từ một tầm nhìn đúng về bức tranh lớn.</p></div>
+        <div><i class="ico"><img src="/assets/icons/ui/dong-pha.svg" alt=""></i><h3>Đồng pha</h3><p>Xu hướng các khung thời gian cùng chiều thì sức mạnh cộng hưởng.</p></div>
+        <div><i class="ico"><img src="/assets/icons/ui/tap-trung.svg" alt=""></i><h3>Tập trung</h3><p>Dồn nguồn lực cho xu hướng chính, hạn chế giao dịch trong pha điều chỉnh.</p></div>
+        <div><i class="ico"><img src="/assets/icons/ui/quy-luat.svg" alt=""></i><h3>Quy luật</h3><p>Hành động theo nguyên lý, không để tin tức nhiễu loạn dẫn dắt.</p></div>
+        <div><i class="ico"><img src="/assets/icons/ui/ban-linh.svg" alt=""></i><h3>Bản lĩnh</h3><p>Chấp nhận biến động ngắn hạn để đi đến hiệu quả dài hạn.</p></div>
       </div>
     </div>
   </section>
