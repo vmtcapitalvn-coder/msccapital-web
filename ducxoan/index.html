@@ -74,6 +74,8 @@ img{display:block;max-width:100%}
 .btn .ic{width:44px;height:44px;flex:none;border-radius:12px;background:#fff;display:grid;place-items:center}
 .btn .ic img{width:28px;height:28px;object-fit:contain}
 .btn .ic.mbs img{width:36px;height:auto}
+.btn .ic.msc{background:#0b1f3f}
+.btn .ic.msc img{width:34px;height:34px}
 .btn b{display:block;font-size:17px;font-weight:800;line-height:1.25}
 .btn small{display:block;font-size:13.5px;font-weight:500;color:#4a3a10;line-height:1.35;margin-top:2px}
 .btn::after{content:"›";margin-left:auto;font-size:26px;font-weight:500;line-height:1}
@@ -89,6 +91,8 @@ img{display:block;max-width:100%}
 .gift li{counter-increment:s;position:relative;padding:0 0 12px 36px;font-size:14.5px;color:#e3e7ef;line-height:1.45}
 .gift li::before{content:counter(s);position:absolute;left:0;top:-1px;width:24px;height:24px;border-radius:50%;display:grid;place-items:center;font-size:12px;font-weight:800;color:#14110a;background:var(--g-gold)}
 .gift li:last-child{padding-bottom:0}
+.gift li u{color:var(--gold);text-underline-offset:3px}
+html.light .gift li u{color:#c46f00}
 .gift .more{display:block;margin:0 16px 16px;padding-top:12px;border-top:1px solid var(--line);font-size:14px;font-weight:600;color:var(--gold)}
 
 /* tieu de muc */
@@ -182,15 +186,15 @@ html.light .theme .moon{display:none}@media(prefers-reduced-motion:reduce){*{tra
       <span><b>Tham gia nhóm Zalo</b><small>Nhóm chia sẻ góc nhìn về thị trường</small></span>
     </a>
     <a class="btn" href="https://www.mbs.com.vn/mo-tai-khoan/?broker=TUUV" target="_blank" rel="noopener">
-      <span class="ic mbs"><img src="/assets/icons/mbs-logo.png" alt=""></span>
-      <span><b>Mở tài khoản MBS online</b><small>Tặng khóa nhập môn Phân tích kỹ thuật 5 buổi</small></span>
+      <span class="ic msc"><img src="/assets/msc-icon.svg" alt=""></span>
+      <span><b>Tặng khóa học đầu tư của MSC</b><small>Khóa phân tích kỹ thuật MSC đào tạo, cách nhận quà ở phía dưới</small></span>
     </a>
   </nav>
 
   <details class="gift">
     <summary><svg viewBox="0 0 24 24" fill="none" stroke="#f7b500" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="8" width="18" height="5" rx="1"/><path d="M5 13v7h14v-7M12 8v12M12 8c-1.5-3-5-3.5-5-1.2C7 8 9 8 12 8zM12 8c1.5-3 5-3.5 5-1.2C17 8 15 8 12 8z"/></svg>Cách nhận khóa học tặng kèm</summary>
     <ol>
-      <li>Mở tài khoản chứng khoán MBS online qua nút ở trên</li>
+      <li><a href="https://www.mbs.com.vn/mo-tai-khoan/?broker=TUUV" target="_blank" rel="noopener">Mở tài khoản chứng khoán MBS online <u>tại đây</u></a></li>
       <li>Nhắn Zalo để xác nhận tài khoản</li>
       <li>Nhận khóa học do MSC Capital trực tiếp đào tạo</li>
     </ol>
