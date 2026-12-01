@@ -301,6 +301,17 @@ html.light .fx .grid{background-image:linear-gradient(rgba(11,31,63,.05) 1px,tra
 .vid .th img{transition:transform .6s cubic-bezier(.2,.7,.2,1)}
 .vid:hover .th img{transform:scale(1.04)}
 .vid .tag{position:absolute;top:10px;left:10px;font-size:11px;font-weight:700;letter-spacing:.06em;padding:4px 9px;border-radius:99px;background:var(--g-gold);color:#14110a}
+.vt{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-top:14px}
+.tb{display:inline-flex;padding:3px;border-radius:99px;border:1px solid var(--line);background:var(--card)}
+.tb button{font:inherit;font-size:13px;font-weight:600;color:var(--muted);background:none;border:0;padding:6px 14px;border-radius:99px;cursor:pointer;transition:background .2s,color .2s}
+.tb button.on{background:var(--g-gold);color:#14110a}
+.ar{display:flex;gap:8px}
+.ar button{width:34px;height:34px;border-radius:50%;border:1px solid var(--line);background:var(--card);color:var(--ink);font-size:20px;line-height:1;cursor:pointer;display:grid;place-items:center;padding-bottom:2px;transition:border-color .2s,transform .15s,opacity .2s}
+.ar button:hover{border-color:var(--line-h)}
+.ar button:active{transform:scale(.92)}
+.ar button:disabled{opacity:.35;cursor:default}
+.row.sw{animation:drop .35s cubic-bezier(.2,.7,.2,1)}
+html.light .tb,html.light .ar button{background:#fff;box-shadow:0 1px 4px rgba(11,31,63,.06)}
 .row{display:grid;grid-auto-flow:column;grid-auto-columns:72%;gap:12px;overflow-x:auto;scroll-snap-type:x mandatory;scroll-padding-inline:16px;margin:12px -16px 0;padding:2px 16px 8px;scrollbar-width:none}
 .row::-webkit-scrollbar{display:none}
 .vc{scroll-snap-align:start;display:flex;flex-direction:column;border:1px solid var(--line);border-radius:14px;overflow:hidden;background:var(--card);-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px);transition:border-color .2s,transform .2s}
@@ -441,11 +452,13 @@ html.light .chs .lk:hover{background:#fff8ea}
       <div class="th"></div>
       <div class="b"><h3>Đang tải video…</h3></div>
     </a>
+    <div class="vt" data-row="row-capital"><div class="tb" role="tablist"><button type="button" class="on" data-k="new">Mới nhất</button><button type="button" data-k="top">Xem nhiều</button></div><div class="ar"><button type="button" data-d="-1" aria-label="Lùi">‹</button><button type="button" data-d="1" aria-label="Tiếp">›</button></div></div>
     <div class="row" id="row-capital"></div>
   </section>
 
   <section class="vs rv" aria-label="Video Học Viện MSC">
     <div class="h"><h2>Bài học · Học Viện MSC</h2><a href="https://www.youtube.com/@H%E1%BB%8DcVi%E1%BB%87nMSC" target="_blank" rel="noopener">Xem tất cả ›</a></div>
+    <div class="vt" data-row="row-hocvien"><div class="tb" role="tablist"><button type="button" class="on" data-k="new">Mới nhất</button><button type="button" data-k="top">Xem nhiều</button></div><div class="ar"><button type="button" data-d="-1" aria-label="Lùi">‹</button><button type="button" data-d="1" aria-label="Tiếp">›</button></div></div>
     <div class="row" id="row-hocvien"></div>
   </section>
 
@@ -487,8 +500,22 @@ html.light .chs .lk:hover{background:#fff8ea}
         <div class="b"><h3>${esc(tc(h))}</h3><p class="m">${rest.length ? esc(tc(rest.join(' · '))) + ' · ' : ''}${fmtDate(v.published)}</p></div>`;
     } else el.remove();
     const rc = document.getElementById('row-capital'), rh = document.getElementById('row-hocvien');
-    rc.innerHTML = cap.slice(1, 9).map(card).join(''); if (!rc.innerHTML) rc.remove();
-    rh.innerHTML = hv.slice(0, 8).map(card).join(''); if (!rh.innerHTML) rh.closest('section').remove();
+    const byViews = a => [...a].sort((x, y) => (y.views || 0) - (x.views || 0)).slice(0, 8);
+    const lists = { 'row-capital': { new: cap.slice(1, 9), top: byViews(cap) }, 'row-hocvien': { new: hv.slice(0, 8), top: byViews(hv) } };
+    if (!cap.length) rc.closest('section').querySelector('.vt')?.remove();
+    if (!hv.length) { rh.closest('section').remove(); delete lists['row-hocvien']; }
+    document.querySelectorAll('.vt').forEach(t => {
+      const row = document.getElementById(t.dataset.row), L = lists[t.dataset.row];
+      if (!row || !L) return;
+      const [prev, next] = t.querySelectorAll('.ar button');
+      const upd = () => { prev.disabled = row.scrollLeft < 8; next.disabled = row.scrollLeft + row.clientWidth > row.scrollWidth - 8; };
+      const show = k => { row.innerHTML = L[k].map(card).join(''); row.scrollLeft = 0; row.classList.remove('sw'); void row.offsetWidth; row.classList.add('sw'); upd();
+        t.querySelectorAll('.tb button').forEach(b => { b.classList.toggle('on', b.dataset.k === k); b.setAttribute('aria-selected', b.dataset.k === k); }); };
+      t.querySelectorAll('.tb button').forEach(b => b.onclick = () => show(b.dataset.k));
+      t.querySelectorAll('.ar button').forEach(b => b.onclick = () => { const c = row.querySelector('.vc'); row.scrollBy({ left: +b.dataset.d * (c ? c.offsetWidth + 12 : row.clientWidth * .8), behavior: 'smooth' }); });
+      row.addEventListener('scroll', upd, { passive: true });
+      show('new');
+    });
   }).catch(() => { el.remove(); });
 }
 </script>
