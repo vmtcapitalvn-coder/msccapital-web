@@ -170,15 +170,17 @@ html.light .theme .moon{display:none}@media(prefers-reduced-motion:reduce){*{tra
 /* ve MSC Capital: kieu bien tap (02/12) */
 .mab{margin-top:40px;border:1px solid var(--line);border-radius:20px;background:var(--card);-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px);overflow:hidden}
 .m-hero{position:relative;padding:28px 22px 22px;background:radial-gradient(120% 80% at 100% 0%,rgba(247,181,0,.16),transparent 60%)}
+.m-logo{display:block;height:34px;width:auto;margin-bottom:16px}
 .m-k{font-size:11.5px;font-weight:700;letter-spacing:.18em;text-transform:uppercase;color:var(--gold)}
 .m-hero h2{margin-top:10px;font-size:28px;line-height:1.12;font-weight:800;letter-spacing:-.02em;color:var(--ink)}
 .m-hero h2 em{font-style:normal;background:linear-gradient(90deg,#ffd54a,#f39220,#ffd54a);background-size:200% 100%;-webkit-background-clip:text;background-clip:text;color:transparent}
 .m-hero.in h2 em{animation:m-sh 2.4s ease .3s 1 both}
 @keyframes m-sh{from{background-position:100% 0}to{background-position:0 0}}
 .m-hero p{margin-top:12px;font-size:14.5px;line-height:1.6;color:var(--muted)}
-.m-st{display:grid;grid-template-columns:repeat(3,1fr);margin-top:20px;border-top:1px solid var(--line);padding-top:16px}
-.m-st div{padding:0 10px}.m-st div:first-child{padding-left:0}
-.m-st div+div{border-left:1px solid var(--line)}
+.m-st{display:grid;grid-template-columns:1fr 1fr;margin-top:20px;border-top:1px solid var(--line)}
+.m-st div{padding:14px 0 12px}
+.m-st div:nth-child(even){padding-left:16px;border-left:1px solid var(--line)}
+.m-st div:nth-child(n+3){border-top:1px solid var(--line)}
 .m-st b{display:block;font-size:26px;font-weight:800;letter-spacing:-.02em;color:var(--ink);font-variant-numeric:tabular-nums}
 .m-st small{display:block;margin-top:2px;font-size:11.5px;line-height:1.35;color:var(--muted)}
 .m-sec{padding:20px 22px;border-top:1px solid var(--line)}
@@ -265,6 +267,7 @@ html.light .mab{box-shadow:0 2px 14px rgba(11,31,63,.06)}
 
   <section class="mab" aria-label="Về MSC Capital">
     <div class="m-hero rv">
+      <img class="m-logo" src="/assets/msc_logo_mark.png" alt="MSC Capital">
       <span class="m-k">MSUNFLOWER Capital</span>
       <h2>Hãy để bình minh<br><em>gõ cửa bạn.</em></h2>
       <p>MSC Capital định hướng phương pháp đầu tư theo hệ thống, lan tỏa kiến thức tài chính thực chiến và đồng hành cùng nhà đầu tư trên con đường hiệu quả bền vững, dài hạn.</p>
@@ -272,6 +275,7 @@ html.light .mab{box-shadow:0 2px 14px rgba(11,31,63,.06)}
         <div><b data-n="9">0</b><small>năm giao dịch<br>thực chiến</small></div>
         <div><b data-n="5">0</b><small>năm đào tạo<br>phân tích kỹ thuật</small></div>
         <div><b data-n="300" data-s="+">0</b><small>học viên trong<br>và ngoài nước</small></div>
+        <div><b data-n="2000" data-s="+">0</b><small>khách hàng đầu tư<br>chứng khoán</small></div>
       </div>
     </div>
 
