@@ -331,6 +331,38 @@ html.light .chs{box-shadow:0 2px 10px rgba(11,31,63,.05)}
 html.light .stk img{box-shadow:0 0 0 2px #fff,0 3px 8px rgba(11,31,63,.18)}
 html.light .chs .lk:hover{background:#fff8ea}
 @media(prefers-reduced-motion:reduce){.fx i,.av::before,.av::after,.btn::before,.spark *{animation:none!important}.spark .sl{stroke-dashoffset:0}.spark .sa,.spark .sd{opacity:1}}
+
+/* ===== MAN HINH NGANG (>=1024px): 2 cot, cot trai dinh ===== */
+@media(min-width:1024px){
+  .wrap{max-width:1240px;display:grid;grid-template-columns:400px minmax(0,1fr);gap:56px;padding:56px 40px 48px;align-items:start}
+  .side{position:sticky;top:var(--st,32px)}
+  .tip{display:none}
+  .cta{margin-top:22px}
+  .mainc>.mab{margin-top:0}
+  /* ve MSC: 2 cot ben trong */
+  .mab{display:grid;grid-template-columns:1fr 1fr}
+  .m-hero{grid-column:1/-1;display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);column-gap:40px;padding:36px 36px 30px}
+  .m-hero>.m-logo,.m-hero>.m-k,.m-hero>h2,.m-hero>p{grid-column:1}
+  .m-hero h2{font-size:36px}
+  .m-hero .m-st{grid-column:2;grid-row:1/span 4;align-self:center;margin-top:0;border-top:0;border-left:1px solid var(--line);padding-left:32px}
+  .m-st b{font-size:34px}
+  .m-sec{padding:26px 36px}
+  .m-sec:nth-child(3),.m-sec:nth-child(6){border-left:1px solid var(--line)}
+  .m-sec:nth-child(4){grid-column:1/-1}
+  .m-sec:nth-child(4)>p{max-width:760px}
+  .m-pl{max-width:640px}
+  /* video */
+  .vs{margin-top:16px}
+  .vid{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,1fr)}
+  .vid .th{aspect-ratio:16/9}
+  .vid .b{display:flex;flex-direction:column;justify-content:center;padding:24px 28px}
+  .vid h3{font-size:21px;line-height:1.35}
+  .vid .m{font-size:14px;margin-top:10px}
+  .row{grid-auto-columns:calc((100% - 24px)/3);margin:12px 0 0;padding:2px 0 8px;scroll-padding-inline:0}
+  footer{text-align:left;display:grid;grid-template-columns:auto 1fr;column-gap:24px;align-items:start;padding-top:24px;border-top:1px solid var(--line)}
+  footer img{margin:0;grid-row:1/span 2}
+}
+@media(min-width:1024px) and (max-width:1180px){.wrap{grid-template-columns:360px minmax(0,1fr);gap:40px}.m-hero h2{font-size:29px}.m-hero{column-gap:28px}.row{grid-auto-columns:calc((100% - 12px)/2)}}
 </style>
 </head>
 <body>
@@ -340,6 +372,7 @@ html.light .chs .lk:hover{background:#fff8ea}
 </button>
 <div class="fx" aria-hidden="true"><i class="o1"></i><i class="o2"></i><i class="o3"></i><span class="grid"></span></div>
 <main class="wrap">
+<aside class="side" id="side">
 
   <header class="pro">
     <svg class="spark" viewBox="0 0 480 160" preserveAspectRatio="none" aria-hidden="true"><defs><linearGradient id="sp" x1="0" x2="1"><stop offset="0" stop-color="#f7b500" stop-opacity="0"/><stop offset=".55" stop-color="#f7b500" stop-opacity=".55"/><stop offset="1" stop-color="#ffd54a"/></linearGradient><linearGradient id="spf" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#f7b500" stop-opacity=".16"/><stop offset="1" stop-color="#f7b500" stop-opacity="0"/></linearGradient></defs><path class="sa" d="M0 132 L40 120 L72 126 L104 104 L140 112 L176 86 L212 94 L248 70 L288 80 L324 54 L360 62 L400 36 L440 44 L480 18 L480 160 L0 160Z" fill="url(#spf)"/><path class="sl" d="M0 132 L40 120 L72 126 L104 104 L140 112 L176 86 L212 94 L248 70 L288 80 L324 54 L360 62 L400 36 L440 44 L480 18" fill="none" stroke="url(#sp)" stroke-width="2" pathLength="1"/><circle class="sd" cx="480" cy="18" r="4" fill="#ffd54a"/></svg>
@@ -394,6 +427,8 @@ html.light .chs .lk:hover{background:#fff8ea}
       <a class="lk" href="https://www.youtube.com/@H%E1%BB%8DcVi%E1%BB%87nMSC" target="_blank" rel="noopener"><img src="/assets/icons/tron-youtube.png" alt=""><span><b>YouTube Học Viện MSC</b><small>Bài học thị trường</small></span></a>
     </div>
   </details>
+</aside>
+<div class="mainc">
 
   <section class="mab" aria-label="Về MSC Capital">
     <div class="m-hero rv">
@@ -473,6 +508,7 @@ html.light .chs .lk:hover{background:#fff8ea}
     <p>Nội dung trên trang và các kênh của MSC Capital chỉ nhằm mục đích tham khảo và giáo dục, không phải lời khuyên hay khuyến nghị mua bán chứng khoán. Đầu tư chứng khoán có rủi ro; nhà đầu tư tự chịu trách nhiệm với quyết định của mình.</p>
     <p>© 2026 MSC Capital · msccapital.vn</p>
   </footer>
+</div>
 </main>
 
 <script>
@@ -539,6 +575,14 @@ html.light .chs .lk:hover{background:#fff8ea}
 (function(){
   document.querySelectorAll('.gift,.chs,.mab,.vid').forEach(e=>e.classList.add('glow'));
   document.addEventListener('pointermove',e=>{const t=e.target.closest&&e.target.closest('.glow');if(!t)return;const r=t.getBoundingClientRect();t.style.setProperty('--mx',(e.clientX-r.left)+'px');t.style.setProperty('--my',(e.clientY-r.top)+'px');},{passive:true});
+})();
+</script>
+<script>
+/* cot trai: neu cao hon man hinh thi dinh o day, khong bi cat */
+(function(){
+  const sd=document.getElementById('side'); if(!sd) return;
+  const f=()=>{const h=sd.offsetHeight,v=innerHeight;sd.parentElement.style.setProperty('--st',(h+64>v?v-h-32:32)+'px');sd.style.setProperty('--st',(h+64>v?v-h-32:32)+'px');};
+  addEventListener('resize',f);addEventListener('load',f);document.querySelectorAll('details').forEach(d=>d.addEventListener('toggle',f));f();
 })();
 </script>
 </body>
