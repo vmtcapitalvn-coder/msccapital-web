@@ -2,11 +2,12 @@
 <html lang="vi">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Đức Xoăn · MSC Capital</title>
-<meta name="description" content="Đức Xoăn – MSC Capital: góc nhìn thị trường chứng khoán mỗi ngày trong nhóm Zalo. Mở tài khoản chứng khoán MBS, tặng khóa học 5 buổi PTKT do MSC Capital trực tiếp đào tạo.">
+<meta name="description" content="Đức Xoăn – MSC Capital: góc nhìn thị trường chứng khoán trong nhóm Zalo. Mở tài khoản chứng khoán MBS online, tặng khóa học nhập môn PTKT 5 buổi do MSC Capital trực tiếp đào tạo.">
+<meta name="theme-color" content="#0a0e17">
 <meta property="og:title" content="Đức Xoăn · MSC Capital">
-<meta property="og:description" content="Góc nhìn thị trường chứng khoán mỗi ngày từ đội ngũ MSC Capital.">
+<meta property="og:description" content="Góc nhìn về thị trường và cổ phiếu trong mỗi chu kỳ.">
 <meta property="og:image" content="https://msccapital.vn/assets/share.png">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
@@ -16,501 +17,219 @@
 <link rel="apple-touch-icon" href="/assets/apple-touch-icon.png">
 <link rel="icon" type="image/svg+xml" href="/assets/favicon.svg">
 <link rel="icon" type="image/png" href="/assets/favicon.png">
+<script>/* giao dien sang/toi: mac dinh TOI, nho lua chon cua nguoi xem */
+{let t=null;try{t=localStorage.getItem('theme')}catch(e){}if(t==='light')document.documentElement.classList.add('light');}</script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700;800&display=swap" rel="stylesheet">
 <style>
-/* TRANG ĐỨC XOĂN — phong cách tham khảo TradingView (người dùng chốt 29/11/2026):
-   - đầu trang tối, tít rất to, nút bo tròn, thẻ ưu đãi viền mảnh trên nền tối
-   - thân trang trắng: tiêu đề mục đậm có dấu "›", hàng thẻ trượt ngang có nút mũi tên tròn,
-     tab dạng viên thuốc, thẻ bo 16px viền xám nhạt, danh sách có logo tròn
-   - giữ màu MSC: navy + vàng logo. Toàn bộ Be Vietnam Pro. */
-:root{--g-gold:linear-gradient(135deg,#ffd54a 0%,#f7b500 45%,#f39220 100%);--g-gold-h:linear-gradient(135deg,#ffe07a 0%,#ffc21a 45%,#f7a23a 100%);--bg0:#0a0e17;--bg1:#121826;--navy:#0b1f3f;--gold:#f7b500;--ink:#131722;--muted:#6a7180;--line:#e0e3eb;--soft:#f0f3fa}
+/* TRANG LINK BIO ĐỨC XOĂN (thiết kế lại 01/12/2026):
+   1 cột hẹp, ưu tiên điện thoại. Thứ tự: hồ sơ → 2 nút chính ngang nhau (nhóm Zalo · mở TK MBS)
+   → nhận định mới nhất → các kênh → miễn trừ trách nhiệm. */
+:root{
+  --bg:#0a0e17;--card:rgba(20,28,46,.72);--card-h:rgba(28,38,62,.85);--line:rgba(130,150,190,.16);--line-h:rgba(247,181,0,.45);
+  --ink:#f3f5f9;--muted:#8f99ad;--gold:#f7b500;
+  --g-gold:linear-gradient(135deg,#ffd54a 0%,#f7b500 45%,#f39220 100%);
+}
 *{box-sizing:border-box;margin:0;padding:0;min-width:0}
-html{scroll-behavior:smooth;scroll-padding-top:72px}
-body{font:16px/1.6 "Be Vietnam Pro",system-ui,sans-serif;color:var(--ink);background:#fff;overflow-x:clip;-webkit-font-smoothing:antialiased}
+html{background:var(--bg)}
+body{
+  font:16px/1.55 "Be Vietnam Pro",system-ui,sans-serif;color:var(--ink);-webkit-font-smoothing:antialiased;min-height:100vh;
+  background:
+    url(/assets/bg/dark-lines.svg) center -30px/max(100%,1000px) auto no-repeat,
+    radial-gradient(700px 520px at 0% 0%,rgba(41,98,255,.22),transparent 70%),
+    radial-gradient(640px 520px at 100% 6%,rgba(247,181,0,.12),transparent 70%),
+    radial-gradient(800px 600px at 50% 100%,rgba(41,98,255,.14),transparent 70%),
+    linear-gradient(180deg,#0c1a36 0,#0a0e17 520px,#0a0e17 100%);
+}
 a{color:inherit;text-decoration:none}
 img{display:block;max-width:100%}
-button{font:inherit;cursor:pointer}
-.w{max-width:1280px;margin:0 auto;padding:0 max(3vw,16px)}
-.lg{width:22px;height:22px;flex:none;border-radius:6px;object-fit:contain}
-.pill{display:inline-flex;align-items:center;justify-content:center;gap:10px;font-weight:600;border-radius:999px;white-space:nowrap;transition:background .15s,border-color .15s}
-.pill.gold{background:var(--g-gold);color:#111;box-shadow:0 6px 20px rgba(247,160,0,.25)}.pill.gold:hover{background:var(--g-gold-h)}
-.pill.dark{background:linear-gradient(135deg,#1c2436,#0b1f3f);color:#fff}.pill.dark:hover{background:linear-gradient(135deg,#27324a,#13306a)}
-.pill.ghost{border:1px solid rgba(255,255,255,.22);color:#fff;background:linear-gradient(180deg,rgba(255,255,255,.08),rgba(255,255,255,.02))}.pill.ghost:hover{border-color:#fff}
+.wrap{max-width:480px;margin:0 auto;padding:48px 16px 40px}
 
-/* header */
-.top{background:rgba(10,14,23,.72);-webkit-backdrop-filter:blur(12px);backdrop-filter:blur(12px);position:sticky;top:0;z-index:20;border-bottom:1px solid rgba(255,255,255,.06)}
-.top .w{display:flex;align-items:center;gap:28px;height:64px}
-.top .logo img{height:32px}
-.top nav{display:flex;gap:4px;margin-left:12px}
-.top nav a{color:#d1d4dc;font-size:15px;font-weight:500;padding:8px 14px;border-radius:999px}
-.top nav a:hover{background:#1e2433;color:#fff}
+/* ho so */
+.pro{text-align:center}
+.av{width:96px;height:96px;margin:0 auto;border-radius:50%;padding:3px;background:var(--g-gold);box-shadow:0 10px 36px rgba(247,160,0,.22)}
+.av span{display:grid;place-items:center;width:100%;height:100%;border-radius:50%;background:#0b1f3f}
+.av img{width:64%}
+/* anh dai dien that (assets/ducxoan-avatar.jpg): anh co san vong tron rieng -> phong to nhe de vong cua anh lap day khung */
+.av.photo{width:128px;height:128px}
+.av.photo span{overflow:hidden}
+.av.photo img{width:100%;height:100%;object-fit:cover;transform:scale(1.2)}
+.pro h1{font-size:24px;font-weight:800;letter-spacing:-.02em;margin-top:16px}
+.pro .org{display:inline-block;margin-top:2px;font-size:14px;font-weight:600;color:var(--gold)}
+.pro p{color:#b4bccb;font-size:15px;margin:12px auto 0;max-width:360px}
 
-/* hero toi */
-.hero{background:url(/assets/bg/chart-lines.svg) center/cover no-repeat;color:#fff;padding:88px 0 96px;position:relative;overflow:hidden}
-.hgrid{position:relative;z-index:1;display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,.85fr);gap:64px;align-items:center}
-.hero .who{font-size:16px;font-weight:600;color:var(--gold)}
-.hero h1{font-size:clamp(44px,6vw,84px);font-weight:800;line-height:1.03;letter-spacing:-.035em;margin-top:18px}
-.hero h1 span,.offer h2 span,.end h2 span{background:var(--g-gold);-webkit-background-clip:text;background-clip:text;color:transparent}
-.hero p{font-size:19px;color:#b2b5be;margin-top:22px;max-width:520px}
-.hero .acts{display:flex;flex-wrap:wrap;gap:12px;margin-top:36px}
-.hero .acts .pill{font-size:16px;padding:15px 26px}.ls{display:none}
-.offer{position:relative;background:linear-gradient(160deg,rgba(255,255,255,.08),rgba(255,255,255,.02));border-radius:20px;padding:30px;backdrop-filter:blur(8px)}
-.offer::before{content:"";position:absolute;inset:0;border-radius:20px;padding:1px;background:linear-gradient(140deg,rgba(247,181,0,.7),rgba(255,255,255,.08) 40%,rgba(41,98,255,.5));-webkit-mask:linear-gradient(#000 0 0) content-box,linear-gradient(#000 0 0);-webkit-mask-composite:xor;mask-composite:exclude;pointer-events:none}
-.offer .gift{display:flex;align-items:center;gap:10px;color:var(--gold);font-size:13px;font-weight:700;letter-spacing:.08em;text-transform:uppercase}
-.offer .gift i{display:grid;place-items:center;width:40px;height:40px;border-radius:12px;background:rgba(247,181,0,.14);border:1px solid rgba(247,181,0,.35)}
-.offer .gift svg{width:22px;height:22px}
-.offer h2{font-size:clamp(26px,2.3vw,32px);font-weight:800;letter-spacing:-.02em;line-height:1.12;margin-top:16px}
-.offer .by{color:#b2b5be;margin-top:12px;font-size:15px;display:flex;flex-wrap:wrap;align-items:center;gap:8px 10px}.offer .by span{white-space:nowrap}.offer .by em{font-style:normal;font-weight:700;color:#fff;background:rgba(247,181,0,.16);border:1px solid rgba(247,181,0,.35);border-radius:999px;padding:3px 10px;}
-.offer .how{margin-top:22px;padding-top:18px;border-top:1px solid rgba(255,255,255,.1)}
-.offer .how b{display:block;font-size:13px;color:#8f99ad;font-weight:600;letter-spacing:.06em;text-transform:uppercase}
-.offer ol{list-style:none;margin:12px 0 0;padding:0;counter-reset:st}
-.offer ol li{counter-increment:st;position:relative;padding:0 0 14px 40px;color:#e6e8ee;font-size:15px;line-height:1.4}
-.offer ol li:last-child{padding-bottom:0}
-.offer ol li::before{content:counter(st);position:absolute;left:0;top:-2px;width:26px;height:26px;border-radius:50%;display:grid;place-items:center;font-size:13px;font-weight:800;color:#0a0e17;background:var(--g-gold)}
-.offer ol li:not(:last-child)::after{content:"";position:absolute;left:12.5px;top:26px;bottom:2px;width:1px;background:rgba(247,181,0,.35)}
-.offer ol li small{display:block;color:#8f99ad;font-size:13px;margin-top:2px}
-.offer .gift .mbs{margin-left:auto;display:inline-flex;background:#fff;border-radius:8px;padding:6px 10px}
-.offer .gift .mbs img{height:18px}
-.offer .pill{width:100%;margin-top:20px;padding:14px}
-.offer .sm{display:block;text-align:center;margin-top:12px;color:#d1d4dc;font-size:14px}
-.offer .sm:hover{color:var(--gold)}
+/* 2 nut chinh ngang nhau */
+.cta{display:grid;gap:12px;margin-top:28px}
+.btn{display:flex;align-items:center;gap:14px;padding:14px 18px;border-radius:16px;background:var(--g-gold);color:#14110a;box-shadow:0 8px 24px rgba(247,160,0,.18);transition:transform .15s,box-shadow .15s}
+.btn:hover{transform:translateY(-1px);box-shadow:0 12px 30px rgba(247,160,0,.28)}
+.btn .ic{width:44px;height:44px;flex:none;border-radius:12px;background:#fff;display:grid;place-items:center}
+.btn .ic img{width:28px;height:28px;object-fit:contain}
+.btn .ic.mbs img{width:36px;height:auto}
+.btn b{display:block;font-size:17px;font-weight:800;line-height:1.25}
+.btn small{display:block;font-size:13.5px;font-weight:500;color:#4a3a10;line-height:1.35;margin-top:2px}
+.btn::after{content:"›";margin-left:auto;font-size:26px;font-weight:500;line-height:1}
 
-/* than trang */
-.sec{padding:56px 0 8px}
-.sh{display:flex;align-items:center;justify-content:space-between;gap:16px;margin-bottom:20px}
-.sh h2{font-size:clamp(24px,2.4vw,32px);font-weight:800;letter-spacing:-.02em}
-.sh h2 a{display:inline-flex;align-items:center;gap:6px}
-.sh h2 a::after{content:"›";font-weight:500;transition:transform .15s}
-.sh h2 a:hover::after{transform:translateX(4px)}
-.arrows{display:flex;gap:8px}
-.arrows button{width:40px;height:40px;border-radius:50%;border:1px solid var(--line);background:#fff;font-size:18px;color:var(--ink)}
-.arrows button:hover{background:var(--soft)}
-.tabs{display:flex;gap:8px;margin-bottom:20px}
-.tabs button{border:0;background:var(--soft);color:var(--ink);font-size:14px;font-weight:600;padding:8px 16px;border-radius:999px}
-.tabs button[aria-pressed=true]{background:linear-gradient(135deg,#1c2436,#0b1f3f);color:#fff}
+/* cach nhan qua (thu gon) */
+.gift{margin-top:12px;border:1px solid var(--line);border-radius:14px;background:var(--card);-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px)}
+.gift summary{list-style:none;cursor:pointer;display:flex;align-items:center;gap:10px;padding:12px 16px;font-size:14px;font-weight:600;color:#d6dbe6}
+.gift summary::-webkit-details-marker{display:none}
+.gift summary svg{width:18px;height:18px;flex:none}
+.gift summary::after{content:"+";margin-left:auto;font-size:20px;font-weight:500;color:var(--muted);line-height:1}
+.gift[open] summary::after{content:"–"}
+.gift ol{list-style:none;counter-reset:s;padding:2px 16px 16px}
+.gift li{counter-increment:s;position:relative;padding:0 0 12px 36px;font-size:14.5px;color:#e3e7ef;line-height:1.45}
+.gift li::before{content:counter(s);position:absolute;left:0;top:-1px;width:24px;height:24px;border-radius:50%;display:grid;place-items:center;font-size:12px;font-weight:800;color:#14110a;background:var(--g-gold)}
+.gift li:last-child{padding-bottom:0}
+.gift .more{display:block;margin:0 16px 16px;padding-top:12px;border-top:1px solid var(--line);font-size:14px;font-weight:600;color:var(--gold)}
 
-/* nhan dinh moi nhat (lon) */
-.lead{display:grid;grid-template-columns:minmax(0,1.5fr) minmax(0,1fr);gap:0;border:1px solid var(--line);border-radius:16px;overflow:hidden}
-.lead .thumb{aspect-ratio:16/9;position:relative;background:var(--soft)}
-.lead .info{padding:32px;display:flex;flex-direction:column;justify-content:center}
-.tag{display:inline-flex;align-items:center;gap:6px;font-size:13px;font-weight:700;color:#0b6b3a;background:#e3f6eb;padding:4px 10px;border-radius:999px;width:max-content}
-.lead h3{font-size:clamp(24px,2.4vw,32px);font-weight:800;line-height:1.2;letter-spacing:-.02em;margin-top:14px}
-.lead p{color:var(--muted);margin-top:10px}
-.lead .pill{margin-top:22px;padding:12px 22px;width:max-content}
-.thumb img{width:100%;height:100%;object-fit:cover}
-.play{position:absolute;left:16px;bottom:16px;width:52px;height:52px;border-radius:50%;background:rgba(19,23,34,.85);display:grid;place-items:center}
-.play::after{content:"";border-left:14px solid #fff;border-top:9px solid transparent;border-bottom:9px solid transparent;margin-left:4px}
+/* tieu de muc */
+.h{display:flex;align-items:baseline;justify-content:space-between;margin:36px 0 12px}
+.h h2{font-size:13px;font-weight:700;color:var(--muted);letter-spacing:.02em}
+.h a{font-size:13px;font-weight:600;color:var(--gold)}
 
-/* hang the truot ngang */
-.rail{display:grid;grid-auto-flow:column;grid-auto-columns:calc((100% - 3*20px)/4);gap:20px;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none;padding-bottom:4px}
-.rail::-webkit-scrollbar{display:none}
-.card{scroll-snap-align:start;border:1px solid var(--line);border-radius:16px;overflow:hidden;background:#fff;display:flex;flex-direction:column;transition:box-shadow .2s}
-.card:hover{box-shadow:0 6px 24px rgba(19,23,34,.10)}
-.card .thumb{aspect-ratio:16/9;position:relative;background:var(--soft)}
-.card .b{padding:14px 16px 16px;display:flex;flex-direction:column;flex:1}
-.card h3{font-size:16px;font-weight:700;line-height:1.4;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
-.card .sub{font-size:13px;line-height:1.45;color:#8f99ad;margin-top:4px;display:-webkit-box;-webkit-line-clamp:1;-webkit-box-orient:vertical;overflow:hidden}
-.card .m{display:flex;justify-content:space-between;gap:8px;margin-top:auto;padding-top:12px;font-size:13px;color:var(--muted)}
-.rank{position:absolute;top:10px;left:10px;background:var(--g-gold);color:#111;font-size:12px;font-weight:700;padding:3px 9px;border-radius:999px}
-.all{display:inline-flex;align-items:center;gap:6px;margin-top:18px;font-weight:600;font-size:15px;color:#2962ff}
-.all::after{content:"›"}
-.all:hover{text-decoration:underline}
+/* video moi nhat */
+.vid{display:block;border:1px solid var(--line);border-radius:16px;overflow:hidden;background:var(--card);-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px);transition:border-color .15s}
+.vid:hover{border-color:var(--line-h)}
+.vid .th{position:relative;aspect-ratio:16/9;background:#141c2e}
+.vid .th img{width:100%;height:100%;object-fit:cover}
+.vid .pl{position:absolute;left:12px;bottom:12px;width:44px;height:44px;border-radius:50%;background:rgba(10,14,23,.78);display:grid;place-items:center}
+.vid .pl::after{content:"";border-left:13px solid #fff;border-top:8px solid transparent;border-bottom:8px solid transparent;margin-left:3px}
+.vid .b{padding:14px 16px 16px}
+.vid h3{font-size:16px;font-weight:700;line-height:1.4}
+.vid .m{font-size:13px;color:var(--muted);margin-top:6px}
+.vid.sk .th{animation:pulse 1.4s ease-in-out infinite}
+@keyframes pulse{50%{opacity:.55}}
 
-/* theo doi: danh sach logo tron kieu bang ma */
-.follow{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:0 40px}
-.follow a{display:flex;align-items:center;gap:14px;padding:14px 0;border-bottom:1px solid var(--line)}
-.follow .ic{width:40px;height:40px;border-radius:50%;background:var(--soft);display:grid;place-items:center;flex:none}
-.follow .ic img{width:24px;height:24px;border-radius:6px}
-.follow b{display:block;font-size:15px;font-weight:600}
-.follow small{color:var(--muted);font-size:13px}
-.follow a::after{content:"›";margin-left:auto;color:var(--muted);font-size:20px}
-.follow a:hover b{color:#2962ff}
+/* danh sach kenh */
+.links{display:grid;gap:10px}
+.lk{display:flex;align-items:center;gap:14px;padding:12px 16px;border:1px solid var(--line);border-radius:14px;background:var(--card);-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px);transition:border-color .15s,background .15s}
+.lk:hover{border-color:var(--line-h);background:var(--card-h)}
+.lk .ic{width:36px;height:36px;flex:none;border-radius:10px;background:#fff;display:grid;place-items:center}
+.lk .ic img{width:22px;height:22px;object-fit:contain}
+.lk b{display:block;font-size:15px;font-weight:600;line-height:1.3}
+.lk small{display:block;font-size:13px;color:var(--muted)}
+.lk::after{content:"›";margin-left:auto;color:var(--muted);font-size:22px;line-height:1}
 
-/* nguyen tac */
-.prin{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px}
-.prin div{background:linear-gradient(160deg,#f5f7fc,#eef2fa);border-radius:16px;padding:28px}
-.prin b{font-size:40px;font-weight:800;letter-spacing:-.03em;line-height:1;background:var(--g-gold);-webkit-background-clip:text;background-clip:text;color:transparent}
-.prin h3{font-size:19px;font-weight:700;margin-top:14px}
-.prin p{color:var(--muted);font-size:15px;margin-top:6px}
+/* chan trang */
+footer{margin-top:40px;text-align:center;color:#6f788a;font-size:12.5px;line-height:1.6}
+footer img{height:26px;margin:0 auto 14px;opacity:.9}
+footer p+p{margin-top:8px}
 
-/* cta cuoi toi */
-.end{margin:72px 0 0;color:#fff;padding:80px 0}
-.end .w{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:28px}
-.end h2{font-size:clamp(30px,3.6vw,48px);font-weight:800;letter-spacing:-.03em;line-height:1.1;max-width:760px}
-.end .acts{display:flex;flex-wrap:wrap;gap:12px}
-.end .pill{font-size:16px;padding:15px 26px}
-footer{color:#787b86;font-size:14px;padding:32px 0 40px}
-footer .w{display:grid;grid-template-columns:auto minmax(0,1fr);gap:36px;align-items:start;border-top:1px solid rgba(255,255,255,.07);padding-top:32px}
-footer img{height:30px;display:block}.fbrand small{display:block;margin-top:8px;font-size:12px;letter-spacing:.06em;text-transform:uppercase;color:#a88a3a}
-footer b{color:#d1d4dc;font-weight:600}
+@media(min-width:720px){.wrap{padding-top:72px}}
 
+/* ===== GIAO DIEN SANG (nut chuyen sang/toi, mac dinh TOI) ===== */
+html.light{--bg:#f4f5f7;--card:rgba(255,255,255,.86);--card-h:#fff;--line:#e0e3e9;--line-h:rgba(243,146,32,.55);--ink:#0b1f3f;--muted:#6b7385;background:#f4f5f7}
+html.light body{color:var(--ink);background:
+  url(/assets/bg/light-lines.svg) center -30px/max(100%,1000px) auto no-repeat,
+  radial-gradient(700px 520px at 0% 0%,rgba(41,98,255,.14),transparent 70%),
+  radial-gradient(640px 520px at 100% 6%,rgba(247,181,0,.16),transparent 70%),
+  radial-gradient(800px 600px at 50% 100%,rgba(41,98,255,.08),transparent 70%),
+  linear-gradient(180deg,#eef2fa 0,#f6f7f9 520px)}
+html.light .pro p{color:#4b5569}
+html.light .av{box-shadow:0 10px 30px rgba(11,31,63,.18)}
+html.light .btn{box-shadow:0 8px 22px rgba(243,146,32,.22)}
+html.light .gift summary{color:#1b2a47}
+html.light .gift li{color:#26324a}
+html.light .gift .more,html.light .h a{color:#c46f00}
+html.light .vid,html.light .lk,html.light .gift{box-shadow:0 2px 10px rgba(11,31,63,.05)}
+html.light .vid .th{background:#e6e8ec}
+html.light .lk .ic{border:1px solid #e6e8ee}
+html.light footer{color:#7a8292}
 
-/* ===== than trang nen toi gradient (29/11: nguoi dung che nen trang) ===== */
-/* MOT nen trai doc ca trang (khong duong cat giua cac phan): cac quang sang dat theo chieu doc tai lieu */
-html{background:#0a0e17}
-body{color:#e6e9f0;background:
-  url(/assets/bg/chart-band-2.svg) center 42%/max(100%,1100px) auto no-repeat,
-  url(/assets/bg/chart-band-3.svg) center 84%/max(100%,1100px) auto no-repeat,
-  radial-gradient(1100px 760px at 6% 0,rgba(41,98,255,.20),transparent 70%),
-  radial-gradient(1000px 760px at 96% 80px,rgba(247,181,0,.13),transparent 70%),
-  radial-gradient(1100px 900px at 104% 38%,rgba(41,98,255,.11),transparent 70%),
-  radial-gradient(1000px 900px at -4% 64%,rgba(247,181,0,.06),transparent 70%),
-  radial-gradient(1300px 800px at 50% 100%,rgba(41,98,255,.16),transparent 70%),
-  linear-gradient(180deg,#0c1a36 0,#0a0e17 900px,#0b1430 50%,#0a0e17 82%,#0b1938 100%)}
-main{padding-bottom:8px}
-.sh h2{color:#fff}
-.lead,.card{background:linear-gradient(160deg,rgba(21,29,48,.86),rgba(16,23,42,.78));-webkit-backdrop-filter:blur(6px);backdrop-filter:blur(6px);border-color:rgba(120,140,180,.18)}
-.lead h3,.card h3{color:#fff}
-.lead p,.card .m{color:#8f99ad}
-.card:hover{box-shadow:0 10px 30px rgba(0,0,0,.45);border-color:#34405e}
-.tag{background:rgba(38,166,91,.15);color:#4cd88a}
-.lead .pill.dark{background:var(--g-gold);color:#111}
-.arrows button{background:#151d30;border-color:#2a3550;color:#fff}
-.arrows button:hover{background:#1e2840}
-.tabs button{background:#151d30;color:#b8c0d0}
-.tabs button[aria-pressed=true]{background:var(--g-gold);color:#111}
-.all{color:var(--gold)}
-.prin div{background:linear-gradient(160deg,rgba(22,32,55,.82),rgba(15,22,40,.7));-webkit-backdrop-filter:blur(6px);backdrop-filter:blur(6px);border:1px solid rgba(120,140,180,.18)}
-.prin h3{color:#fff}.prin p{color:#8f99ad}
-.follow a{border-color:#222c44}
-.follow b{color:#fff}.follow small{color:#8f99ad}
-.follow .ic{background:#fff}
-.follow a:hover b{color:var(--gold)}
-.end{margin-top:40px}
-
-/* gioi thieu MSC Capital (noi dung chon loc tu tai lieu dao tao MSC) */
-.about{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);gap:48px;align-items:center}
-.ab-l p{color:#9aa4b8;margin-top:14px;max-width:620px}
-.ab-l p b{color:#e6e9f0;font-weight:600}
-.ab-l .ab-lead{font-size:20px;line-height:1.55;color:#fff;font-weight:500;margin-top:0}
-.ab-l blockquote{margin-top:26px;padding:4px 0 4px 20px;border-left:3px solid var(--gold);font-size:18px;font-weight:600;line-height:1.5;color:#fff;max-width:600px}
-.pl-t{font-size:14px;font-weight:600;color:#9aa4b8;margin-bottom:12px}
-.pillars{display:grid;grid-template-columns:1fr 1fr;gap:14px}
-.pillars div{border-radius:16px;padding:22px;background:linear-gradient(160deg,rgba(22,32,55,.82),rgba(15,22,40,.7));border:1px solid rgba(120,140,180,.18);-webkit-backdrop-filter:blur(6px);backdrop-filter:blur(6px)}
-.pillars span{font-size:20px;font-weight:800;letter-spacing:-.01em;background:var(--g-gold);-webkit-background-clip:text;background-clip:text;color:transparent}
-.pillars p{color:#c3cad8;font-size:15px;margin-top:6px}
-.ico{display:grid;place-items:center;width:46px;height:46px;border-radius:12px;background:linear-gradient(160deg,rgba(247,181,0,.16),rgba(243,146,32,.06));border:1px solid rgba(247,181,0,.22)}
-.ico img{width:26px;height:26px}
-.pillars .ico{margin-bottom:14px}.pillars span{display:block}
-.prin.five .ico{margin-bottom:4px}
-.prin.five{grid-template-columns:repeat(5,minmax(0,1fr));gap:14px}
-.prin.five div{padding:22px}
-.prin.five h3{font-size:18px;margin-top:10px}
-@media(max-width:1000px){
-  .top nav{display:none}
-  .hgrid,.lead,.about{grid-template-columns:1fr}
-  .prin.five{grid-template-columns:repeat(2,minmax(0,1fr))}
-  .rail{grid-auto-columns:calc((100% - 20px)/2.2)}
-  .follow{grid-template-columns:1fr 1fr}
-}
-.prin.style3 b{font-size:34px}.prin.style3 h3{margin-top:6px}
-.calc{display:grid;grid-template-columns:minmax(0,340px) minmax(0,1fr);gap:28px;border-radius:20px;padding:28px;background:linear-gradient(160deg,rgba(22,32,55,.86),rgba(15,22,40,.74));border:1px solid rgba(120,140,180,.18);-webkit-backdrop-filter:blur(6px);backdrop-filter:blur(6px)}
-.c-in{display:flex;flex-direction:column;gap:20px}
-.c-in label{display:flex;flex-direction:column;gap:8px;color:#c3cad8;font-size:15px}
-.c-in label>span:first-child{display:flex;justify-content:space-between;align-items:baseline;font-weight:600;color:#e6e8ee}
-.c-in output{font-size:22px;font-weight:800;color:var(--gold)}
-.c-in small{color:#8f99ad;font-size:13px}
-.c-in .nb{display:flex;align-items:center;gap:8px;background:rgba(255,255,255,.06);border:1px solid rgba(120,140,180,.25);border-radius:12px;padding:0 14px}
-.c-in .nb input{flex:1;min-width:0;background:none;border:0;color:#fff;font:inherit;font-size:17px;font-weight:700;padding:11px 0;outline:none}
-.c-in .nb em{font-style:normal;color:#8f99ad}
-.c-in input[type=range]{width:100%;accent-color:#f7b500;height:24px}
-.c-sum{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:4px}
-.c-sum div{border-radius:14px;padding:14px;background:rgba(239,83,80,.08);border:1px solid rgba(239,83,80,.28)}
-.c-sum small{display:block;color:#c3cad8;font-size:12.5px}
-.c-sum b{display:block;font-size:20px;font-weight:800;color:#ff8a80;margin-top:4px}
-.c-out{min-width:0;display:flex;flex-direction:column}
-.c-h{font-weight:700;color:#fff;font-size:17px}.c-h span{color:#8f99ad;font-weight:400;font-size:14px}
-.c-lg{display:flex;flex-wrap:wrap;gap:8px 18px;margin-top:10px;font-size:13.5px;color:#c3cad8}
-.c-lg i{display:inline-block;width:14px;height:4px;border-radius:2px;margin-right:7px;vertical-align:middle}
-.c-lg i.band{height:10px;opacity:.55}
-.c-ch{position:relative;flex:1;min-height:300px;margin-top:8px}
-.c-ch svg{display:block;width:100%;height:100%;overflow:visible}
-.c-ch .tip{position:absolute;pointer-events:none;background:#0a0e17;border:1px solid rgba(120,140,180,.35);border-radius:10px;padding:8px 10px;font-size:13px;color:#e6e8ee;white-space:nowrap;opacity:0;transition:opacity .1s;z-index:2}
-.c-ch .tip b{display:block;color:#fff;margin-bottom:2px}
-.c-ch .tip i{display:inline-block;width:8px;height:8px;border-radius:50%;margin-right:6px}
-.c-msg{margin-top:8px;color:#e6e8ee;font-size:15px}.c-msg b{color:#ff8a80}
-.c-note{color:#8f99ad;font-size:12.5px;margin-top:10px}
-@media(max-width:900px){.calc{grid-template-columns:1fr}.prin.style3{grid-template-columns:1fr}}
-@media(max-width:640px){
-  .calc{padding:20px;gap:24px}.c-ch{min-height:260px}
-  .hero{padding:52px 0 56px;background-size:auto 46%;background-position:right bottom}
-  .top .w{height:58px}.top .logo img{height:28px}
-  .hero .acts{display:grid;grid-template-columns:1fr 1fr;gap:10px}.hero .acts .pill{font-size:15px;padding:13px 10px;gap:8px}.hero .lf{display:none}.hero .ls{display:inline}
-  .offer{padding:22px}
-  .lead .info{padding:22px}
-  .rail{grid-auto-columns:78%}
-  .arrows{display:none}
-  .follow,.prin,.prin.five{grid-template-columns:1fr}
-  .prin.five div{display:grid;grid-template-columns:46px minmax(0,1fr);column-gap:14px;padding:16px 18px}
-  .prin.five .ico{grid-row:span 2;margin:0}
-  .prin.five h3{margin-top:0}
-  .prin.five p{margin-top:2px}
-  footer .w{grid-template-columns:1fr}
-}
-@media(prefers-reduced-motion:reduce){*{transition:none!important;scroll-behavior:auto!important}}
+/* nut chuyen sang/toi */
+.theme{position:fixed;top:max(14px,env(safe-area-inset-top));right:14px;z-index:10;width:42px;height:42px;border-radius:50%;display:grid;place-items:center;cursor:pointer;
+  border:1px solid var(--line);background:var(--card);color:var(--ink);-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px);transition:border-color .15s}
+.theme:hover{border-color:var(--line-h)}
+.theme svg{width:20px;height:20px}
+.theme .sun{display:none}
+html.light .theme .sun{display:block}
+html.light .theme .moon{display:none}@media(prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
 </style>
 </head>
 <body>
+<button class="theme" id="theme" type="button" aria-label="Chuyển giao diện sáng/tối">
+  <svg class="moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 14.5A8 8 0 0 1 9.5 4a8 8 0 1 0 10.5 10.5z"/></svg>
+  <svg class="sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2.5v2M12 19.5v2M2.5 12h2M19.5 12h2M5.3 5.3l1.4 1.4M17.3 17.3l1.4 1.4M5.3 18.7l1.4-1.4M17.3 6.7l1.4-1.4"/></svg>
+</button>
+<main class="wrap">
 
-<header class="top">
-  <div class="w">
-    <a class="logo" href="#"><img src="/assets/msc_logo_mark.png" alt="MSC Capital"></a>
-    <nav>
-      <a href="#nhan-dinh">Nhận định</a>
-      <a href="#bai-hoc">Bài học</a>
-      <a href="#gioi-thieu">Giới thiệu</a>
-      <a href="#theo-doi">Theo dõi</a>
-    </nav>
+  <header class="pro">
+    <div class="av"><span><img src="/assets/ducxoan-avatar.jpg" alt="Duc Xoan - MSC Capital" onload="if(/avatar/.test(this.src))this.closest('.av').classList.add('photo')" onerror="this.onerror=null;this.src='/assets/msc-icon.svg'"></span></div>
+    <h1>Duc Xoan - MSC Capital</h1>
+    <p>Góc nhìn về thị trường và cổ phiếu trong mỗi chu kỳ. Giao dịch từ trung hạn đến dài hạn.</p>
+  </header>
+
+  <nav class="cta" aria-label="Liên kết chính">
+    <a class="btn" href="https://zalo.me/g/ux8l6ptfvc6hzdsjsury" target="_blank" rel="noopener">
+      <span class="ic"><img src="/assets/icons/zalo.png" alt=""></span>
+      <span><b>Tham gia nhóm Zalo</b><small>Nhóm chia sẻ góc nhìn về thị trường</small></span>
+    </a>
+    <a class="btn" href="https://www.mbs.com.vn/mo-tai-khoan/?broker=TUUV" target="_blank" rel="noopener">
+      <span class="ic mbs"><img src="/assets/icons/mbs-logo.png" alt=""></span>
+      <span><b>Mở tài khoản MBS online</b><small>Tặng khóa nhập môn Phân tích kỹ thuật 5 buổi</small></span>
+    </a>
+  </nav>
+
+  <details class="gift">
+    <summary><svg viewBox="0 0 24 24" fill="none" stroke="#f7b500" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="8" width="18" height="5" rx="1"/><path d="M5 13v7h14v-7M12 8v12M12 8c-1.5-3-5-3.5-5-1.2C7 8 9 8 12 8zM12 8c1.5-3 5-3.5 5-1.2C17 8 15 8 12 8z"/></svg>Cách nhận khóa học tặng kèm</summary>
+    <ol>
+      <li>Mở tài khoản chứng khoán MBS online qua nút ở trên</li>
+      <li>Nhắn Zalo để xác nhận tài khoản</li>
+      <li>Nhận khóa học do MSC Capital trực tiếp đào tạo</li>
+    </ol>
+    <a class="more" href="https://zalo.me/0869127908" target="_blank" rel="noopener">Đã có tài khoản? Nhắn tin để nhận khóa ›</a>
+  </details>
+
+  <div class="h"><h2>Nhận định mới nhất</h2><a href="https://www.youtube.com/@MSCcapital668" target="_blank" rel="noopener">Xem tất cả ›</a></div>
+  <a class="vid sk" id="vid" href="https://www.youtube.com/@MSCcapital668" target="_blank" rel="noopener">
+    <div class="th"></div>
+    <div class="b"><h3>Đang tải video…</h3></div>
+  </a>
+
+  <div class="h"><h2>Các kênh khác</h2></div>
+  <div class="links">
+    <a class="lk" href="https://zalo.me/0869127908" target="_blank" rel="noopener"><span class="ic"><img src="/assets/icons/zalo.png" alt=""></span><span><b>Nhắn tin trực tiếp</b><small>Zalo</small></span></a>
+    <a class="lk" href="https://www.facebook.com/DXchungkhoan" target="_blank" rel="noopener"><span class="ic"><img src="/assets/icons/facebook.png" alt=""></span><span><b>Facebook Duc Xoan MSC Capital</b><small>Facebook</small></span></a>
+    <a class="lk" href="https://www.tiktok.com/@ducxoanchungkhoan" target="_blank" rel="noopener"><span class="ic"><img src="/assets/icons/tiktok.png" alt=""></span><span><b>TikTok Duc Xoan MSC Capital</b><small>@ducxoanchungkhoan</small></span></a>
+    <a class="lk" href="https://www.youtube.com/@MSCcapital668" target="_blank" rel="noopener"><span class="ic"><img src="/assets/icons/youtube.svg" alt=""></span><span><b>YouTube MSC Capital</b><small>Nhận định, chiến lược</small></span></a>
+    <a class="lk" href="https://www.youtube.com/@H%E1%BB%8DcVi%E1%BB%87nMSC" target="_blank" rel="noopener"><span class="ic"><img src="/assets/icons/youtube.svg" alt=""></span><span><b>YouTube Học Viện MSC</b><small>Bài học thị trường</small></span></a>
   </div>
-</header>
 
-<section class="hero">
-  <div class="w hgrid">
-    <div>
-      <div class="who">Duc Xoan - MSC Capital</div>
-      <h1>Nhìn đúng<br><span>xu hướng lớn.</span></h1>
-      <p>Góc nhìn về thị trường và cổ phiếu trong mỗi chu kỳ. Phương pháp giao dịch từ trung hạn đến dài hạn.</p>
-      <div class="acts">
-        <a class="pill gold" href="https://zalo.me/g/ux8l6ptfvc6hzdsjsury" target="_blank" rel="noopener"><img class="lg" src="/assets/icons/zalo.png" alt=""><span class="lf">Tham gia nhóm Zalo</span><span class="ls">Nhóm Zalo</span></a>
-        <a class="pill ghost" href="https://zalo.me/0869127908" target="_blank" rel="noopener"><img class="lg" src="/assets/icons/zalo.png" alt=""><span class="lf">Nhắn tin trực tiếp</span><span class="ls">Nhắn tin</span></a>
-      </div>
-    </div>
-    <aside class="offer">
-      <div class="gift"><i><svg viewBox="0 0 24 24" fill="none" stroke="#f7b500" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="8" width="18" height="5" rx="1"/><path d="M5 13v7h14v-7M12 8v12M12 8c-1.5-3-5-3.5-5-1.2C7 8 9 8 12 8zM12 8c1.5-3 5-3.5 5-1.2C17 8 15 8 12 8z"/></svg></i>Quà tặng<span class="mbs"><img src="/assets/icons/mbs-logo.png" alt="MBS"></span></div>
-      <h2>Tặng khóa học nhập&nbsp;môn<br><span>Phân tích kỹ&nbsp;thuật</span></h2>
-      <p class="by"><em>5 buổi</em><span>Do MSC Capital trực tiếp đào&nbsp;tạo</span></p>
-      <div class="how">
-        <b>Cách nhận</b>
-        <ol>
-          <li>Mở tài khoản chứng khoán MBS<small>Đăng ký online qua nút bên dưới</small></li>
-          <li>Nhắn Zalo để xác nhận tài khoản</li>
-          <li>Nhận khóa học từ MSC Capital</li>
-        </ol>
-      </div>
-      <a class="pill gold" href="https://www.mbs.com.vn/mo-tai-khoan/?broker=TUUV" target="_blank" rel="noopener">Mở tài khoản MBS online</a>
-      <a class="sm" href="https://zalo.me/0869127908" target="_blank" rel="noopener">Đã có tài khoản? Nhắn tin để nhận khóa ›</a>
-    </aside>
-  </div>
-</section>
-
-<main>
-  <section class="sec" id="nhan-dinh">
-    <div class="w">
-      <div class="sh"><h2><a href="https://www.youtube.com/@MSCcapital668" target="_blank" rel="noopener">Nhận định mới nhất</a></h2></div>
-      <article class="lead" id="lead"></article>
-    </div>
-  </section>
-
-  <section class="sec">
-    <div class="w">
-      <div class="sh"><h2><a href="https://www.youtube.com/@MSCcapital668" target="_blank" rel="noopener">Các nhận định trước</a></h2>
-        <div class="arrows"><button data-rail="r1" data-d="-1" aria-label="Trước">‹</button><button data-rail="r1" data-d="1" aria-label="Sau">›</button></div></div>
-      <div class="rail" id="r1"></div>
-    </div>
-  </section>
-
-  <section class="sec" id="bai-hoc">
-    <div class="w">
-      <div class="sh"><h2><a href="https://www.youtube.com/@H%E1%BB%8DcVi%E1%BB%87nMSC" target="_blank" rel="noopener">Bài học thị trường</a></h2>
-        <div class="arrows"><button data-rail="r2" data-d="-1" aria-label="Trước">‹</button><button data-rail="r2" data-d="1" aria-label="Sau">›</button></div></div>
-      <div class="tabs" role="group" aria-label="Sắp xếp">
-        <button id="by-views" aria-pressed="true">Xem nhiều nhất</button>
-        <button id="by-date" aria-pressed="false">Mới nhất</button>
-      </div>
-      <div class="rail" id="r2"></div>
-      <a class="all" href="https://www.youtube.com/@H%E1%BB%8DcVi%E1%BB%87nMSC" target="_blank" rel="noopener">Xem tất cả bài học trên Học Viện MSC</a>
-    </div>
-  </section>
-
-  <section class="sec" id="gioi-thieu">
-    <div class="w">
-      <div class="sh"><h2>Về MSC Capital</h2></div>
-      <div class="about">
-        <div class="ab-l">
-          <p class="ab-lead">MSC – MSUNFLOWER Capital định hướng phương pháp đầu tư và đồng hành quản lý tài sản, dựa trên tư duy chuẩn mực, kỷ luật và hiệu quả bền vững.</p>
-          <p>Phương pháp xây dựng trên nền tảng học thuật của <b>CMT Association</b> (Hiệp hội Phân tích Kỹ thuật Hoa Kỳ), kế thừa từ Lý thuyết Dow và lý thuyết sóng Elliott, được chọn lọc và hiệu chỉnh cho đặc thù thị trường chứng khoán Việt Nam.</p>
-          <p>Phương pháp giao dịch của chúng tôi <b>rất ít giao dịch</b>: mỗi năm chỉ 1–3 nhịp chính, nắm giữ từ trung hạn đến dài hạn. Phần lớn thời gian còn lại dành cho quan sát và chờ đủ điều kiện theo hệ thống.</p>
-          <blockquote>Giá trị của một hệ thống không nằm ở việc giúp bạn đúng – mà ở việc giúp bạn không sai một cách ngẫu nhiên.</blockquote>
-        </div>
-        <div>
-        <div class="pl-t">4 trụ cột của chuyển động giá</div>
-        <div class="pillars">
-          <div><i class="ico"><img src="/assets/icons/ui/xu-huong.svg" alt=""></i><span>Xu hướng</span><p>Giá đang tăng hay giảm?</p></div>
-          <div><i class="ico"><img src="/assets/icons/ui/bien-do.svg" alt=""></i><span>Biên độ</span><p>Tăng, giảm bao nhiêu?</p></div>
-          <div><i class="ico"><img src="/assets/icons/ui/song.svg" alt=""></i><span>Sóng</span><p>Tăng, giảm như thế nào?</p></div>
-          <div><i class="ico"><img src="/assets/icons/ui/thoi-gian.svg" alt=""></i><span>Thời gian</span><p>Tăng, giảm trong bao lâu?</p></div>
-        </div>
-        </div>
-      </div>
-
-      <div class="sh" style="margin-top:56px"><h2>Phương pháp giao dịch của chúng tôi</h2></div>
-      <div class="prin style3">
-        <div><b>1–3</b><h3>nhịp chính mỗi năm</h3><p>Phương pháp chỉ tham gia những con sóng lớn của thị trường. Khi chưa đủ điều kiện, đội ngũ đứng ngoài quan sát.</p></div>
-        <div><b>Chắc</b><h3>mới tham gia</h3><p>Đội ngũ chỉ tham gia khi xu hướng, biên độ, sóng và thời gian cùng ủng hộ theo hệ thống. Thiếu một yếu tố là tiếp tục chờ.</p></div>
-        <div><b>Không</b><h3>lướt sóng ngắn hạn</h3><p>Theo quan điểm của chúng tôi, biến động ngắn hạn nhiều nhiễu và bẫy, còn mỗi vòng mua–bán mất khoảng 0,4% cho phí và thuế.</p></div>
-      </div>
-
-      <div class="sh" style="margin-top:56px" id="phi"><h2>Giao dịch nhiều, mất bao nhiêu phí?</h2></div>
-      <div class="calc">
-        <div class="c-in">
-          <label><span>Vốn ban đầu</span><span class="nb"><input id="cV" type="number" inputmode="decimal" min="1" step="10" value="100"><em>triệu</em></span></label>
-          <label><span>Lãi kỳ vọng mỗi năm<output id="oR">20%</output></span><input id="cR" type="range" min="0" max="60" step="1" value="20"></label>
-          <label><span>Số vòng mua–bán mỗi năm<output id="oN">24</output></span><input id="cN" type="range" min="1" max="100" step="1" value="24"><small>1 vòng = mua full tỷ trọng rồi bán full tỷ trọng</small></label>
-          <label><span>Phí giao dịch mỗi chiều</span><span class="nb"><input id="cF" type="number" inputmode="decimal" min="0" max="1" step="0.01" value="0.15"><em>%</em></span><small>Đa số công ty chứng khoán: 0,15%. Kèm thuế bán 0,1%.</small></label>
-          <div class="c-sum">
-            <div><small>Phí + thuế mỗi năm</small><b id="sY">–</b></div>
-            <div><small>Tổng phí + thuế 10 năm</small><b id="sT">–</b></div>
-          </div>
-        </div>
-        <div class="c-out">
-          <div class="c-h">Tài sản sau 10 năm <span>(triệu đồng, đã trừ phí và thuế)</span></div>
-          <p class="c-msg" id="cMsg"></p>
-          <div class="c-lg" id="cLg"></div>
-          <div class="c-ch" id="cCh"></div>
-          <p class="c-note">Công cụ chỉ minh họa tác động của phí và thuế, không phải khuyến nghị giao dịch. Giả định lãi đều mỗi năm, mỗi vòng dùng toàn bộ tài sản; chưa tính thuế cổ tức, lãi margin, trượt giá.</p>
-        </div>
-      </div>
-
-      <div class="sh" style="margin-top:56px"><h2>Nguyên tắc vàng</h2></div>
-      <div class="prin five">
-        <div><i class="ico"><img src="/assets/icons/ui/tong-quan.svg" alt=""></i><h3>Tổng quan</h3><p>Mọi chiến lược bắt đầu từ một tầm nhìn đúng về bức tranh lớn.</p></div>
-        <div><i class="ico"><img src="/assets/icons/ui/dong-pha.svg" alt=""></i><h3>Đồng pha</h3><p>Xu hướng các khung thời gian cùng chiều thì sức mạnh cộng hưởng.</p></div>
-        <div><i class="ico"><img src="/assets/icons/ui/tap-trung.svg" alt=""></i><h3>Tập trung</h3><p>Dồn nguồn lực cho xu hướng chính, hạn chế giao dịch trong pha điều chỉnh.</p></div>
-        <div><i class="ico"><img src="/assets/icons/ui/quy-luat.svg" alt=""></i><h3>Quy luật</h3><p>Hành động theo nguyên lý, không để tin tức nhiễu loạn dẫn dắt.</p></div>
-        <div><i class="ico"><img src="/assets/icons/ui/ban-linh.svg" alt=""></i><h3>Bản lĩnh</h3><p>Chấp nhận biến động ngắn hạn để đi đến hiệu quả dài hạn.</p></div>
-      </div>
-    </div>
-  </section>
-
-  <section class="sec" id="theo-doi">
-    <div class="w">
-      <div class="sh"><h2>Theo dõi Đức Xoăn</h2></div>
-      <div class="follow">
-        <a href="https://zalo.me/g/ux8l6ptfvc6hzdsjsury" target="_blank" rel="noopener"><span class="ic"><img src="/assets/icons/zalo.png" alt=""></span><span><b>Nhóm chia sẻ góc nhìn về thị trường</b><small>Zalo</small></span></a>
-        <a href="https://zalo.me/0869127908" target="_blank" rel="noopener"><span class="ic"><img src="/assets/icons/zalo.png" alt=""></span><span><b>Nhắn tin trực tiếp</b><small>Zalo</small></span></a>
-        <a href="https://www.facebook.com/DXchungkhoan" target="_blank" rel="noopener"><span class="ic"><img src="/assets/icons/facebook.png" alt=""></span><span><b>Facebook Duc Xoan MSC Capital</b><small>Facebook</small></span></a>
-        <a href="https://www.tiktok.com/@ducxoanchungkhoan" target="_blank" rel="noopener"><span class="ic"><img src="/assets/icons/tiktok.png" alt=""></span><span><b>TikTok Duc Xoan MSC Capital</b><small>@ducxoanchungkhoan</small></span></a>
-        <a href="https://www.youtube.com/@H%E1%BB%8DcVi%E1%BB%87nMSC" target="_blank" rel="noopener"><span class="ic"><img src="/assets/icons/youtube.svg" alt=""></span><span><b>YouTube Học Viện MSC</b><small>Bài học thị trường</small></span></a>
-        <a href="https://www.youtube.com/@MSCcapital668" target="_blank" rel="noopener"><span class="ic"><img src="/assets/icons/youtube.svg" alt=""></span><span><b>YouTube MSC Capital</b><small>Nhận định, chiến lược</small></span></a>
-      </div>
-    </div>
-  </section>
+  <footer>
+    <img src="/assets/msc_logo_mark.png" alt="MSC Capital">
+    <p>Nội dung trên trang và các kênh của MSC Capital chỉ nhằm mục đích tham khảo và giáo dục, không phải lời khuyên hay khuyến nghị mua bán chứng khoán. Đầu tư chứng khoán có rủi ro; nhà đầu tư tự chịu trách nhiệm với quyết định của mình.</p>
+    <p>© 2026 MSC Capital · msccapital.vn</p>
+  </footer>
 </main>
-
-<footer>
-  <div class="w">
-    <div class="fbrand"><img src="/assets/msc_logo_mark.png" alt="MSC Capital"><small>Hãy để bình minh gõ cửa bạn</small></div>
-    <p><b>Miễn trừ trách nhiệm:</b> Nội dung trên website và các kênh của MSC Capital chỉ nhằm mục đích tham khảo và giáo dục, không phải lời khuyên hay khuyến nghị mua bán chứng khoán. Đầu tư chứng khoán có rủi ro; nhà đầu tư tự chịu trách nhiệm với quyết định của mình.<br>© 2026 MSC Capital · msccapital.vn</p>
-  </div>
-</footer>
-
 
 <script>
 {
-  const $ = id => document.getElementById(id);
   const esc = s => String(s).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
   const abs = u => /^(https?:)?\/\//.test(u) || u.startsWith('/') ? u : '/' + u;
   const fmtDate = d => { const [y,m,dd] = d.split('-'); return `${dd}/${m}/${y}`; };
-  const fmtViews = v => v >= 1000 ? (v/1000).toFixed(1).replace('.', ',').replace(',0','') + 'K lượt xem' : v + ' lượt xem';
-  const img = (v, eager) => `<img src="${esc(abs(v.thumb))}" alt="" ${eager ? '' : 'loading="lazy"'} onerror="this.onerror=null;this.src='https://i.ytimg.com/vi/${esc(v.id)}/hqdefault.jpg'">`;
-  const ext = 'target="_blank" rel="noopener"';
-  const split = t => { const p = t.split(' | '); return [p[0], p.slice(1).join(' · ')]; };
   const KEEP = { 'VN-INDEX':1, 'VNINDEX':1, 'VN30':1, 'ETF':1, 'MSC':1, 'PTKT':1, 'GDP':1, 'USD':1, 'FED':1, 'MBS':1 };
   const PROPER = { 'VIỆT':'Việt', 'NAM':'Nam', 'ZOOM':'Zoom', 'MỸ':'Mỹ', 'WARREN':'Warren', 'BUFFETT':'Buffett' };
   const tc = s => s !== s.toUpperCase() ? s : s.split(' ').map((w, i) => { const k = w.replace(/[.,!?:;]+$/, ''); if (/\d/.test(w) || KEEP[k]) return w; if (PROPER[k]) return PROPER[k] + w.slice(k.length); return i ? w.toLowerCase() : w.charAt(0) + w.slice(1).toLowerCase(); }).join(' ');
-  const card = (v, rank) => { const [h, sub] = split(v.title); return `<a class="card" href="${esc(v.url)}" ${ext}>
-      <div class="thumb">${img(v)}${rank ? `<span class="rank">Top ${rank}</span>` : ''}</div>
-      <div class="b"><h3>${esc(tc(h))}</h3>${sub ? `<p class="sub">${esc(tc(sub))}</p>` : ''}<div class="m"><span>${fmtDate(v.published)}</span><span>${fmtViews(v.views)}</span></div></div></a>`; };
-
-  let lessons = [], mode = 'views';
-  const renderLessons = () => {
-    const list = [...lessons].sort((a, b) => mode === 'views' ? b.views - a.views : b.published.localeCompare(a.published));
-    $('r2').innerHTML = list.slice(0, 12).map((v, i) => card(v, mode === 'views' && i < 3 ? i + 1 : 0)).join('');
-    $('r2').scrollLeft = 0;
+  const root = document.documentElement, meta = document.querySelector('meta[name=theme-color]');
+  const syncMeta = () => meta.setAttribute('content', root.classList.contains('light') ? '#eef2fa' : '#0a0e17');
+  syncMeta();
+  document.getElementById('theme').onclick = () => {
+    const light = root.classList.toggle('light');
+    try { localStorage.setItem('theme', light ? 'light' : 'dark'); } catch (e) {}
+    syncMeta();
   };
-
+  const el = document.getElementById('vid');
   fetch('/data/videos.json', { cache: 'no-cache' }).then(r => r.json()).then(data => {
-    const cap = (data.channels.capital?.videos || []).filter(v => !v.short);
-    lessons = (data.channels.hocvien?.videos || []).filter(v => !v.short);
-    const L = cap[0];
-    if (L) {
-      const [h, sub] = split(L.title);
-      $('lead').innerHTML = `<a class="thumb" href="${esc(L.url)}" ${ext}>${img(L, true)}<span class="play" aria-hidden="true"></span></a>
-        <div class="info"><span class="tag">● ${fmtDate(L.published)}</span><h3>${esc(tc(h))}</h3>${sub ? `<p>${esc(tc(sub))}</p>` : ''}
-        <a class="pill dark" href="${esc(L.url)}" ${ext}>Xem trên YouTube</a></div>`;
-    }
-    $('r1').innerHTML = cap.slice(1, 9).map(v => card(v)).join('');
-    renderLessons();
-  });
-
-  document.querySelectorAll('.arrows button').forEach(b => b.onclick = () => {
-    const r = $(b.dataset.rail); r.scrollBy({ left: b.dataset.d * r.clientWidth * .9, behavior: 'smooth' });
-  });
-  $('by-views').onclick = () => { mode = 'views'; $('by-views').setAttribute('aria-pressed', 'true'); $('by-date').setAttribute('aria-pressed', 'false'); renderLessons(); };
-  $('by-date').onclick = () => { mode = 'date'; $('by-date').setAttribute('aria-pressed', 'true'); $('by-views').setAttribute('aria-pressed', 'false'); renderLessons(); };
+    const v = (data.channels.capital?.videos || []).find(x => !x.short);
+    if (!v) { el.remove(); return; }
+    const [h, ...rest] = v.title.split(' | ');
+    el.href = v.url;
+    el.classList.remove('sk');
+    el.innerHTML = `<div class="th"><img src="${esc(abs(v.thumb))}" alt="" onerror="this.onerror=null;this.src='https://i.ytimg.com/vi/${esc(v.id)}/hqdefault.jpg'"><span class="pl" aria-hidden="true"></span></div>
+      <div class="b"><h3>${esc(tc(h))}</h3><p class="m">${rest.length ? esc(tc(rest.join(' · '))) + ' · ' : ''}${fmtDate(v.published)}</p></div>`;
+  }).catch(() => el.remove());
 }
-</script>
-<script>
-(function(){
-  const $=id=>document.getElementById(id), NS='http://www.w3.org/2000/svg';
-  const C={me:'#5b8def',msc:'#f7b500'};
-  const fmt=v=>v.toLocaleString('vi-VN',{maximumFractionDigits:v<100?1:0});
-  function sim(V,r,n,f){
-    const c=1-(1-f)*(1-f-0.001), g=Math.pow(1+r,1/n); let fee=0; const a=[V];
-    for(let y=0;y<10;y++){for(let k=0;k<n;k++){V*=g;const x=V*c;fee+=x;V-=x;}a.push(V);}
-    return {a,fee};
-  }
-  function el(t,at,p){const e=document.createElementNS(NS,t);for(const k in at)e.setAttribute(k,at[k]);if(p)p.appendChild(e);return e;}
-  function draw(){
-    const V=Math.max(1,+$('cV').value||100), r=+$('cR').value/100, n=+$('cN').value, f=Math.min(1,Math.max(0,+$('cF').value||0))/100;
-    $('oR').textContent=$('cR').value+'%'; $('oN').textContent=n;
-    const me=sim(V,r,n,f), m1=sim(V,r,1,f), m3=sim(V,r,3,f);
-    const c=1-(1-f)*(1-f-0.001);
-    $('sY').textContent='≈ '+fmt((1-Math.pow(1-c,n))*100)+'%';
-    $('sT').textContent=fmt(me.fee)+' triệu';
-    const pr=Math.round(r*100), g3=m3.a[10]-me.a[10], g1=m1.a[10]-me.a[10];
-    $('cMsg').innerHTML=n>3&&g3>0.05?'Sau 10 năm, giao dịch '+n+' vòng/năm để lại ít hơn <b>'+fmt(g3)+'–'+fmt(g1)+' triệu</b> so với cùng mức lãi nhưng chỉ giao dịch <span style="white-space:nowrap">1–3 nhịp/năm</span>.':'Giao dịch càng ít vòng, phần lãi bị phí và thuế ăn mòn càng nhỏ.';
-    const S=[
-      {k:'me',name:'Bạn: lãi '+pr+'%, '+n+' vòng/năm',a:me.a},
-      {k:'msc',name:'Cùng lãi '+pr+'%, 1–3 nhịp/năm',a:m1.a,lo:m3.a}];
-    $('cLg').innerHTML=S.map(s=>'<span><i class="'+(s.lo?'band':'')+'" style="background:'+C[s.k]+'"></i>'+s.name+'</span>').join('');
-    const box=$('cCh'); box.innerHTML='';
-    const W=box.clientWidth, H=box.clientHeight, L=44, Rr=W<520?96:120, T=18, B=26, w=W-L-Rr, h=H-T-B;
-    const mx=Math.max(...S.flatMap(s=>s.a));
-    const base=Math.pow(10,Math.floor(Math.log10(mx/4)));
-    const step=[1,2,2.5,5,10,20].map(m=>m*base).find(s=>mx/s<=5);
-    const top=Math.ceil(mx/step)*step, X=i=>L+i*w/10, Y=v=>T+h-v/top*h;
-    const svg=el('svg',{viewBox:'0 0 '+W+' '+H},box);
-    for(let v=0;v<=top+1e-9;v+=step){el('line',{x1:L,x2:L+w,y1:Y(v),y2:Y(v),stroke:'rgba(160,175,205,'+(v?'.12':'.35')+')'},svg);
-      const t=el('text',{x:L-8,y:Y(v)+4,'text-anchor':'end',fill:'#8f99ad','font-size':12},svg);t.textContent=fmt(v);}
-    for(let i=0;i<=10;i+=2){const t=el('text',{x:X(i),y:H-6,'text-anchor':'middle',fill:'#8f99ad','font-size':12},svg);t.textContent=W<520?(i?i+'n':'Nay'):(i?'Năm '+i:'Nay');}
-    const pts=a=>a.map((v,i)=>X(i).toFixed(1)+','+Y(v).toFixed(1));
-    const ms=S[1]; el('polygon',{points:pts(ms.a).concat(pts(ms.lo).reverse()).join(' '),fill:C.msc,'fill-opacity':.28},svg);
-    const ends=[];
-    S.forEach(s=>{
-      if(s.lo){[s.a,s.lo].forEach(a=>el('polyline',{points:pts(a).join(' '),fill:'none',stroke:C[s.k],'stroke-width':1.5,'stroke-linejoin':'round'},svg));}
-      else el('polyline',{points:pts(s.a).join(' '),fill:'none',stroke:C[s.k],'stroke-width':2.5,'stroke-linejoin':'round'},svg);
-      const v10=s.lo?(s.a[10]+s.lo[10])/2:s.a[10];
-      ends.push({y:Y(v10),v:s.lo?fmt(s.lo[10])+'–'+fmt(s.a[10]):fmt(v10),c:C[s.k]});});
-    ends.sort((a,b)=>a.y-b.y); for(let i=1;i<ends.length;i++)if(ends[i].y-ends[i-1].y<16)ends[i].y=ends[i-1].y+16;
-    ends.forEach(e=>{el('rect',{x:X(10)+6,y:e.y-5,width:4,height:10,rx:2,fill:e.c},svg);
-      const t=el('text',{x:X(10)+14,y:e.y+4,fill:'#e6e8ee','font-size':12,'font-weight':700},svg);t.textContent=e.v;});
-    const cross=el('line',{y1:T,y2:T+h,stroke:'rgba(255,255,255,.35)','stroke-dasharray':'3 3',opacity:0},svg);
-    const tip=document.createElement('div');tip.className='tip';box.appendChild(tip);
-    const hit=el('rect',{x:L,y:T,width:w,height:h,fill:'transparent'},svg);
-    function mv(ev){const b=svg.getBoundingClientRect(),cx=(ev.touches?ev.touches[0].clientX:ev.clientX)-b.left;
-      const i=Math.max(0,Math.min(10,Math.round((cx-L)/w*10)));cross.setAttribute('x1',X(i));cross.setAttribute('x2',X(i));cross.setAttribute('opacity',1);
-      tip.innerHTML='<b>'+(i?'Năm '+i:'Hiện tại')+'</b>'+S.map(s=>'<div><i style="background:'+C[s.k]+'"></i>'+(s.lo?fmt(s.lo[i])+'–'+fmt(s.a[i]):fmt(s.a[i]))+' triệu</div>').join('');
-      tip.style.opacity=1;const tx=X(i)+12;tip.style.left=(tx+tip.offsetWidth>W?X(i)-12-tip.offsetWidth:tx)+'px';tip.style.top=(T+4)+'px';}
-    function out(){tip.style.opacity=0;cross.setAttribute('opacity',0);}
-    hit.addEventListener('mousemove',mv);hit.addEventListener('touchstart',mv,{passive:true});hit.addEventListener('touchmove',mv,{passive:true});hit.addEventListener('mouseleave',out);hit.addEventListener('touchend',out);
-  }
-  ['cV','cR','cN','cF'].forEach(id=>$(id).addEventListener('input',draw));
-  let rt;addEventListener('resize',()=>{clearTimeout(rt);rt=setTimeout(draw,120)});
-  draw();
-})();
 </script>
 </body>
 </html>
