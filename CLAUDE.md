@@ -18,6 +18,8 @@ Website team MSC Capital, host trên GitHub Pages (tên miền trong `CNAME`), r
 - `.nojekyll`: để GitHub Pages phục vụ file nguyên trạng.
 
 ## Quy tắc
+- **SỬA ĐẾN ĐÂU ĐƯA LÊN WEB TỚI ĐÓ (người dùng chốt 01/12/2026):** mỗi yêu cầu sửa xong → xem thử trên khung điện thoại (cả sáng/tối nếu liên quan) → thấy ổn thì TỰ commit + `git push origin main`, KHÔNG hỏi lại. Kiểm tra msccapital.vn đã cập nhật rồi báo người dùng. Chỉ hỏi trước khi thay đổi lớn/khó quay lại (xóa mục, đổi bố cục). Git: dùng `C:\Program Files\Git\cmd\git.exe` nếu `git` chưa có trong PATH; đăng nhập GitHub đã lưu trong Git Credential Manager (nếu push đòi đăng nhập thì chạy push trong tab Terminal để người dùng đăng nhập).
+- Hàng logo mạng xã hội dưới câu phụ (01/12): Facebook, YouTube MSC Capital, TikTok; dưới đó dòng "Nhấn giữ vào các ô, sau đó ấn mở liên kết." (cho trình duyệt trong app TikTok/Facebook/Zalo).
 - **Luôn chạy `git pull` trước khi sửa** (bot `msc-bot` tự commit video mới).
 - Sửa xong: xem thử bằng `python -m http.server` rồi mở `http://localhost:8000`, sau đó commit + push là web tự đăng lại.
 - Màu: navy `#0b1f3f` + vàng `#f7b500` / cam `#f39220` theo logo; giữ nguyên màu logo. Biến màu nằm ở `:root` trong `index.html`.

@@ -59,8 +59,16 @@ img{display:block;max-width:100%}
 .pro .org{display:inline-block;margin-top:2px;font-size:14px;font-weight:600;color:var(--gold)}
 .pro p{color:#b4bccb;font-size:15px;margin:12px auto 0;max-width:360px}
 
+/* hang logo mang xa hoi */
+.soc{display:flex;justify-content:center;gap:14px;margin-top:18px}
+.soc a{width:44px;height:44px;border-radius:50%;background:#fff;display:grid;place-items:center;box-shadow:0 4px 14px rgba(0,0,0,.25);transition:transform .15s}
+.soc a:hover{transform:translateY(-2px)}
+.soc img{width:24px;height:24px;object-fit:contain}
+/* huong dan mo link trong trinh duyet cua TikTok/Facebook/Zalo */
+.tip{text-align:center;font-size:13px;color:var(--muted);margin-top:20px}
+
 /* 2 nut chinh ngang nhau */
-.cta{display:grid;gap:12px;margin-top:28px}
+.cta{display:grid;gap:12px;margin-top:10px}
 .btn{display:flex;align-items:center;gap:14px;padding:14px 18px;border-radius:16px;background:var(--g-gold);color:#14110a;box-shadow:0 8px 24px rgba(247,160,0,.18);transition:transform .15s,box-shadow .15s}
 .btn:hover{transform:translateY(-1px);box-shadow:0 12px 30px rgba(247,160,0,.28)}
 .btn .ic{width:44px;height:44px;flex:none;border-radius:12px;background:#fff;display:grid;place-items:center}
@@ -136,6 +144,7 @@ html.light .vid,html.light .lk,html.light .gift{box-shadow:0 2px 10px rgba(11,31
 html.light .vid .th{background:#e6e8ec}
 html.light .lk .ic{border:1px solid #e6e8ee}
 html.light footer{color:#7a8292}
+html.light .soc a{box-shadow:0 3px 10px rgba(11,31,63,.12);border:1px solid #e6e8ee}
 
 /* nut chuyen sang/toi */
 .theme{position:fixed;top:max(14px,env(safe-area-inset-top));right:14px;z-index:10;width:42px;height:42px;border-radius:50%;display:grid;place-items:center;cursor:pointer;
@@ -158,7 +167,14 @@ html.light .theme .moon{display:none}@media(prefers-reduced-motion:reduce){*{tra
     <div class="av"><span><img src="/assets/ducxoan-avatar.jpg" alt="Duc Xoan - MSC Capital" onload="if(/avatar/.test(this.src))this.closest('.av').classList.add('photo')" onerror="this.onerror=null;this.src='/assets/msc-icon.svg'"></span></div>
     <h1>Duc Xoan - MSC Capital</h1>
     <p>Góc nhìn về thị trường và cổ phiếu trong mỗi chu kỳ. Giao dịch từ trung hạn đến dài hạn.</p>
+    <nav class="soc" aria-label="Mạng xã hội">
+      <a href="https://www.facebook.com/DXchungkhoan" target="_blank" rel="noopener" aria-label="Facebook Duc Xoan MSC Capital"><img src="/assets/icons/facebook.png" alt=""></a>
+      <a href="https://www.youtube.com/@MSCcapital668" target="_blank" rel="noopener" aria-label="YouTube MSC Capital"><img src="/assets/icons/youtube.svg" alt=""></a>
+      <a href="https://www.tiktok.com/@ducxoanchungkhoan" target="_blank" rel="noopener" aria-label="TikTok Duc Xoan MSC Capital"><img src="/assets/icons/tiktok.png" alt=""></a>
+    </nav>
   </header>
+
+  <p class="tip">Nhấn giữ vào các ô, sau đó ấn mở liên kết.</p>
 
   <nav class="cta" aria-label="Liên kết chính">
     <a class="btn" href="https://zalo.me/g/ux8l6ptfvc6hzdsjsury" target="_blank" rel="noopener">
