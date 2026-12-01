@@ -55,6 +55,11 @@ img{display:block;max-width:100%}
 .av.photo{width:128px;height:128px}
 .av.photo span{overflow:hidden}
 .av.photo img{width:100%;height:100%;object-fit:cover;transform:scale(1.2)}
+/* giao dien sang: avatar logo MSC (assets/ducxoan-avatar-light.jpg), toi giu avatar cu */
+.av img.lt{display:none}
+html.light .av img:not(.lt){display:none}
+html.light .av img.lt{display:block;width:100%;height:100%;object-fit:cover;transform:scale(1.12)}
+html.light .av span{overflow:hidden}
 .pro h1{font-size:24px;font-weight:800;letter-spacing:-.02em;margin-top:16px}
 .pro .org{display:inline-block;margin-top:2px;font-size:14px;font-weight:600;color:var(--gold)}
 .pro p{color:#b4bccb;font-size:15px;margin:12px auto 0;max-width:360px}
@@ -171,7 +176,7 @@ html.light .theme .moon{display:none}@media(prefers-reduced-motion:reduce){*{tra
 <main class="wrap">
 
   <header class="pro">
-    <div class="av"><span><img src="/assets/ducxoan-avatar.jpg" alt="Duc Xoan - MSC Capital" onload="if(/avatar/.test(this.src))this.closest('.av').classList.add('photo')" onerror="this.onerror=null;this.src='/assets/msc-icon.svg'"></span></div>
+    <div class="av"><span><img src="/assets/ducxoan-avatar.jpg" alt="Duc Xoan - MSC Capital" onload="if(/avatar/.test(this.src))this.closest('.av').classList.add('photo')" onerror="this.onerror=null;this.src='/assets/msc-icon.svg'"><img class="lt" src="/assets/ducxoan-avatar-light.jpg" alt="MSC Capital"></span></div>
     <h1>Duc Xoan - MSC Capital</h1>
     <p>Góc nhìn về thị trường và cổ phiếu trong mỗi chu kỳ. Giao dịch từ trung hạn đến dài hạn.</p>
     <nav class="soc" aria-label="Mạng xã hội">
