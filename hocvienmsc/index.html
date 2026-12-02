@@ -327,8 +327,7 @@ footer{border-top:var(--bw) solid var(--ink)}
 .fig .qc{z-index:2}.fig .tg{z-index:2}
 
 /* may tinh: khung Buffett gon trong cot phai dau trang, an khung lon ben duoi (03/12) */
-.mfig{display:none}
-@media(min-width:961px){
+@media all{
   .qsec{display:none}
   .qsec+.sec{border-top:var(--bw) solid var(--ink)}
   .hero .c{align-items:center}
@@ -342,7 +341,7 @@ footer{border-top:var(--bw) solid var(--ink)}
 }
 
 /* khong de the cau noi che mat Buffett: chu va anh nam o 2 o rieng (03/12) */
-@media(min-width:961px){
+@media all{
   .mfig{display:grid;grid-template-columns:minmax(0,1fr) 192px;align-items:center;gap:6px;height:auto;min-height:200px;padding:16px 0 0 18px}
   .mfig blockquote{position:relative;left:auto;top:auto;transform:none;width:auto;margin-bottom:16px}
   .mfig p{font-size:clamp(16px,1.35vw,19px)}
@@ -352,6 +351,14 @@ footer{border-top:var(--bw) solid var(--ink)}
   .fig{aspect-ratio:auto;display:flex;flex-direction:column;padding:22px 22px 0}
   .fig .qc{position:relative;left:auto;right:auto;top:auto;transform:none;width:auto}
   .fig .bf{position:relative;right:auto;bottom:auto;height:auto;width:min(66%,340px);align-self:flex-end;margin-top:14px}
+}
+@media(max-width:640px){
+  .hero .hr{margin-top:4px}
+  .mfig{grid-template-columns:minmax(0,1fr) 118px;min-height:0;padding:12px 0 0 12px;margin-bottom:18px}
+  .mfig blockquote{padding:12px 14px;margin-bottom:12px}
+  .mfig p{font-size:16px;line-height:1.45}
+  .mfig cite{font-size:11px;margin-top:6px}
+  .mfig img{height:130px;margin-top:-12px}
 }
 </style>
 </head>
@@ -387,19 +394,6 @@ footer{border-top:var(--bw) solid var(--ink)}
       </div>
       <p class="hint"><i>!</i><span>Mở từ TikTok? <b>Nhấn giữ nút 2 giây</b>, rồi chọn mở liên kết. Hoặc dán link <b>msccapital.vn/hocvienmsc</b> lên trình duyệt Google, Safari,...</span></p>
     </div>
-  </div>
-</section>
-
-<section class="qsec">
-  <div class="c">
-    <figure class="box fig rv">
-      <blockquote class="qc">
-        <p>“Khoản đầu tư tốt nhất là đầu tư vào chính bản thân bạn.”</p>
-        <cite>Warren Buffett</cite>
-      </blockquote>
-      <img class="bf" src="img/buffett-cut.webp" alt="Warren Buffett" width="862" height="900" loading="lazy">
-      <figcaption class="tg">Học Viện MSC</figcaption>
-    </figure>
   </div>
 </section>
 

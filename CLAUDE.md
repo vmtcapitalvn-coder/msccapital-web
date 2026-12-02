@@ -57,3 +57,4 @@ Website team MSC Capital, host trên GitHub Pages (tên miền trong `CNAME`), r
 - 03/12/2026 /hocvienmsc: khung vàng Buffett (img/buffett-cut.webp) đặt NGAY DƯỚI đầu trang, câu 1 người dùng chọn: "Khoản đầu tư tốt nhất là đầu tư vào chính bản thân bạn." — Warren Buffett. Tít Anton giãn dòng 1,45; tít đầu trang 1,5 (dấu Ễ/Ậ từng chạm nhau).
 - 03/12/2026 /hocvienmsc trên MÁY TÍNH (≥961px): khung Buffett thu gọn (.mfig, cao 200px) nằm trong cột phải đầu trang, TRÊN 2 nút; khung lớn .qsec chỉ hiện trên điện thoại/tablet.
 - 03/12/2026 khung Buffett: thẻ câu nói KHÔNG được che mặt Warren (người dùng nhắc). Chữ và ảnh nằm ở 2 ô riêng (grid/flex), không đặt chồng tuyệt đối; kiểm ở 1440/1280/1024/800/390px.
+- 03/12/2026 điện thoại cũng dùng khung Buffett GỌN (.mfig) trên 2 nút như máy tính; đã BỎ hẳn khung lớn .qsec (chiếm diện tích).
