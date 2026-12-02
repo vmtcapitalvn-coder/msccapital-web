@@ -236,6 +236,61 @@ footer{border-top:var(--bw) solid var(--ink)}
 .end .acts{min-width:400px}
 @media(max-width:960px){.end .acts{min-width:0;max-width:none}}
 @media(max-width:640px){.bt.two .bx{padding:12px 16px 12px 18px}.bt.two .tx b{font-size:15.5px}}
+
+/* khung mo dau: Buffett nen vang (04/12) */
+.fig{position:relative;aspect-ratio:5/4;overflow:hidden;background:var(--y)}
+.fig::before{content:"";position:absolute;inset:0;background:radial-gradient(rgba(27,26,23,.13) 1.3px,transparent 1.7px) 0 0/10px 10px;-webkit-mask:linear-gradient(115deg,transparent 35%,#000 75%);mask:linear-gradient(115deg,transparent 35%,#000 75%)}
+.fig .bf{position:absolute;right:-7%;bottom:0;height:84%;width:auto;max-width:none;filter:drop-shadow(6px 0 0 rgba(27,26,23,.9))}
+.fig .qc{position:absolute;left:5%;top:8%;width:46%;background:var(--card);border:var(--bw) solid var(--ink);box-shadow:var(--sh);padding:20px 22px}
+.fig .qc p{font-family:Anton,Impact,sans-serif;text-transform:uppercase;font-size:clamp(19px,1.8vw,24px);line-height:1.4;letter-spacing:.01em}
+.fig .qc cite{display:block;margin-top:12px;font-style:normal;font-size:13px;font-weight:600;color:var(--ink2);line-height:1.5}
+.fig .tg{position:absolute;left:6%;bottom:8%;background:var(--ink);color:var(--y);font-family:Anton,Impact,sans-serif;text-transform:uppercase;letter-spacing:.04em;font-size:18px;padding:5px 14px 4px}
+/* ve chung toi day du */
+#ve-msc .st{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));border-top:var(--bw) solid var(--ink);margin:0 0 var(--gap);padding:0}
+#ve-msc .st div{padding:22px 24px 24px;border-left:0}
+#ve-msc .st div+div{border-left:1px solid rgba(27,26,23,.18);padding-left:24px}
+#ve-msc .st b{font-size:44px}
+.ms{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:var(--gap)}
+.mc{padding:28px 30px 30px}
+.mc>p:not(.eb){margin-top:12px;color:var(--ink2);line-height:1.75}
+.mc b{color:var(--ink);font-weight:700}
+.mc.wide{grid-column:1/-1}
+.mc.yl{background:var(--y)}
+.mc.yl .eb{color:var(--ink)}
+.pl{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:16px;margin-top:22px}
+.pl div{border:var(--bw) solid var(--ink);background:var(--paper);padding:16px 18px}
+.pl i{font-style:normal;font-family:Anton,Impact,sans-serif;color:var(--r);font-size:16px}
+.pl b{display:block;font-size:22px;margin-top:4px}
+.pl small{display:block;color:var(--ink2);font-size:14px;margin-top:2px}
+.mc .qt{margin-top:14px;font-size:clamp(24px,2.2vw,30px);line-height:1.38;color:var(--ink)}
+.mc dl{display:grid;gap:14px;margin-top:20px;padding-top:18px;border-top:var(--bw) solid var(--ink)}
+.mc dt{font-weight:700;font-size:15.5px}
+.mc dd{font-size:14.5px;line-height:1.65;margin-top:2px}
+.gr{list-style:none;counter-reset:g;display:grid;gap:14px;margin-top:16px}
+.gr li{counter-increment:g;display:grid;grid-template-columns:34px 1fr;font-size:14.5px;line-height:1.65;color:var(--ink2)}
+.gr li::before{content:counter(g,decimal-leading-zero);grid-row:1/span 2;font-family:Anton,Impact,sans-serif;color:var(--r);font-size:17px;line-height:1.4}
+.gr li b{display:block;font-size:15.5px}
+@media(max-width:960px){
+  .ms{grid-template-columns:1fr}
+  .pl{grid-template-columns:1fr 1fr}
+  #ve-msc .st{grid-template-columns:1fr 1fr}
+  #ve-msc .st div:nth-child(3){border-left:0;padding-left:24px}
+  #ve-msc .st div:nth-child(n+3){border-top:1px solid rgba(27,26,23,.18)}
+}
+@media(max-width:640px){
+  .fig{aspect-ratio:4/5}
+  .fig .bf{height:70%;right:-8%}
+  .fig .qc{left:5%;right:5%;top:5%;width:auto;padding:16px 18px}
+  .fig .qc p{font-size:21px}
+  .fig .tg{bottom:5%;font-size:15px}
+  .mc{padding:22px 20px 24px}
+  #ve-msc .st div{padding:18px 16px 20px}
+  #ve-msc .st div:nth-child(3){padding-left:16px}
+  #ve-msc .st b{font-size:34px}
+  .pl{gap:10px}
+  .pl div{padding:12px 14px}
+  .pl b{font-size:18px}
+}
 </style>
 </head>
 <body>
@@ -264,10 +319,13 @@ footer{border-top:var(--bw) solid var(--ink)}
       </div>
       <p class="hint"><i>!</i><span>Mở từ TikTok? <b>Nhấn giữ nút 2 giây</b>, rồi chọn mở liên kết. Hoặc dán link <b>msccapital.vn/hocvienmsc</b> lên trình duyệt Google, Safari,...</span></p>
     </div>
-    <figure class="box panel rv">
-      <p class="bub">Thị trường ngắn hạn là cái máy bỏ phiếu, dài hạn là cái cân!</p>
-      <img class="otm" src="img/ong-thi-truong-point.png" alt="Ông Thị Trường">
-      <figcaption class="cap">Ông Thị Trường, nhân vật quen thuộc của kênh.</figcaption>
+    <figure class="box fig rv">
+      <img class="bf" src="img/buffett-cut.webp" alt="Warren Buffett" width="862" height="900">
+      <blockquote class="qc">
+        <p>“Thị trường ngắn hạn là cái máy bỏ phiếu, dài hạn là cái cân!”</p>
+        <cite>Benjamin Graham · người thầy của Warren Buffett</cite>
+      </blockquote>
+      <figcaption class="tg">Học Viện MSC</figcaption>
     </figure>
   </div>
 </section>
@@ -285,19 +343,41 @@ footer{border-top:var(--bw) solid var(--ink)}
 
 <section class="sec" id="ve-msc">
   <div class="c">
-    <div class="box ab rv">
-      <div class="abl">
-        <p class="eb">Về chúng tôi</p>
-        <h3 class="t">MSC Capital</h3>
-        <p>Đội ngũ đứng sau kênh Học Viện MSC. Đầu tư theo hệ thống, trung và dài hạn.</p>
-        <blockquote class="q">“Ít giao dịch, nhưng mỗi lần tham gia phải chắc.”</blockquote>
-      </div>
-      <div class="st">
-        <div><b>9</b><small>năm thực chiến</small></div>
-        <div><b>5</b><small>năm đào tạo</small></div>
-        <div><b>300+</b><small>học viên</small></div>
-        <div><b>2.000+</b><small>khách hàng</small></div>
-      </div>
+    <div class="sh rv"><p class="eb">Về chúng tôi</p><h2 class="t">MSC Capital</h2><p class="d">MSC – MSUNFLOWER Capital định hướng phương pháp đầu tư theo hệ thống, lan tỏa kiến thức tài chính thực chiến và đồng hành cùng nhà đầu tư hướng tới hiệu quả bền vững, dài hạn. Học Viện MSC là kênh giáo dục của đội ngũ.</p></div>
+    <div class="st box rv">
+      <div><b>9</b><small>năm giao dịch thực chiến của đội ngũ</small></div>
+      <div><b>5</b><small>năm đào tạo phân tích kỹ thuật</small></div>
+      <div><b>300+</b><small>học viên trong và ngoài nước</small></div>
+      <div><b>2.000+</b><small>khách hàng đầu tư chứng khoán</small></div>
+    </div>
+    <div class="ms">
+      <article class="box mc rv"><p class="eb">Sứ mệnh</p><p>Định hướng tư duy đầu tư chuẩn mực, hiệu quả. Giúp nhà đầu tư ra quyết định theo <b>kỷ luật và quy luật</b>, không theo đám đông và cảm xúc.</p></article>
+      <article class="box mc rv"><p class="eb">Tầm nhìn</p><p>Trong 5 năm đầu, trở thành một trong những tổ chức tiên phong trong lĩnh vực tài chính – chứng khoán. Dài hạn, hướng tới <b>công ty quản lý quỹ tư nhân</b> hoạt động hiệu quả hàng đầu Việt Nam.</p></article>
+      <article class="box mc wide rv"><p class="eb">Phương pháp</p><p>Xây dựng trên nền tảng học thuật của <b>Hiệp hội Phân tích Kỹ thuật Hoa Kỳ (CMT)</b>, kế thừa Lý thuyết Dow và sóng Elliott, chọn lọc cho đặc thù thị trường chứng khoán Việt Nam.</p>
+        <div class="pl">
+          <div><i>01</i><b class="t">Xu hướng</b><small>Giá tăng hay giảm?</small></div>
+          <div><i>02</i><b class="t">Biên độ</b><small>Bao nhiêu?</small></div>
+          <div><i>03</i><b class="t">Sóng</b><small>Như thế nào?</small></div>
+          <div><i>04</i><b class="t">Thời gian</b><small>Trong bao lâu?</small></div>
+        </div>
+      </article>
+      <article class="box mc yl rv"><p class="eb">Triết lý giao dịch</p><p class="qt t">Ít giao dịch, nhưng mỗi lần tham gia phải chắc.</p>
+        <dl>
+          <div><dt>Theo hệ thống</dt><dd>Giá chuyển động có quy luật. Đội ngũ chỉ ra quyết định khi đủ các yếu tố.</dd></div>
+          <div><dt>1–3 nhịp chính mỗi năm</dt><dd>Ưu tiên nắm giữ trung và dài hạn, kiên nhẫn chờ những con sóng lớn.</dd></div>
+          <div><dt>Tôn trọng rủi ro</dt><dd>Luôn xác định vùng an toàn. Hiệu quả được đo bằng cả quá trình.</dd></div>
+        </dl>
+      </article>
+      <article class="box mc rv"><p class="eb">Nguyên tắc vàng</p>
+        <ol class="gr">
+          <li><b>Tổng quan</b>Tầm nhìn đúng quyết định 70% thành công.</li>
+          <li><b>Đồng pha</b>Xu hướng đa khung cùng chiều thì sức mạnh cộng hưởng.</li>
+          <li><b>Tập trung</b>Dồn nguồn lực cho xu hướng chính, hạn chế pha điều chỉnh.</li>
+          <li><b>Quy luật</b>Bản chất thay vì tin tức nhiễu loạn.</li>
+          <li><b>Kiên nhẫn</b>Đi qua biến động ngắn hạn để tới hiệu quả dài hạn.</li>
+          <li><b>Kỷ luật</b>Không giúp đi nhanh, nhưng giúp đi bền.</li>
+        </ol>
+      </article>
     </div>
   </div>
 </section>
