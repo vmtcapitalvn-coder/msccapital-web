@@ -271,6 +271,36 @@ footer{border-top:var(--bw) solid var(--ink)}
   .pl div{padding:12px 14px}
   .pl b{font-size:18px}
 }
+
+/* nen dau trang: trang bao tai chinh co (chot 03/12, phuong an C) */
+.hero{position:relative;background:#ebe0c4;overflow:hidden}
+.hero::before{content:"";position:absolute;inset:0;background:url(img/bao.svg) center top/1440px auto repeat-y;opacity:.9}
+.hero::after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,rgba(242,234,214,.97) 0,rgba(242,234,214,.92) 42%,rgba(242,234,214,.5) 100%),radial-gradient(ellipse at 70% 40%,transparent 40%,rgba(120,95,50,.14) 100%)}
+.hero .c{position:relative;z-index:1}
+@media(max-width:960px){.hero::after{background:linear-gradient(180deg,rgba(242,234,214,.94),rgba(242,234,214,.86))}}
+
+/* gian dong them (03/12) */
+.bt.two .tx{gap:6px}
+.bt.two .tx b{line-height:1.5}
+.bt.two .tx small{line-height:1.6}
+.hint{line-height:1.8}
+.vc h3{line-height:1.65}
+.vc .b{gap:12px}
+.sh p.d{line-height:1.8}
+.st small,#ve-msc .st small{line-height:1.6;margin-top:10px}
+.mc>p:not(.eb){line-height:1.85}
+.mc .qt{line-height:1.45}
+.mc dl{gap:18px}
+.mc dt{line-height:1.5}
+.mc dd{line-height:1.75;margin-top:4px}
+.gr{gap:18px}
+.gr li{line-height:1.75}
+.gr li b{line-height:1.5;margin-bottom:2px}
+.pl b{line-height:1.35;margin-top:6px}
+.pl small{line-height:1.6;margin-top:4px}
+.fg ul{gap:12px;line-height:1.6}
+.fg p{line-height:1.7}
+.disc{line-height:1.85}
 </style>
 </head>
 <body>
