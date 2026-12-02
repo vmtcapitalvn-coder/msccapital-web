@@ -340,6 +340,19 @@ footer{border-top:var(--bw) solid var(--ink)}
   .mfig cite{display:flex;align-items:center;gap:8px;margin-top:8px;font-style:normal;font-size:12.5px;font-weight:700;color:var(--r);letter-spacing:.06em;text-transform:uppercase}
   .mfig cite::before{content:"";width:18px;height:2px;background:currentColor}
 }
+
+/* khong de the cau noi che mat Buffett: chu va anh nam o 2 o rieng (03/12) */
+@media(min-width:961px){
+  .mfig{display:grid;grid-template-columns:minmax(0,1fr) 192px;align-items:center;gap:6px;height:auto;min-height:200px;padding:16px 0 0 18px}
+  .mfig blockquote{position:relative;left:auto;top:auto;transform:none;width:auto;margin-bottom:16px}
+  .mfig p{font-size:clamp(16px,1.35vw,19px)}
+  .mfig img{position:relative;right:auto;bottom:auto;align-self:end;justify-self:end;height:200px;width:auto;margin-top:-16px}
+}
+@media(max-width:960px){
+  .fig{aspect-ratio:auto;display:flex;flex-direction:column;padding:22px 22px 0}
+  .fig .qc{position:relative;left:auto;right:auto;top:auto;transform:none;width:auto}
+  .fig .bf{position:relative;right:auto;bottom:auto;height:auto;width:min(66%,340px);align-self:flex-end;margin-top:14px}
+}
 </style>
 </head>
 <body>
