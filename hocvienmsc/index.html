@@ -31,8 +31,9 @@ body{font:400 16px/1.65 "Be Vietnam Pro",system-ui,sans-serif;color:var(--ink);b
 a{color:inherit;text-decoration:none;-webkit-touch-callout:default}
 img{display:block;max-width:100%}
 .c{max-width:1160px;margin:0 auto;padding:0 24px}
-.t{font-family:Anton,Impact,sans-serif;font-weight:400;text-transform:uppercase;letter-spacing:.005em;line-height:1.16}
-.eb{font-size:13px;font-weight:700;letter-spacing:.14em;text-transform:uppercase;color:var(--r)}
+.t{font-family:Anton,Impact,sans-serif;font-weight:400;text-transform:uppercase;letter-spacing:.012em;line-height:1.18}
+.eb{display:flex;align-items:center;gap:10px;font-size:12.5px;font-weight:700;letter-spacing:.16em;text-transform:uppercase;color:var(--r);line-height:1.4}
+.eb::before{content:"";width:22px;height:2px;background:currentColor}
 .box{background:var(--card);border:var(--bw) solid var(--line);box-shadow:var(--sh)}
 
 .top{background:var(--ink);color:var(--card)}
@@ -50,17 +51,17 @@ img{display:block;max-width:100%}
 .bt.p{background:var(--y)}
 .bt.s{background:var(--card)}
 .bt svg{width:20px;height:20px;flex:none;color:var(--r)}
-.hint{display:flex;gap:10px;align-items:flex-start;font-size:13.5px;line-height:1.55;color:var(--ink2)}
+.hint{display:flex;gap:12px;align-items:flex-start;font-size:13.5px;line-height:1.6;color:var(--ink2)}
 .hint i{flex:none;font-style:normal;width:20px;height:20px;border-radius:50%;background:var(--ink);color:var(--y);display:grid;place-items:center;font-size:12px;font-weight:700;margin-top:1px}
 .hint b{font-weight:700;color:var(--ink)}
 
-.hero{padding:64px 0 72px}
-.hero .c{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,6fr);gap:56px;align-items:center}
-.hero h1{font-size:clamp(44px,5.4vw,72px);margin-top:14px}
+.hero{padding:80px 0 88px}
+.hero .c{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,6fr);gap:64px;align-items:center}
+.hero h1{font-size:clamp(44px,5.2vw,70px);margin-top:18px;line-height:1.14}
 .hero h1 mark{background:linear-gradient(transparent 58%,var(--y) 58%,var(--y) 92%,transparent 92%);color:inherit;padding:0 .04em}
-.hero .sub{font-size:18px;color:var(--ink2);margin-top:18px;max-width:28em}
-.hero .acts{display:grid;gap:14px;margin-top:32px;max-width:440px}
-.hero .hint{margin-top:18px;max-width:440px}
+.hero .sub{font-size:17.5px;line-height:1.7;color:var(--ink2);margin-top:22px;max-width:25em}
+.hero .acts{display:grid;gap:14px;margin-top:34px;max-width:420px}
+.hero .hint{margin-top:20px;max-width:420px;padding-top:18px;border-top:1px dashed rgba(27,26,23,.28)}
 .panel{position:relative;aspect-ratio:4/3;overflow:hidden;background:#5e5446 url(img/pho.jpg) 38% 40%/cover no-repeat}
 .panel .otm{position:absolute;right:7%;bottom:0;height:78%;width:auto;animation:bob 3.4s ease-in-out infinite;transform-origin:bottom center}
 @keyframes bob{50%{transform:translateY(-5px)}}
@@ -69,14 +70,15 @@ img{display:block;max-width:100%}
 .panel .bub::before{content:"";position:absolute;right:calc(22% + 3px);bottom:-9px;z-index:1;border-width:10px 7px 0 0;border-style:solid;border-color:var(--card) transparent transparent transparent}
 .panel .cap{position:absolute;left:0;bottom:0;background:var(--y);border-top:var(--bw) solid var(--ink);border-right:var(--bw) solid var(--ink);padding:8px 14px;font-size:13.5px;font-weight:600;max-width:58%}
 
-.sec{padding:72px 0;border-top:var(--bw) solid var(--ink)}
-.sh{margin-bottom:32px;max-width:640px}
-.sh h2{font-size:clamp(32px,3.6vw,44px);margin-top:10px}
-.bar{display:flex;align-items:center;justify-content:space-between;gap:16px;margin-bottom:24px}
+.sec{padding:88px 0;border-top:var(--bw) solid var(--ink)}
+.sh{margin-bottom:36px;max-width:640px}
+.sh h2{font-size:clamp(32px,3.4vw,44px);margin-top:12px}
+.sh p.d{margin-top:12px;color:var(--ink2);font-size:16px;line-height:1.65;max-width:34em}
+.bar{display:flex;align-items:flex-end;justify-content:space-between;gap:16px;margin-bottom:28px;border-bottom:1px solid rgba(27,26,23,.18)}
 .tabs{display:flex;gap:24px}
-.tabs button{font:inherit;font-size:15px;font-weight:600;color:var(--mute);background:none;border:0;padding:4px 0;border-bottom:3px solid transparent;cursor:pointer}
+.tabs button{font:inherit;font-size:15px;font-weight:600;color:var(--mute);background:none;border:0;padding:8px 0 10px;margin-bottom:-1px;border-bottom:3px solid transparent;cursor:pointer}
 .tabs button.on{color:var(--ink);border-color:var(--y)}
-.lk{font-weight:600;font-size:15px;border-bottom:2px solid var(--y)}
+.lk{font-weight:600;font-size:15px;border-bottom:2px solid var(--y);margin-bottom:10px}
 .lk:hover{color:var(--r)}
 
 .grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:var(--gap)}
@@ -84,34 +86,39 @@ img{display:block;max-width:100%}
 .vc:hover{transform:translate(-2px,-2px);box-shadow:6px 6px 0 var(--ink)}
 .vc .th{aspect-ratio:16/9;border-bottom:var(--bw) solid var(--ink);background:#e3d8bd;overflow:hidden}
 .vc .th img{width:100%;height:100%;object-fit:cover}
-.vc .b{padding:14px 16px 16px;display:flex;flex-direction:column;gap:8px;flex:1}
-.vc h3{font-size:16px;font-weight:600;line-height:1.45;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.vc .b{padding:16px 18px 18px;display:flex;flex-direction:column;gap:10px;flex:1}
+.vc h3{font-size:16px;font-weight:600;line-height:1.5;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
 .vc .m{margin-top:auto;font-size:13px;color:var(--mute)}
 
 .learn{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:var(--gap)}
-.lp .li{aspect-ratio:4/3;border-bottom:var(--bw) solid var(--ink);background:#e3d8bd center/cover no-repeat;overflow:hidden;display:grid;place-items:end center}
+.lp{display:flex;flex-direction:column}
+.lp .li{position:relative;aspect-ratio:4/3;border-bottom:var(--bw) solid var(--ink);background:#e3d8bd center/cover no-repeat;overflow:hidden}
 .lp .li.y{background-color:var(--y)}
-.lp .li img{height:86%;width:auto}
-.lp .li .ph{height:auto;width:58%;align-self:center;filter:grayscale(1);border:var(--bw) solid var(--ink)}
-.lp .b{padding:16px 18px 18px}
-.lp h3{font-size:22px}
-.lp p{margin-top:6px;font-size:14.5px;color:var(--ink2)}
+.lp .li img{position:absolute;left:50%;bottom:0;height:88%;width:auto;max-width:none;transform:translateX(-50%)}
+.lp .li .ph{top:50%;bottom:auto;height:78%;transform:translate(-50%,-50%);filter:grayscale(1);border:var(--bw) solid var(--ink)}
+.lp .b{padding:20px 20px 22px;flex:1}
+.lp h3{font-size:21px}
+.lp p{margin-top:8px;font-size:14.5px;line-height:1.6;color:var(--ink2)}
 
 .duo{display:grid;grid-template-columns:minmax(0,7fr) minmax(0,5fr);gap:var(--gap);align-items:stretch}
-.ab{padding:32px;display:flex;flex-direction:column}
-.ab .lg{height:40px;width:auto}
-.ab p{margin:16px 0 28px;color:var(--ink2)}
+.ab{padding:36px;display:flex;flex-direction:column}
+.ab h3{font-size:clamp(28px,2.6vw,34px);margin-top:12px}
+.ab>p:not(.eb){margin:16px 0 32px;color:var(--ink2);line-height:1.7;max-width:36em}
 .st{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));margin-top:auto;padding-top:0;border-top:var(--bw) solid var(--ink)}
-.st div{padding-top:16px}
+.q{margin:0 0 32px;padding:4px 0 4px 18px;border-left:4px solid var(--y);font-weight:600;font-size:17px;line-height:1.55}
+.st div{padding-top:20px}
+.st div+div{padding-left:18px;border-left:1px solid rgba(27,26,23,.18)}
 .st b{display:block;font-family:Anton,Impact,sans-serif;font-weight:400;font-size:34px;line-height:1}
-.st small{display:block;margin-top:6px;font-size:13px;color:var(--ink2);line-height:1.4}
-.gf{padding:32px;display:flex;flex-direction:column}
-.gf h3{font-size:28px;margin-top:10px;line-height:1.26}
-.gf ol{list-style:none;counter-reset:s;margin:18px 0 22px;display:grid;gap:12px}
-.gf li{counter-increment:s;display:flex;gap:12px;align-items:baseline;font-size:15.5px}
+.st small{display:block;margin-top:8px;font-size:13px;color:var(--ink2);line-height:1.4}
+.gf{padding:36px;display:flex;flex-direction:column}
+.gf h3{font-size:clamp(26px,2.4vw,30px);margin-top:12px;line-height:1.24}
+.gf ol{list-style:none;counter-reset:s;margin:22px 0 28px;display:grid;gap:14px}
+.gf li{counter-increment:s;display:flex;gap:14px;align-items:baseline;font-size:15.5px;line-height:1.55}
 .gf li::before{content:counter(s);flex:none;font-family:Anton,Impact,sans-serif;font-size:18px;color:var(--r);width:18px}
 .gf li a{border-bottom:2px solid var(--y)}
-.gf .bt{width:100%;margin-top:12px}
+.gf .bt{width:100%}
+.gf .bt+.bt{margin-top:14px}
+.gf .acts{margin-top:auto}
 
 footer{background:var(--ink);color:#cfc7b2;padding:48px 0 36px}
 .fg{display:grid;grid-template-columns:minmax(0,2fr) minmax(0,1fr) minmax(0,1fr);gap:var(--gap)}
@@ -139,19 +146,29 @@ footer{background:var(--ink);color:#cfc7b2;padding:48px 0 36px}
   .c{padding:0 18px}
   :root{--gap:20px}
   .top .nm{font-size:16px}
-  .hero{padding:36px 0 48px}
-  .hero .sub{font-size:16.5px}
+  .hero{padding:40px 0 56px}
+  .hero h1{margin-top:14px}
+  .hero .sub{font-size:16.5px;margin-top:16px}
+  .hero .acts{margin-top:26px}
   .hero .acts{max-width:none}
   .panel .bub{font-size:13.5px;max-width:62%}
   .panel .cap{display:none}
-  .sec{padding:52px 0}
-  .grid{grid-template-columns:1fr}
-  .learn{gap:16px}
-  .lp .b{padding:12px 12px 14px}
-  .lp h3{font-size:18px}
-  .lp p{font-size:13.5px}
-  .ab,.gf{padding:22px}
-  .st{grid-template-columns:1fr 1fr}
+  .sec{padding:60px 0}
+  .sh{margin-bottom:26px}
+  .sh p.d{font-size:15px}
+  /* video: luot ngang tren dien thoai */
+  .grid{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;gap:16px;margin:0 -18px;padding:0 18px 12px;scroll-padding:0 18px;scrollbar-width:none}
+  .grid::-webkit-scrollbar{display:none}
+  .grid>.vc{flex:0 0 84%;scroll-snap-align:start}
+  .learn{grid-template-columns:1fr;gap:16px}
+  .lp{flex-direction:row}
+  .lp .li{flex:0 0 38%;aspect-ratio:auto;min-height:124px;border-bottom:0;border-right:var(--bw) solid var(--ink)}
+  .lp .b{padding:16px}
+  .lp h3{font-size:19px}
+  .lp p{font-size:14px;margin-top:6px}
+  .ab,.gf{padding:26px 22px}
+  .st{grid-template-columns:1fr 1fr;row-gap:4px}
+  .st div:nth-child(3){padding-left:0;border-left:0}
   .st b{font-size:30px}
 }
 </style>
@@ -193,7 +210,7 @@ footer{background:var(--ink);color:#cfc7b2;padding:48px 0 36px}
 
 <section class="sec" id="bai-hoc">
   <div class="c">
-    <div class="sh rv"><p class="eb">Mới trên YouTube</p><h2 class="t">Bài học mới</h2></div>
+    <div class="sh rv"><p class="eb">Mới trên YouTube</p><h2 class="t">Bài học mới</h2><p class="d">Mỗi video là một câu chuyện đầu tư có thật, kể ngắn gọn và dễ nhớ.</p></div>
     <div class="bar rv">
       <div class="tabs"><button type="button" class="on" data-k="new">Mới nhất</button><button type="button" data-k="top">Xem nhiều</button></div>
       <a class="lk" href="https://www.youtube.com/@H%E1%BB%8DcVi%E1%BB%87nMSC" target="_blank" rel="noopener">Xem tất cả</a>
@@ -204,7 +221,7 @@ footer{background:var(--ink);color:#cfc7b2;padding:48px 0 36px}
 
 <section class="sec" id="hoc-gi">
   <div class="c">
-    <div class="sh rv"><p class="eb">Nội dung</p><h2 class="t">Học gì ở đây?</h2></div>
+    <div class="sh rv"><p class="eb">Nội dung</p><h2 class="t">Học gì ở đây?</h2><p class="d">Bốn chủ đề xuyên suốt các bài học của kênh.</p></div>
     <div class="learn">
       <article class="box lp rv"><div class="li" style="background-image:url(img/thu-vien.jpg)"></div><div class="b"><h3 class="t">Đầu tư giá trị</h3><p>Nguyên lý của Buffett và Graham qua những câu chuyện thật.</p></div></article>
       <article class="box lp rv"><div class="li y"><img src="img/ong-thi-truong-wave.png" alt=""></div><div class="b"><h3 class="t">Ông Thị Trường</h3><p>Không để cảm xúc của thị trường dắt mũi.</p></div></article>
@@ -217,10 +234,12 @@ footer{background:var(--ink);color:#cfc7b2;padding:48px 0 36px}
 <section class="sec" id="ve-msc">
   <div class="c duo">
     <div class="box ab rv">
-      <img class="lg" src="img/logo-msc-ngang.png" alt="MSC Capital">
+      <p class="eb">Về chúng tôi</p>
+      <h3 class="t">MSC Capital</h3>
       <p>Học Viện MSC là kênh giáo dục của MSC – MSUNFLOWER Capital: định hướng phương pháp đầu tư theo hệ thống, lan tỏa kiến thức tài chính thực chiến và đồng hành cùng nhà đầu tư hướng tới hiệu quả bền vững, dài hạn.</p>
+      <blockquote class="q">“Ít giao dịch, nhưng mỗi lần tham gia phải chắc.”</blockquote>
       <div class="st">
-        <div><b>9</b><small>năm giao dịch thực chiến</small></div>
+        <div><b>9</b><small>năm thực chiến</small></div>
         <div><b>5</b><small>năm đào tạo</small></div>
         <div><b>300+</b><small>học viên</small></div>
         <div><b>2.000+</b><small>khách hàng</small></div>
@@ -234,8 +253,10 @@ footer{background:var(--ink);color:#cfc7b2;padding:48px 0 36px}
         <li><span>Nhắn Zalo để xác nhận tài khoản</span></li>
         <li><span>Nhận khóa học từ MSC Capital</span></li>
       </ol>
+      <div class="acts">
       <a class="bt p" href="https://www.mbs.com.vn/mo-tai-khoan/?broker=TUUV" target="_blank" rel="noopener"><span class="bx">Mở tài khoản MBS</span></a>
       <a class="bt s" href="https://zalo.me/0869127908" target="_blank" rel="noopener"><span class="bx">Đã có tài khoản, nhắn tin</span></a>
+      </div>
     </div>
   </div>
 </section>
