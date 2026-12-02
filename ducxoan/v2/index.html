@@ -28,7 +28,7 @@
 html.light{--bg:#f7f6f2;--s1:#ffffff;--s2:#efeee9;--line:rgba(13,27,51,.10);--line2:rgba(13,27,51,.18);--ink:#0d1b33;--ink2:#46516a;--mute:#727a8c;--acc:#9c7a0e;--acc-ink:#fff;--acc-h:#876a0b}
 *{box-sizing:border-box;margin:0;padding:0;min-width:0}
 html{background:var(--bg);scroll-behavior:smooth}
-body{font:400 16px/1.65 "Be Vietnam Pro",system-ui,sans-serif;color:var(--ink);background:var(--bg);-webkit-font-smoothing:antialiased;text-rendering:optimizeLegibility}
+body{font:400 16px/1.65 "Be Vietnam Pro",system-ui,sans-serif;color:var(--ink);background:var(--bg);min-height:100vh;-webkit-font-smoothing:antialiased;text-rendering:optimizeLegibility}
 a{color:inherit;text-decoration:none}
 img{display:block;max-width:100%}
 .c{max-width:calc(var(--w) + 48px);margin:0 auto;padding:0 24px}
@@ -212,9 +212,34 @@ footer{padding:72px 0 48px}
   .gift .acts{flex-direction:column}.gift .acts .bt{width:100%}
   .bt2{grid-template-columns:1fr}
 }
+
+/* nen lay tu ban v1 (02/12): bieu do trong suot + quang sang xanh/vang + luoi mo */
+body{background:
+  linear-gradient(90deg,#0b1220 0,rgba(11,18,32,.92) 38%,rgba(11,18,32,.35) 62%,transparent 80%) 0 0/100% 760px no-repeat,
+  url(/assets/bg/dark-lines.svg) center 0/max(100%,1100px) auto no-repeat,
+  radial-gradient(760px 560px at 0% 0%,rgba(41,98,255,.22),transparent 70%),
+  radial-gradient(680px 560px at 100% 4%,rgba(247,181,0,.12),transparent 70%),
+  radial-gradient(900px 700px at 50% 100%,rgba(41,98,255,.12),transparent 70%),
+  linear-gradient(180deg,#0c1a36 0,#0b1220 620px,#0b1220 100%)}
+html.light body{background:
+  linear-gradient(90deg,#f1f3f6 0,rgba(241,243,246,.92) 38%,rgba(241,243,246,.35) 62%,transparent 80%) 0 0/100% 760px no-repeat,
+  url(/assets/bg/light-lines.svg) center 0/max(100%,1100px) auto no-repeat,
+  radial-gradient(760px 560px at 0% 0%,rgba(41,98,255,.12),transparent 70%),
+  radial-gradient(680px 560px at 100% 4%,rgba(247,181,0,.14),transparent 70%),
+  radial-gradient(900px 700px at 50% 100%,rgba(41,98,255,.07),transparent 70%),
+  linear-gradient(180deg,#eef2fa 0,#f7f6f2 620px)}
+.bgx{position:fixed;inset:0;z-index:0;pointer-events:none;background-image:linear-gradient(rgba(140,160,200,.05) 1px,transparent 1px),linear-gradient(90deg,rgba(140,160,200,.05) 1px,transparent 1px);background-size:44px 44px;-webkit-mask-image:radial-gradient(ellipse 80% 60% at 50% 15%,#000 25%,transparent 75%);mask-image:radial-gradient(ellipse 80% 60% at 50% 15%,#000 25%,transparent 75%)}
+html.light .bgx{background-image:linear-gradient(rgba(13,27,51,.045) 1px,transparent 1px),linear-gradient(90deg,rgba(13,27,51,.045) 1px,transparent 1px)}
+.top,section,footer{position:relative;z-index:1}
+@media(max-width:960px){
+  body{background-size:100% 0,0 0,auto,auto,auto,auto}
+  html.light body{background-size:100% 0,0 0,auto,auto,auto,auto}
+}
+.top{background:color-mix(in srgb,var(--bg) 82%,transparent)}
 </style>
 </head>
 <body>
+<div class="bgx" aria-hidden="true"></div>
 
 <header class="top">
   <div class="c">
