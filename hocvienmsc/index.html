@@ -171,6 +171,59 @@ footer{background:var(--ink);color:#cfc7b2;padding:48px 0 36px}
   .st div:nth-child(3){padding-left:0;border-left:0}
   .st b{font-size:30px}
 }
+
+/* ==== trong tam 04/12: tang khoa hoc + mo tai khoan hom nay ==== */
+.top nav{margin-left:auto}
+.ncta{margin-left:8px;background:var(--y);color:var(--ink);font-weight:700;font-size:14px;padding:8px 16px;border:2px solid var(--y)}
+.ncta:hover{background:transparent;color:var(--y)}
+.hero .sub b{color:var(--ink);font-weight:700}
+.bt .bx svg{color:currentColor;width:18px;height:18px}
+.steps{list-style:none;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:var(--gap);counter-reset:none}
+.steps li{position:relative;padding:28px 28px 26px;display:flex;flex-direction:column;align-items:flex-start}
+.steps li.y{background:var(--y)}
+.steps .n{font-family:Anton,Impact,sans-serif;font-size:56px;line-height:1;color:var(--r)}
+.steps li.y .n{color:var(--ink)}
+.steps h3{font-size:24px;margin-top:14px}
+.steps p{margin-top:8px;color:var(--ink2);font-size:15px;line-height:1.7;flex:1}
+.steps li.y p{color:var(--ink)}
+.steps .lk{margin:18px 0 0}
+.steps .ok{margin-top:18px;font-family:Anton,Impact,sans-serif;font-size:20px;text-transform:uppercase;letter-spacing:.03em;background:var(--ink);color:var(--y);padding:4px 12px 3px}
+.ab{display:grid;grid-template-columns:minmax(0,7fr) minmax(0,5fr);gap:48px;align-items:center;padding:40px}
+.ab .st{margin-top:0;border-top:0;grid-template-columns:1fr 1fr;row-gap:8px}
+.ab .st div{padding:16px 0 16px 20px;border-left:var(--bw) solid var(--ink)}
+.ab .st div+div{border-left:var(--bw) solid var(--ink);padding-left:20px}
+.abl>p:not(.eb){margin:16px 0 26px;color:var(--ink2);line-height:1.75}
+.abl .q{margin:0}
+.end{background:var(--y);border-top:var(--bw) solid var(--ink);padding:72px 0}
+.end .c{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:40px;align-items:center}
+.end .eb{color:var(--ink)}
+.end h2{font-size:clamp(30px,3.4vw,46px);margin-top:12px}
+.end .acts{display:grid;gap:14px;min-width:320px}
+.bt.k{background:var(--ink);color:var(--y)}
+.bt.k:hover{box-shadow:5px 5px 0 var(--card)}
+footer{border-top:var(--bw) solid var(--ink)}
+.dock{display:none}
+@media(max-width:960px){
+  .ncta{margin-left:auto}
+  .steps{grid-template-columns:1fr}
+  .steps li{display:grid;grid-template-columns:64px 1fr;column-gap:6px;align-items:start;padding:22px}
+  .steps .n{grid-row:1/span 4;font-size:48px}
+  .steps h3{margin-top:2px}
+  .steps .lk,.steps .ok{justify-self:start}
+  .ab{grid-template-columns:1fr;gap:28px}
+  .end .c{grid-template-columns:1fr;gap:28px}
+  .end .acts{min-width:0}
+}
+@media(max-width:640px){
+  .ncta{font-size:13px;padding:6px 12px}
+  .top .nm{display:none}
+  .ab{padding:26px 22px}
+  .end{padding:56px 0 96px}
+  .dock{position:fixed;left:12px;right:12px;bottom:12px;z-index:50;display:flex;align-items:center;justify-content:center;gap:10px;min-height:54px;background:var(--y);border:var(--bw) solid var(--ink);box-shadow:var(--sh);font-weight:700;font-size:15px;padding:0 16px;transform:translateY(140%);transition:transform .3s ease}
+  .dock svg{width:18px;height:18px;flex:none}
+  .dock.on{transform:none}
+  footer{padding-bottom:96px}
+}
 </style>
 </head>
 <body>
@@ -180,23 +233,23 @@ footer{background:var(--ink);color:#cfc7b2;padding:48px 0 36px}
     <a class="lg" href="#"><img src="img/logo-msc-ngang.png" alt="MSC Capital"></a>
     <span class="nm">Học Viện MSC</span>
     <nav aria-label="Mục">
+      <a href="#khoa-hoc">Nhận khóa học</a>
       <a href="#bai-hoc">Bài học</a>
-      <a href="#hoc-gi">Học gì</a>
       <a href="#ve-msc">Về MSC</a>
-      <a href="#khoa-hoc">Khóa học</a>
     </nav>
+    <a class="ncta" href="https://www.mbs.com.vn/mo-tai-khoan/?broker=TUUV" target="_blank" rel="noopener">Mở tài khoản</a>
   </div>
 </header>
 
 <section class="hero">
   <div class="c">
     <div class="rv">
-      <p class="eb">Kênh YouTube Học Viện MSC</p>
-      <h1 class="t">Học đầu tư<br>kiểu <mark>Buffett</mark></h1>
-      <p class="sub">Tư duy đầu tư giá trị, quản trị rủi ro và bài học từ những nhà đầu tư lớn, kể lại bằng tranh.</p>
+      <p class="eb">Quà tặng từ Học Viện MSC</p>
+      <h1 class="t">Mở tài khoản,<br>nhận khóa học <mark>miễn phí</mark></h1>
+      <p class="sub">Mở tài khoản chứng khoán MBS online, nhận khóa học <b>nhập môn phân tích kỹ thuật 5 buổi</b> do MSC Capital trực tiếp đào tạo. Bắt đầu đầu tư ngay hôm nay.</p>
       <div class="acts">
-        <a class="bt p" href="https://www.youtube.com/@H%E1%BB%8DcVi%E1%BB%87nMSC?sub_confirmation=1" target="_blank" rel="noopener"><span class="bx"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M23 7.2a3 3 0 0 0-2.1-2.1C19 4.6 12 4.6 12 4.6s-7 0-8.9.5A3 3 0 0 0 1 7.2 31 31 0 0 0 .5 12a31 31 0 0 0 .5 4.8 3 3 0 0 0 2.1 2.1c1.9.5 8.9.5 8.9.5s7 0 8.9-.5a3 3 0 0 0 2.1-2.1 31 31 0 0 0 .5-4.8 31 31 0 0 0-.5-4.8zM9.7 15.1V8.9L15.5 12z"/></svg>Đăng ký kênh YouTube</span></a>
-        <a class="bt s" href="https://zalo.me/g/ux8l6ptfvc6hzdsjsury" target="_blank" rel="noopener"><span class="bx">Tham gia nhóm chiến lược MSC Capital</span></a>
+        <a class="bt p" href="https://www.mbs.com.vn/mo-tai-khoan/?broker=TUUV" target="_blank" rel="noopener"><span class="bx">Mở tài khoản MBS ngay hôm nay<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span></a>
+        <a class="bt s" href="https://zalo.me/0869127908" target="_blank" rel="noopener"><span class="bx">Đã có tài khoản? Nhắn Zalo</span></a>
       </div>
       <p class="hint"><i>!</i><span>Mở từ TikTok? <b>Nhấn giữ nút 2 giây</b>, rồi chọn mở liên kết. Hoặc dán link <b>msccapital.vn/hocvienmsc</b> lên trình duyệt Google, Safari,...</span></p>
     </div>
@@ -208,9 +261,20 @@ footer{background:var(--ink);color:#cfc7b2;padding:48px 0 36px}
   </div>
 </section>
 
+<section class="sec" id="khoa-hoc">
+  <div class="c">
+    <div class="sh rv"><p class="eb">Cách nhận quà</p><h2 class="t">3 bước nhận khóa học</h2><p class="d">Làm online, không cần ra quầy giao dịch.</p></div>
+    <ol class="steps">
+      <li class="box rv"><span class="n">1</span><h3 class="t">Mở tài khoản</h3><p>Mở tài khoản chứng khoán MBS online qua đường link của MSC Capital.</p><a class="lk" href="https://www.mbs.com.vn/mo-tai-khoan/?broker=TUUV" target="_blank" rel="noopener">Mở tài khoản MBS</a></li>
+      <li class="box rv"><span class="n">2</span><h3 class="t">Nhắn Zalo</h3><p>Gửi tin nhắn để MSC Capital xác nhận tài khoản của bạn.</p><a class="lk" href="https://zalo.me/0869127908" target="_blank" rel="noopener">Nhắn Zalo xác nhận</a></li>
+      <li class="box rv y"><span class="n">3</span><h3 class="t">Nhận khóa học</h3><p>Khóa nhập môn phân tích kỹ thuật 5 buổi, do MSC Capital trực tiếp đào tạo.</p><span class="ok">Miễn phí</span></li>
+    </ol>
+  </div>
+</section>
+
 <section class="sec" id="bai-hoc">
   <div class="c">
-    <div class="sh rv"><p class="eb">Mới trên YouTube</p><h2 class="t">Bài học mới</h2><p class="d">Mỗi video là một câu chuyện đầu tư có thật, kể ngắn gọn và dễ nhớ.</p></div>
+    <div class="sh rv"><p class="eb">Học thử trước</p><h2 class="t">Bài học trên YouTube</h2><p class="d">Xem cách Học Viện MSC kể chuyện đầu tư trước khi vào khóa học.</p></div>
     <div class="bar rv">
       <div class="tabs"><button type="button" class="on" data-k="new">Mới nhất</button><button type="button" data-k="top">Xem nhiều</button></div>
       <a class="lk" href="https://www.youtube.com/@H%E1%BB%8DcVi%E1%BB%87nMSC" target="_blank" rel="noopener">Xem tất cả</a>
@@ -219,25 +283,15 @@ footer{background:var(--ink);color:#cfc7b2;padding:48px 0 36px}
   </div>
 </section>
 
-<section class="sec" id="hoc-gi">
-  <div class="c">
-    <div class="sh rv"><p class="eb">Nội dung</p><h2 class="t">Học gì ở đây?</h2><p class="d">Bốn chủ đề xuyên suốt các bài học của kênh.</p></div>
-    <div class="learn">
-      <article class="box lp rv"><div class="li" style="background-image:url(img/thu-vien.jpg)"></div><div class="b"><h3 class="t">Đầu tư giá trị</h3><p>Nguyên lý của Buffett và Graham qua những câu chuyện thật.</p></div></article>
-      <article class="box lp rv"><div class="li y"><img src="img/ong-thi-truong-wave.png" alt=""></div><div class="b"><h3 class="t">Ông Thị Trường</h3><p>Không để cảm xúc của thị trường dắt mũi.</p></div></article>
-      <article class="box lp rv"><div class="li y"><img class="ph" src="img/buffett.jpg" alt="Warren Buffett"></div><div class="b"><h3 class="t">Hào kinh tế</h3><p>Nhận diện doanh nghiệp có lợi thế bền vững.</p></div></article>
-      <article class="box lp rv"><div class="li" style="background-image:url(img/san-giao-dich.jpg)"></div><div class="b"><h3 class="t">Quản trị rủi ro</h3><p>Tiền mặt, tỷ trọng, kỷ luật: sống sót trước, giàu sau.</p></div></article>
-    </div>
-  </div>
-</section>
-
 <section class="sec" id="ve-msc">
-  <div class="c duo">
+  <div class="c">
     <div class="box ab rv">
-      <p class="eb">Về chúng tôi</p>
-      <h3 class="t">MSC Capital</h3>
-      <p>Học Viện MSC là kênh giáo dục của MSC – MSUNFLOWER Capital: định hướng phương pháp đầu tư theo hệ thống, lan tỏa kiến thức tài chính thực chiến và đồng hành cùng nhà đầu tư hướng tới hiệu quả bền vững, dài hạn.</p>
-      <blockquote class="q">“Ít giao dịch, nhưng mỗi lần tham gia phải chắc.”</blockquote>
+      <div class="abl">
+        <p class="eb">Người đào tạo</p>
+        <h3 class="t">MSC Capital</h3>
+        <p>Học Viện MSC là kênh giáo dục của MSC – MSUNFLOWER Capital: định hướng phương pháp đầu tư theo hệ thống, lan tỏa kiến thức tài chính thực chiến và đồng hành cùng nhà đầu tư hướng tới hiệu quả bền vững, dài hạn.</p>
+        <blockquote class="q">“Ít giao dịch, nhưng mỗi lần tham gia phải chắc.”</blockquote>
+      </div>
       <div class="st">
         <div><b>9</b><small>năm thực chiến</small></div>
         <div><b>5</b><small>năm đào tạo</small></div>
@@ -245,21 +299,23 @@ footer{background:var(--ink);color:#cfc7b2;padding:48px 0 36px}
         <div><b>2.000+</b><small>khách hàng</small></div>
       </div>
     </div>
-    <div class="box gf rv" id="khoa-hoc">
-      <p class="eb">Quà tặng</p>
-      <h3 class="t">Khóa học nhập môn phân tích kỹ thuật miễn phí</h3>
-      <ol>
-        <li><span>Mở tài khoản chứng khoán MBS online <a href="https://www.mbs.com.vn/mo-tai-khoan/?broker=TUUV" target="_blank" rel="noopener">tại đây</a></span></li>
-        <li><span>Nhắn Zalo để xác nhận tài khoản</span></li>
-        <li><span>Nhận khóa học từ MSC Capital</span></li>
-      </ol>
-      <div class="acts">
-      <a class="bt p" href="https://www.mbs.com.vn/mo-tai-khoan/?broker=TUUV" target="_blank" rel="noopener"><span class="bx">Mở tài khoản MBS</span></a>
-      <a class="bt s" href="https://zalo.me/0869127908" target="_blank" rel="noopener"><span class="bx">Đã có tài khoản, nhắn tin</span></a>
-      </div>
+  </div>
+</section>
+
+<section class="end">
+  <div class="c">
+    <div class="rv">
+      <p class="eb">Bắt đầu ngay hôm nay</p>
+      <h2 class="t">Mở tài khoản chứng khoán,<br>nhận khóa học miễn phí</h2>
+    </div>
+    <div class="acts rv">
+      <a class="bt k" href="https://www.mbs.com.vn/mo-tai-khoan/?broker=TUUV" target="_blank" rel="noopener"><span class="bx">Mở tài khoản MBS<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span></a>
+      <a class="bt s" href="https://zalo.me/0869127908" target="_blank" rel="noopener"><span class="bx">Đã có tài khoản, nhắn Zalo</span></a>
     </div>
   </div>
 </section>
+
+<a class="dock" id="dock" href="https://www.mbs.com.vn/mo-tai-khoan/?broker=TUUV" target="_blank" rel="noopener"><span>Mở tài khoản · nhận khóa học miễn phí</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
 
 <footer>
   <div class="c">
@@ -299,6 +355,14 @@ footer{background:var(--ink);color:#cfc7b2;padding:48px 0 36px}
   const els = document.querySelectorAll('.rv');
   if (!('IntersectionObserver' in window)) els.forEach(e => e.classList.add('in'));
   else { const io = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); } }), { threshold: .1 }); els.forEach(e => io.observe(e)); }
+  /* thanh mo tai khoan duoi day man hinh dien thoai: hien khi da qua phan mo dau, an o phan cuoi */
+  const dock = document.getElementById('dock'), hero = document.querySelector('.hero'), end = document.querySelector('.end');
+  if (dock && 'IntersectionObserver' in window) {
+    let h = true, e = false;
+    const up = () => dock.classList.toggle('on', !h && !e);
+    new IntersectionObserver(x => { h = x[0].isIntersecting; up(); }).observe(hero);
+    new IntersectionObserver(x => { e = x[0].isIntersecting; up(); }).observe(end);
+  }
 }
 </script>
 </body>
