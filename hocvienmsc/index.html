@@ -360,6 +360,13 @@ footer{border-top:var(--bw) solid var(--ink)}
   .mfig cite{font-size:11px;margin-top:6px}
   .mfig img{height:130px;margin-top:-12px}
 }
+
+/* nen trang bao cu cho TOAN TRANG, phu kin moi chieu rong (03/12) */
+html,body{background:linear-gradient(rgba(242,234,214,.84),rgba(242,234,214,.84)),url(img/bao.svg) center top/1440px auto repeat,#ebe0c4}
+.hero{background:transparent}
+.hero::before{display:none}
+.hero::after{background:linear-gradient(90deg,rgba(242,234,214,.6) 0,rgba(242,234,214,.35) 45%,rgba(242,234,214,0) 100%)}
+@media(max-width:960px){.hero::after{background:rgba(242,234,214,.35)}}
 </style>
 </head>
 <body>
