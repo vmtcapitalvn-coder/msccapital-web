@@ -76,6 +76,9 @@ img{display:block;max-width:100%}
 .hero .acts{display:flex;flex-wrap:wrap;gap:12px;margin-top:40px}
 .hero .note{font-size:14px;color:var(--mute);margin-top:14px}
 .hero .ft{display:flex;align-items:center;gap:28px;margin-top:48px;padding-top:24px;border-top:1px solid var(--line)}
+.gl{flex:1;display:flex;align-items:center;justify-content:space-between;gap:12px;min-height:52px;padding:12px 18px;border:1px solid var(--line2);border-radius:var(--r);font-size:15px;font-weight:500;color:var(--ink);background:color-mix(in srgb,var(--s1) 70%,transparent);transition:border-color .15s,color .15s}
+.gl svg{width:18px;height:18px;flex:none;color:var(--acc);transition:transform .15s}
+.gl:hover{border-color:var(--acc);color:var(--acc)}.gl:hover svg{transform:translateX(3px)}
 .soc{display:flex;gap:10px}
 .soc a{width:30px;height:30px;border-radius:50%;overflow:hidden;filter:saturate(.85);opacity:.9;transition:opacity .15s,filter .15s}
 .soc a:hover{opacity:1;filter:none}
@@ -202,7 +205,8 @@ footer{padding:72px 0 48px}
   .hero h1{font-size:34px;line-height:1.12}
   .hero .sub{font-size:17px}
   .hero .acts{flex-direction:column}.hero .acts .bt{width:100%}
-  .hero .ft{flex-direction:column;align-items:flex-start;gap:16px}
+  .hero .ft{flex-direction:column;align-items:stretch;gap:16px}
+  .gl{width:100%}
   .sec{padding:64px 0}
   .sh{margin-bottom:32px}
   .sh h2{font-size:28px}
@@ -290,7 +294,7 @@ html.light .bgx{background-image:linear-gradient(rgba(13,27,51,.045) 1px,transpa
           <a href="https://www.tiktok.com/@ducxoanchungkhoan" target="_blank" rel="noopener" aria-label="TikTok"><img src="/assets/icons/tron-tiktok.png" alt=""></a>
           <a href="https://zalo.me/0869127908" target="_blank" rel="noopener" aria-label="Zalo"><img src="/assets/icons/tron-zalo.png" alt=""></a>
         </div>
-        <a class="tl" href="#khoa-hoc">Nhận khóa học nhập môn phân tích kỹ thuật miễn phí</a>
+        <a class="gl" href="#khoa-hoc"><span>Nhận khóa học nhập môn phân tích kỹ thuật miễn phí</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
       </div>
     </div>
   </div>
