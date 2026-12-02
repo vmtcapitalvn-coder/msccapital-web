@@ -2,7 +2,7 @@
  "page": "https://www.facebook.com/profile.php?id=61587599242203",
  "days": 60,
  "check": {
-  "error": "HTTP 400: Error validating access token: The session is invalid because the user logged out."
+  "error": "HTTP 400: Error validating access token: Sessions for the user are not allowed because the user is not a confirmed user."
  },
  "posts": [
   {
