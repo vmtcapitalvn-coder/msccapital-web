@@ -59,7 +59,7 @@ img{display:block;max-width:100%}
 .hero .c{display:grid;grid-template-columns:minmax(0,6fr) minmax(0,5fr);gap:64px;align-items:end}
 .hero .hr .acts{margin-top:0;max-width:none}
 .hero .hr .hint{max-width:none}
-.hero h1{font-size:clamp(44px,5.2vw,70px);margin-top:16px;line-height:1.34}
+.hero h1{font-size:clamp(44px,5.2vw,70px);margin-top:16px;line-height:1.5}
 .hero h1 mark{background:linear-gradient(transparent 58%,var(--y) 58%,var(--y) 92%,transparent 92%);color:inherit;padding:0 .04em}
 .hero .sub{font-size:17.5px;line-height:1.75;color:var(--ink2);margin-top:22px;max-width:25em}
 .hero .acts{display:grid;gap:14px;margin-top:34px;max-width:420px}
@@ -301,6 +301,30 @@ footer{border-top:var(--bw) solid var(--ink)}
 .fg ul{gap:12px;line-height:1.6}
 .fg p{line-height:1.7}
 .disc{line-height:1.85}
+
+/* khung Buffett + cau noi (cau 1, chot 03/12) */
+.qsec{padding:72px 0 0;border-top:var(--bw) solid var(--ink)}
+.qsec+.sec{border-top:0}
+.fig{position:relative;aspect-ratio:12/5;overflow:hidden;background:var(--y);margin:0}
+.fig::before{content:"";position:absolute;inset:0;background:radial-gradient(rgba(27,26,23,.13) 1.3px,transparent 1.7px) 0 0/10px 10px;-webkit-mask:linear-gradient(100deg,transparent 40%,#000 80%);mask:linear-gradient(100deg,transparent 40%,#000 80%)}
+.fig .bf{position:absolute;right:4%;bottom:0;height:94%;width:auto;max-width:none;filter:drop-shadow(6px 0 0 rgba(27,26,23,.9))}
+.fig .qc{position:absolute;left:5%;top:50%;transform:translateY(-50%);width:56%;background:var(--card);border:var(--bw) solid var(--ink);box-shadow:var(--sh);padding:30px 34px}
+.fig .qc p{font-family:Anton,Impact,sans-serif;text-transform:uppercase;font-size:clamp(24px,2.7vw,38px);line-height:1.38;letter-spacing:.01em}
+.fig .qc cite{display:flex;align-items:center;gap:10px;margin-top:16px;font-style:normal;font-size:15px;font-weight:700;color:var(--r);letter-spacing:.06em;text-transform:uppercase}
+.fig .qc cite::before{content:"";width:22px;height:2px;background:currentColor}
+.fig .tg{position:absolute;left:5%;bottom:0;background:var(--ink);color:var(--y);font-family:Anton,Impact,sans-serif;text-transform:uppercase;letter-spacing:.04em;font-size:16px;padding:6px 14px 5px;line-height:1.3}
+@media(max-width:960px){.fig{aspect-ratio:16/10}.fig .qc{width:62%;padding:22px 24px}}
+@media(max-width:640px){
+  .qsec{padding-top:48px}
+  .fig{aspect-ratio:4/5}
+  .fig .bf{height:58%;right:-4%}
+  .fig .qc{left:5%;right:5%;top:6%;transform:none;width:auto;padding:18px 20px}
+  .fig .qc p{font-size:24px}
+  .fig .tg{font-size:14px}
+}
+.t{line-height:1.45}
+.fig .qc p{line-height:1.45}
+.fig .qc{z-index:2}.fig .tg{z-index:2}
 </style>
 </head>
 <body>
@@ -331,6 +355,19 @@ footer{border-top:var(--bw) solid var(--ink)}
       </div>
       <p class="hint"><i>!</i><span>Mở từ TikTok? <b>Nhấn giữ nút 2 giây</b>, rồi chọn mở liên kết. Hoặc dán link <b>msccapital.vn/hocvienmsc</b> lên trình duyệt Google, Safari,...</span></p>
     </div>
+  </div>
+</section>
+
+<section class="qsec">
+  <div class="c">
+    <figure class="box fig rv">
+      <blockquote class="qc">
+        <p>“Khoản đầu tư tốt nhất là đầu tư vào chính bản thân bạn.”</p>
+        <cite>Warren Buffett</cite>
+      </blockquote>
+      <img class="bf" src="img/buffett-cut.webp" alt="Warren Buffett" width="862" height="900" loading="lazy">
+      <figcaption class="tg">Học Viện MSC</figcaption>
+    </figure>
   </div>
 </section>
 
