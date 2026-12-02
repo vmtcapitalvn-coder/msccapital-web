@@ -22,7 +22,7 @@
 /* HOC VIEN MSC (03/12/2026) — phong cach kenh Buffett: truyen tranh My thap nien 50,
    giay kem, vien muc den, cham halftone, chu Anton, hop loi dan vang, bang ron, bong bong thoai.
    Anh/nhan vat lay tu kenh-buffett (pho 2D, bo-msc). Hieu ung: o truyen hien dan, nhan vat nhun nhe. */
-:root{--paper:#efe4c8;--paper2:#e6d7b2;--ink:#1b1a17;--ink2:#3d3a33;--y:#f5c518;--r:#c8312b;--b:#1f3b73;--cream:#fbf3dc;--sh:6px 6px 0 var(--ink)}
+:root{--bw:3px;--sh-s:4px 4px 0 var(--ink);--tilt:-1.5deg;--paper:#efe4c8;--paper2:#e6d7b2;--ink:#1b1a17;--ink2:#3d3a33;--y:#f5c518;--r:#c8312b;--b:#1f3b73;--cream:#fbf3dc;--sh:6px 6px 0 var(--ink)}
 *{box-sizing:border-box;margin:0;padding:0;min-width:0}
 html{background:var(--paper);scroll-behavior:smooth}
 body{font:500 16px/1.6 "Be Vietnam Pro",system-ui,sans-serif;color:var(--ink);-webkit-font-smoothing:antialiased;
@@ -32,20 +32,20 @@ img{display:block;max-width:100%}
 .c{max-width:1180px;margin:0 auto;padding:0 20px}
 .anton{font-family:Anton,Impact,sans-serif;font-weight:400;letter-spacing:.01em;text-transform:uppercase;line-height:1.14}
 .pan{background:var(--cream);border:3px solid var(--ink);box-shadow:var(--sh)}
-.cap{display:inline-block;background:var(--y);border:3px solid var(--ink);padding:8px 14px;font-weight:700;line-height:1.4;box-shadow:4px 4px 0 var(--ink)}
-.tag{display:inline-block;background:var(--r);color:var(--cream);border:2.5px solid var(--ink);padding:3px 10px;font-family:Anton,Impact,sans-serif;font-size:15px;letter-spacing:.06em;text-transform:uppercase;transform:rotate(-2deg)}
+.cap{display:inline-block;background:var(--y);border:var(--bw) solid var(--ink);padding:8px 14px;font-weight:700;line-height:1.4;box-shadow:var(--sh-s)}
+.tag{display:inline-block;background:var(--r);color:var(--cream);border:var(--bw) solid var(--ink);padding:2px 10px;font-family:Anton,Impact,sans-serif;font-size:15px;letter-spacing:.06em;text-transform:uppercase;transform:rotate(var(--tilt))}
 
 /* thanh tren */
 .top{position:sticky;top:0;z-index:30;background:var(--ink);color:var(--cream);border-bottom:3px solid var(--y)}
 .top .c{display:flex;align-items:center;gap:20px;height:60px}
-.top .lg{background:var(--cream);padding:4px 10px;border:2px solid var(--y)}
+.top .lg{background:var(--cream);padding:4px 10px;border:var(--bw) solid var(--y)}
 .top .lg img{height:26px;width:auto}
 .top .nm{font-family:Anton,Impact,sans-serif;font-size:20px;letter-spacing:.04em;text-transform:uppercase;color:var(--y)}
 .top nav{margin-left:auto;display:flex;gap:22px;font-weight:600;font-size:14.5px}
 .top nav a:hover{color:var(--y)}
 
 /* nut */
-.bt{display:inline-flex;align-items:stretch;min-height:54px;border:3px solid var(--ink);box-shadow:4px 4px 0 var(--ink);font-weight:800;font-size:16px;transition:transform .12s,box-shadow .12s}
+.bt{display:inline-flex;align-items:stretch;min-height:54px;border:var(--bw) solid var(--ink);box-shadow:var(--sh-s);font-weight:800;font-size:16px;transition:transform .12s,box-shadow .12s}
 .bt .bx{text-align:center;display:flex;align-items:center;justify-content:center;gap:10px;width:100%;padding:0 22px}
 .bt:hover{transform:translate(-2px,-2px);box-shadow:6px 6px 0 var(--ink)}
 .bt:active{transform:translate(3px,3px);box-shadow:1px 1px 0 var(--ink)}
@@ -56,15 +56,15 @@ img{display:block;max-width:100%}
 .hero{padding:36px 0 56px}
 .hf{position:relative;overflow:hidden;aspect-ratio:16/8.2;background:#5e5446 url(img/pho.jpg) center 12%/cover no-repeat}
 .hf::after{content:"";position:absolute;inset:0;background:radial-gradient(rgba(27,26,23,.18) 1px,transparent 1.4px) 0 0/5px 5px;mix-blend-mode:multiply;pointer-events:none}
-.ban{position:absolute;left:4%;top:9%;z-index:2;max-width:62%;transform:rotate(-2.5deg)}
-.ban h1{background:var(--y);border:4px solid var(--ink);box-shadow:var(--sh);padding:14px 22px 10px;font-size:clamp(40px,6.2vw,84px)}
+.ban{position:absolute;left:4%;top:9%;z-index:2;max-width:62%;transform:rotate(var(--tilt))}
+.ban h1{background:var(--y);border:var(--bw) solid var(--ink);box-shadow:var(--sh);padding:14px 22px 10px;font-size:clamp(40px,6.2vw,84px)}
 .ban h1 span{display:block;color:var(--r);-webkit-text-stroke:0}
 .ban .sub{display:inline-block;margin:14px 0 0 18px;background:var(--ink);color:var(--cream);padding:6px 14px;font-weight:700;font-size:clamp(13px,1.4vw,17px);transform:rotate(1.5deg)}
 .otm{position:absolute;right:6%;bottom:2%;width:min(23%,250px);z-index:2;animation:bob 3.2s ease-in-out infinite;transform-origin:bottom center}
 @keyframes bob{50%{transform:translateY(-6px) rotate(-1deg)}}
-.bub{position:absolute;right:calc(6% + min(17%,190px));bottom:52%;z-index:3;background:#fff;border:3px solid var(--ink);border-radius:22px;padding:12px 16px;font-weight:800;font-size:clamp(13px,1.35vw,17px);line-height:1.35;max-width:min(32%,290px);box-shadow:4px 4px 0 var(--ink)}
+.bub{position:absolute;right:calc(6% + min(17%,190px));bottom:52%;z-index:3;background:var(--cream);border:var(--bw) solid var(--ink);border-radius:22px;padding:12px 16px;font-weight:800;font-size:clamp(13px,1.35vw,17px);line-height:1.35;max-width:min(32%,290px);box-shadow:var(--sh-s)}
 .bub::after{content:"";position:absolute;right:-16px;bottom:16px;border-width:10px 0 10px 18px;border-style:solid;border-color:transparent transparent transparent var(--ink)}
-.bub::before{content:"";position:absolute;right:-10px;bottom:19px;z-index:1;border-width:7px 0 7px 12px;border-style:solid;border-color:transparent transparent transparent #fff}
+.bub::before{content:"";position:absolute;right:-10px;bottom:19px;z-index:1;border-width:7px 0 7px 12px;border-style:solid;border-color:transparent transparent transparent var(--cream)}
 .hcap{position:absolute;left:3%;bottom:6%;z-index:2;max-width:48%;font-size:clamp(13px,1.3vw,16px)}
 .hacts{display:flex;flex-wrap:wrap;gap:16px;margin-top:28px;align-items:center}
 .hacts .note{font-size:13.5px;color:var(--ink2);font-weight:600;flex-basis:100%}
@@ -72,19 +72,19 @@ img{display:block;max-width:100%}
 /* tieu de muc dang bang ron */
 .sec{padding:56px 0}
 .sh{display:flex;align-items:flex-end;justify-content:space-between;gap:20px;flex-wrap:wrap;margin-bottom:30px}
-.sh h2{background:var(--ink);color:var(--y);padding:10px 20px 6px;font-size:clamp(30px,3.6vw,46px);transform:rotate(-1.2deg);box-shadow:5px 5px 0 var(--r)}
+.sh h2{background:var(--y);color:var(--ink);border:var(--bw) solid var(--ink);padding:10px 20px 6px;font-size:clamp(30px,3.6vw,46px);transform:rotate(var(--tilt));box-shadow:var(--sh)}
 .sh p{max-width:520px;font-weight:600;color:var(--ink2)}
 
 /* video dang o truyen */
 .tabs{display:flex;gap:10px;margin-bottom:22px}
-.tabs button{font:inherit;font-weight:800;font-size:14.5px;padding:8px 16px;border:3px solid var(--ink);background:var(--cream);cursor:pointer;box-shadow:3px 3px 0 var(--ink)}
+.tabs button{font:inherit;font-weight:800;font-size:14.5px;padding:8px 16px;border:var(--bw) solid var(--ink);background:var(--cream);cursor:pointer;box-shadow:var(--sh-s)}
 .tabs button.on{background:var(--y)}
 .grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:26px}
 .vc{display:flex;flex-direction:column;transition:transform .15s,box-shadow .15s}
 .vc:hover{transform:translate(-3px,-3px) rotate(-.4deg);box-shadow:9px 9px 0 var(--ink)}
-.vc .th{position:relative;aspect-ratio:16/9;border-bottom:3px solid var(--ink);overflow:hidden;background:var(--paper2)}
+.vc .th{position:relative;aspect-ratio:16/9;border-bottom:var(--bw) solid var(--ink);overflow:hidden;background:var(--paper2)}
 .vc .th img{width:100%;height:100%;object-fit:cover}
-.vc .no{position:absolute;left:-3px;top:-3px;background:var(--y);border:3px solid var(--ink);font-family:Anton,Impact,sans-serif;font-size:18px;padding:0 10px}
+.vc .no{position:absolute;left:-3px;top:-3px;background:var(--y);border:var(--bw) solid var(--ink);font-family:Anton,Impact,sans-serif;font-size:18px;padding:0 10px}
 .vc .b{padding:14px 16px 16px;display:flex;flex-direction:column;gap:8px;flex:1}
 .vc h3{font-size:16.5px;font-weight:800;line-height:1.4}
 .vc .m{margin-top:auto;font-size:13px;font-weight:700;color:var(--ink2);display:flex;gap:10px}
@@ -97,36 +97,32 @@ img{display:block;max-width:100%}
 .more{margin-top:28px;display:flex;justify-content:center}
 
 /* hoc gi: 4 o truyen */
-.learn{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));gap:22px}
-.lp{position:relative;overflow:hidden;padding:22px;min-height:230px;display:flex;flex-direction:column;justify-content:flex-end}
-.lp h3{font-size:30px;margin-top:10px}
-.lp p{font-weight:600;margin-top:8px;max-width:30em}
-.lp .tag{align-self:flex-start}
-.lp.a{grid-column:span 7;background:var(--b) url(img/thu-vien.jpg) center/cover;color:var(--cream)}
-.lp.a::before,.lp.ld::before{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(27,26,23,.05) 20%,rgba(27,26,23,.82))}
-.lp>*{position:relative}
-.lp.b{grid-column:span 5;background:var(--y)}
-.lp.b img{position:absolute;right:-6px;top:14px;width:120px;transform:rotate(4deg)}
-.lp.lc{grid-column:span 5;background:var(--cream);padding-right:160px}
-.lp.ld{grid-column:span 7;background:#3a3124 url(img/san-giao-dich.jpg) center/cover;color:var(--cream)}
-.lp .ph{position:absolute;right:18px;top:18px;width:116px;padding:6px 6px 22px;background:#fff;border:3px solid var(--ink);transform:rotate(5deg);box-shadow:4px 4px 0 var(--ink)}
-.lp .ph::after{content:"WARREN BUFFETT";position:absolute;left:0;right:0;bottom:3px;text-align:center;font-family:Anton,Impact,sans-serif;font-size:11px;letter-spacing:.05em}
-.lp .ph::before{content:"";position:absolute;left:30%;top:-10px;width:40%;height:16px;background:rgba(245,197,24,.85);transform:rotate(-4deg)}
+.learn{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:24px}
+.lp{display:flex;flex-direction:column;overflow:hidden}
+.li{position:relative;aspect-ratio:4/3;border-bottom:var(--bw) solid var(--ink);background:var(--paper2) center/cover no-repeat;overflow:hidden}
+.li.ht{background:var(--y) radial-gradient(rgba(27,26,23,.18) 1.2px,transparent 1.6px) 0 0/8px 8px;display:grid;place-items:center}
+.li.ht>img{height:88%;width:auto;margin-top:12%}
+.lb{padding:16px 18px 20px;display:flex;flex-direction:column;align-items:flex-start;gap:8px;flex:1}
+.lp h3{font-size:24px;margin-top:4px}
+.lp p{font-weight:600;color:var(--ink2);font-size:15px}
+.ph{width:56%;padding:6px 6px 24px;background:var(--cream);border:var(--bw) solid var(--ink);transform:rotate(3deg);box-shadow:var(--sh-s);position:relative}
+.ph::after{content:"WARREN BUFFETT";position:absolute;left:0;right:0;bottom:4px;text-align:center;font-family:Anton,Impact,sans-serif;font-size:11px;letter-spacing:.05em}
+.ph::before{content:"";position:absolute;left:30%;top:-10px;width:40%;height:16px;background:rgba(245,197,24,.9);border:1px solid rgba(27,26,23,.3);transform:rotate(-4deg)}
 
 /* gioi thieu MSC + qua */
-.duo{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));gap:26px;align-items:start}
+.duo{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));gap:26px;align-items:stretch}
 .ab{grid-column:span 7;padding:28px}
 .ab img.lg{height:46px;width:auto}
 .ab p{margin-top:14px;font-weight:600;color:var(--ink2)}
 .ab .st{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;margin-top:22px}
-.ab .st div{border:3px solid var(--ink);background:var(--paper);padding:10px 8px;text-align:center}
+.ab .st div{border:var(--bw) solid var(--ink);background:var(--paper);padding:10px 8px;text-align:center}
 .ab .st b{display:block;font-family:Anton,Impact,sans-serif;font-size:30px;font-weight:400;color:var(--r)}
 .ab .st small{display:block;font-size:12px;font-weight:700;line-height:1.3}
-.gf{grid-column:span 5;padding:26px;background:var(--y);position:relative}
-.gf h3{font-size:30px;margin-top:12px}
+.gf{grid-column:span 5;padding:28px;position:relative}
+.gf h3{font-size:28px;margin-top:12px;line-height:1.22}
 .gf ol{list-style:none;counter-reset:s;margin:16px 0 20px;display:grid;gap:10px}
 .gf li{counter-increment:s;display:flex;gap:12px;font-weight:700;align-items:flex-start}
-.gf li::before{content:counter(s);flex:none;width:28px;height:28px;display:grid;place-items:center;background:var(--ink);color:var(--y);font-family:Anton,Impact,sans-serif;font-size:16px}
+.gf li::before{content:counter(s);flex:none;width:28px;height:28px;display:grid;place-items:center;background:var(--y);border:var(--bw) solid var(--ink);color:var(--ink);font-family:Anton,Impact,sans-serif;font-size:15px}
 .gf li a{text-decoration:underline;text-underline-offset:3px}
 .gf .bt{width:100%;margin-top:10px}
 .hint{display:flex;gap:8px;margin-top:14px;font-size:13.5px;font-weight:600;color:var(--ink2);line-height:1.5}
@@ -134,9 +130,9 @@ img{display:block;max-width:100%}
 .hint i{font-style:normal;flex:none;width:20px;height:20px;border-radius:50%;background:var(--ink);color:var(--y);display:grid;place-items:center;font-size:13px;font-weight:800}
 
 /* chan trang */
-footer{background:var(--ink);color:#cfc6ae;margin-top:40px;padding:44px 0 34px;border-top:4px solid var(--y)}
+footer{background:var(--ink);color:#cfc6ae;margin-top:40px;padding:44px 0 34px;border-top:var(--bw) solid var(--y)}
 .fg{display:flex;flex-wrap:wrap;gap:28px 48px;align-items:flex-start;justify-content:space-between}
-.fg .lg{background:var(--cream);padding:6px 12px;display:inline-block}
+.fg .lg{background:var(--cream);padding:6px 12px;display:inline-block;border:var(--bw) solid var(--y)}
 .fg .lg img{height:30px;width:auto}
 .fg ul{list-style:none;display:grid;gap:8px;font-weight:600}
 .fg h4{font-family:Anton,Impact,sans-serif;font-weight:400;color:var(--y);letter-spacing:.05em;font-size:17px;margin-bottom:10px;text-transform:uppercase}
@@ -144,14 +140,14 @@ footer{background:var(--ink);color:#cfc6ae;margin-top:40px;padding:44px 0 34px;b
 .disc{margin-top:30px;padding-top:18px;border-top:1px dashed #5b5547;font-size:13px;line-height:1.6;max-width:900px}
 
 /* hien dan kieu lat truyen */
-.rv{opacity:0;transform:translateY(18px) rotate(-.6deg);transition:opacity .6s ease,transform .6s cubic-bezier(.2,.8,.2,1.15)}
+.rv{opacity:0;transform:translateY(18px);transition:opacity .6s ease,transform .6s cubic-bezier(.2,.8,.2,1.15)}
 .rv.in{opacity:1;transform:none}
 @media(prefers-reduced-motion:reduce){.rv{opacity:1;transform:none;transition:none}.otm{animation:none}}
 
 @media(max-width:960px){
   .grid{grid-template-columns:1fr 1fr}
-  .learn>.lp,.duo>.ab,.duo>.gf{grid-column:1/-1}
-  .lp.b{padding-right:130px}
+  .learn{grid-template-columns:1fr 1fr}
+  .duo>.ab,.duo>.gf{grid-column:1/-1}
   .top nav{display:none}
 }
 @media(max-width:640px){
@@ -169,8 +165,8 @@ footer{background:var(--ink);color:#cfc6ae;margin-top:40px;padding:44px 0 34px;b
   .grid{grid-template-columns:1fr;gap:22px}
   .grid .vc:first-child{grid-column:auto;grid-row:auto}
   .grid .vc:first-child h3{font-size:19px}
-  .lp{min-height:200px}
-  .lp.lc{padding-right:22px;padding-top:150px}
+  .learn{grid-template-columns:1fr;gap:22px}
+  .li{aspect-ratio:16/9}
   .ab .st{grid-template-columns:1fr 1fr}
   .sec{padding:44px 0}
 }
@@ -196,7 +192,6 @@ footer{background:var(--ink);color:#cfc6ae;margin-top:40px;padding:44px 0 34px;b
     <div class="pan hf rv">
       <div class="ban">
         <h1 class="anton">Học Viện MSC<span>Đầu tư kiểu Buffett</span></h1>
-        <p class="sub">Tư duy · Quản trị rủi ro · Bài học từ những nhà đầu tư lớn</p>
       </div>
       <p class="bub">Thị trường ngắn hạn là cái máy bỏ phiếu, dài hạn là cái cân!</p>
       <img class="otm" src="img/ong-thi-truong-point.png" alt="Ông Thị Trường">
@@ -215,7 +210,7 @@ footer{background:var(--ink);color:#cfc6ae;margin-top:40px;padding:44px 0 34px;b
     <div class="sh rv"><h2 class="anton">Bài học mới</h2><p>Các tập mới nhất trên kênh YouTube Học Viện MSC.</p></div>
     <div class="tabs rv"><button type="button" class="on" data-k="new">Mới nhất</button><button type="button" data-k="top">Xem nhiều</button></div>
     <div class="grid" id="grid"></div>
-    <div class="more"><a class="bt w" href="https://www.youtube.com/@H%E1%BB%8DcVi%E1%BB%87nMSC" target="_blank" rel="noopener"><span class="bx">Xem tất cả trên YouTube</span></a></div>
+    <div class="more"><a class="bt y" href="https://www.youtube.com/@H%E1%BB%8DcVi%E1%BB%87nMSC" target="_blank" rel="noopener"><span class="bx">Xem tất cả trên YouTube</span></a></div>
   </div>
 </section>
 
@@ -223,10 +218,10 @@ footer{background:var(--ink);color:#cfc6ae;margin-top:40px;padding:44px 0 34px;b
   <div class="c">
     <div class="sh rv"><h2 class="anton">Học gì ở đây?</h2><p>Bốn mạch nội dung chính của kênh.</p></div>
     <div class="learn">
-      <div class="pan lp a rv"><span class="tag">Tập 1 → nay</span><h3 class="anton">Tư duy đầu tư giá trị</h3><p>Những nguyên lý của Warren Buffett, Benjamin Graham, kể lại qua các câu chuyện thật.</p></div>
-      <div class="pan lp b rv"><img src="img/ong-thi-truong-wave.png" alt=""><span class="tag">Nhân vật</span><h3 class="anton">Ông Thị Trường</h3><p>Lúc hưng phấn, lúc hoảng loạn. Học cách không để ông ấy dắt mũi.</p></div>
-      <div class="pan lp lc rv"><figure class="ph"><img src="img/buffett.jpg" alt="Warren Buffett"></figure><span class="tag">Doanh nghiệp</span><h3 class="anton">Hào kinh tế</h3><p>Nhận diện doanh nghiệp có lợi thế bền vững.</p></div>
-      <div class="pan lp ld rv"><span class="tag">Rủi ro</span><h3 class="anton">Quản trị rủi ro</h3><p>Tiền mặt, tỷ trọng, kỷ luật: sống sót trước, giàu sau.</p></div>
+      <article class="pan lp rv"><div class="li" style="background-image:url(img/thu-vien.jpg)"></div><div class="lb"><span class="tag">Tư duy</span><h3 class="anton">Đầu tư giá trị</h3><p>Nguyên lý của Warren Buffett, Benjamin Graham, kể lại qua những câu chuyện thật.</p></div></article>
+      <article class="pan lp rv"><div class="li ht"><img src="img/ong-thi-truong-wave.png" alt=""></div><div class="lb"><span class="tag">Nhân vật</span><h3 class="anton">Ông Thị Trường</h3><p>Lúc hưng phấn, lúc hoảng loạn. Học cách không để ông ấy dắt mũi.</p></div></article>
+      <article class="pan lp rv"><div class="li ht"><figure class="ph"><img src="img/buffett.jpg" alt="Warren Buffett"></figure></div><div class="lb"><span class="tag">Doanh nghiệp</span><h3 class="anton">Hào kinh tế</h3><p>Nhận diện doanh nghiệp có lợi thế cạnh tranh bền vững.</p></div></article>
+      <article class="pan lp rv"><div class="li" style="background-image:url(img/san-giao-dich.jpg)"></div><div class="lb"><span class="tag">Rủi ro</span><h3 class="anton">Quản trị rủi ro</h3><p>Tiền mặt, tỷ trọng, kỷ luật: sống sót trước, giàu sau.</p></div></article>
     </div>
   </div>
 </section>
@@ -252,7 +247,7 @@ footer{background:var(--ink);color:#cfc6ae;margin-top:40px;padding:44px 0 34px;b
         <li><span>Nhận khóa học từ MSC Capital</span></li>
       </ol>
       <a class="bt r" href="https://www.mbs.com.vn/mo-tai-khoan/?broker=TUUV" target="_blank" rel="noopener"><span class="bx">Mở tài khoản MBS</span></a>
-      <a class="bt w" href="https://zalo.me/0869127908" target="_blank" rel="noopener"><span class="bx">Đã có tài khoản, nhắn tin</span></a>
+      <a class="bt y" href="https://zalo.me/0869127908" target="_blank" rel="noopener"><span class="bx">Đã có tài khoản, nhắn tin</span></a>
     </div>
   </div>
 </section>
