@@ -1,6 +1,18 @@
 [
-  {"path": "/", "name": "Trang chủ MSC Capital"},
-  {"path": "/ducxoan/", "name": "Đức Xoăn"},
-  {"path": "/hocvienmsc/", "name": "Học Viện MSC"},
-  {"path": "/lien-he/", "name": "Liên hệ"}
+  {
+    "path": "/",
+    "name": "Trang tổng"
+  },
+  {
+    "path": "/ducxoan/",
+    "name": "Trang Đức Xoăn"
+  },
+  {
+    "path": "/hocvienmsc/",
+    "name": "Trang Học Viện MSC"
+  },
+  {
+    "path": "/lien-he/",
+    "name": "Trang Liên hệ"
+  }
 ]
