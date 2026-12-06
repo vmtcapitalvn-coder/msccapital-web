@@ -4,10 +4,10 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>MSC Capital · Đầu tư theo hệ thống</title>
-<meta name="description" content="MSC Capital (MSUNFLOWER Capital): phương pháp giao dịch theo hệ thống trên nền tảng CMT, Lý thuyết Dow và sóng Elliott. Triết lý ít giao dịch, mỗi lần tham gia phải chắc.">
-<meta name="theme-color" content="#fff4d1">
+<meta name="description" content="MSC Capital (MSUNFLOWER Capital): tổ chức đào tạo đầu tư và định hướng phương pháp giao dịch theo hệ thống, trên nền tảng CMT, Lý thuyết Dow và sóng Elliott.">
+<meta name="theme-color" content="#fff3cc">
 <meta property="og:title" content="MSC Capital · Đầu tư theo hệ thống">
-<meta property="og:description" content="Phương pháp giao dịch, triết lý đầu tư và đội ngũ MSC Capital.">
+<meta property="og:description" content="Tổ chức đào tạo đầu tư và định hướng phương pháp giao dịch theo hệ thống.">
 <meta property="og:image" content="https://msccapital.vn/assets/share.png">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
@@ -21,7 +21,8 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@300;400;500;600;700&display=swap" rel="stylesheet">
 <style>
-/* TRANG GOC msccapital.vn — trang gioi thieu to chuc MSC Capital.
+/* 06/12 (2): nguoi dung: MSC Capital la TO CHUC DAO TAO + DINH HUONG PHUONG PHAP, KHONG PHAI MOI GIOI. Nen dau trang KHONG dung bieu do (de len chu kho doc).
+   TRANG GOC msccapital.vn — trang gioi thieu to chuc MSC Capital.
    06/12/2026 (nguoi dung chot): mau chu dao GRADIENT VANG – TRANG (chi 1 giao dien sang, bo nut sang/toi);
    KHONG co cach lien he nao (bo Zalo, MBS, /lien-he, trang ca nhan) — chi 2 link: YouTube MSC Capital + Fanpage Facebook MSC Capital;
    noi dung tap trung: MSC Capital la ai, phuong phap giao dich, triet ly dau tu, nguyen tac.
@@ -62,18 +63,22 @@ img{display:block;max-width:100%}
 .bt.pri{background:var(--gg);border-color:#e8b21c}
 
 /* mo dau */
-.hero{position:relative;padding:96px 0 88px;background:
-  url(/assets/bg/light-lines.svg) right 0/max(70%,800px) auto no-repeat,
-  radial-gradient(720px 520px at 85% 0%,rgba(245,180,0,.30),transparent 70%),
-  radial-gradient(600px 480px at 0% 10%,rgba(255,214,102,.30),transparent 70%),
-  linear-gradient(180deg,#fff1c2 0,#fff8e4 55%,var(--bg) 100%)}
-.hero .tx{grid-column:1/span 9}
-.hero h1{font-size:58px;line-height:1.1;font-weight:700;letter-spacing:-.035em;margin-top:20px;text-wrap:balance}
+.hero{position:relative;overflow:hidden;padding:104px 0 88px;background:
+  radial-gradient(900px 600px at 100% 0%,rgba(245,180,0,.22),transparent 65%),
+  linear-gradient(180deg,#fff3cc 0,#fff9e9 60%,var(--bg) 100%)}
+/* mat troi binh minh (thuan CSS, chi trang tri) — nam ben phai, khong de len chu */
+.hero::before{content:"";position:absolute;right:-180px;top:40px;width:620px;height:620px;border-radius:50%;
+  background:radial-gradient(circle,rgba(255,214,90,.55) 0,rgba(255,214,90,.28) 34%,rgba(255,236,170,.12) 52%,transparent 70%);pointer-events:none}
+.hero::after{content:"";position:absolute;right:-180px;top:40px;width:620px;height:620px;border-radius:50%;
+  background:repeating-radial-gradient(circle,transparent 0 46px,rgba(201,143,0,.10) 46px 47px);-webkit-mask-image:radial-gradient(circle,#000 30%,transparent 70%);mask-image:radial-gradient(circle,#000 30%,transparent 70%);pointer-events:none}
+.hero .c{position:relative;z-index:1}
+.hero .tx{grid-column:1/span 8}
+.hero h1{font-size:56px;line-height:1.12;font-weight:700;letter-spacing:-.035em;margin-top:20px;text-wrap:balance}
 .hero h1 span{background:linear-gradient(100deg,#b07c00 0%,#e5a300 50%,#c98f00 100%);-webkit-background-clip:text;background-clip:text;color:transparent}
 .hero .sub{font-size:19px;line-height:1.6;color:var(--ink2);margin-top:24px;max-width:33em}
 .hero .acts{display:flex;flex-wrap:wrap;gap:12px;margin-top:40px}
 .st{margin-top:80px;border-top:2px solid transparent;border-image:var(--gg) 1}
-.st div{grid-column:span 3;padding-top:22px}
+.st div{grid-column:span 4;padding-top:22px}
 .st b{display:block;font-size:52px;line-height:1;font-weight:300;letter-spacing:-.03em}
 .st span{display:block;font-size:14px;color:var(--ink2);margin-top:12px;max-width:16em}
 
@@ -171,7 +176,7 @@ footer{padding:48px 0 40px;background:#fff1c2;border-top:1px solid var(--line)}
 @media(max-width:960px){
   .hero .tx,.sh .l,.sh .r,.rw .k,.rw .v{grid-column:1/-1}
   .sh .r{margin-top:18px}.rw .v{margin-top:14px}
-  .st div{grid-column:span 6;padding-bottom:24px}
+  .st div{grid-column:span 4;padding-bottom:24px}
   .pil,.cl{grid-template-columns:repeat(2,minmax(0,1fr))}
   .do,.base,.tl3{grid-template-columns:1fr}
   .pr{grid-template-columns:repeat(2,minmax(0,1fr))}
@@ -181,11 +186,13 @@ footer{padding:48px 0 40px;background:#fff1c2;border-top:1px solid var(--line)}
 @media(max-width:640px){
   .c{padding:0 20px}
   .top .c{height:58px}
-  .hero{padding:52px 0 56px;background-size:0 0,auto,auto,auto}
+  .hero{padding:52px 0 56px}
+  .hero::before,.hero::after{width:360px;height:360px;right:-200px;top:-60px}
   .hero h1{font-size:34px;line-height:1.16}
+  .hero h1 br{display:none}
   .hero .sub{font-size:17px}
   .hero .acts,.fol .acts{flex-direction:column}.hero .bt,.fol .bt{width:100%}
-  .st{margin-top:48px}.st b{font-size:40px}
+  .st{margin-top:48px}.st b{font-size:34px}.st span{font-size:13px}
   .sec{padding:68px 0}
   .sh{margin-bottom:36px}.sh h2,.fol h2{font-size:29px}
   .sh .r p{font-size:17px}
@@ -220,9 +227,9 @@ footer{padding:48px 0 40px;background:#fff1c2;border-top:1px solid var(--line)}
   <div class="c">
     <div class="g">
       <div class="tx">
-        <p class="eb">MSC Capital · MSUNFLOWER Capital</p>
-        <h1>Đầu tư theo hệ thống.<br><span>Ít giao dịch, mỗi lần tham gia phải chắc.</span></h1>
-        <p class="sub">MSC Capital là đội ngũ nghiên cứu, đào tạo và giao dịch chứng khoán theo phương pháp phân tích kỹ thuật chuẩn CMT, kế thừa Lý thuyết Dow và sóng Elliott, chọn lọc cho thị trường Việt Nam.</p>
+        <p class="eb">MSC Capital · Tổ chức đào tạo đầu tư</p>
+        <h1>Đào tạo và định hướng<br><span>phương pháp giao dịch theo hệ thống.</span></h1>
+        <p class="sub">MSC Capital (MSUNFLOWER Capital) đào tạo nhà đầu tư một phương pháp giao dịch chứng khoán bài bản, xây dựng trên nền tảng phân tích kỹ thuật chuẩn CMT, Lý thuyết Dow và sóng Elliott, chọn lọc cho thị trường Việt Nam.</p>
         <div class="acts">
           <a class="bt pri" href="https://www.youtube.com/@MSCcapital668" target="_blank" rel="noopener"><span class="bx"><img src="/assets/icons/tron-youtube.png" alt="">Kênh YouTube MSC Capital</span></a>
           <a class="bt" href="https://www.facebook.com/profile.php?id=61587599242203" target="_blank" rel="noopener"><span class="bx"><img src="/assets/icons/tron-facebook.png" alt="">Fanpage Facebook</span></a>
@@ -230,10 +237,9 @@ footer{padding:48px 0 40px;background:#fff1c2;border-top:1px solid var(--line)}
       </div>
     </div>
     <div class="g st num rv">
-      <div><b>9</b><span>năm giao dịch thực chiến của đội ngũ</span></div>
+      <div><b>9</b><span>năm thực chiến trên thị trường</span></div>
       <div><b>5</b><span>năm đào tạo phân tích kỹ thuật</span></div>
       <div><b>300+</b><span>học viên trong và ngoài nước</span></div>
-      <div><b>2.000+</b><span>khách hàng đầu tư chứng khoán</span></div>
     </div>
   </div>
 </section>
@@ -242,18 +248,18 @@ footer{padding:48px 0 40px;background:#fff1c2;border-top:1px solid var(--line)}
   <div class="c">
     <div class="g sh rv">
       <div class="l"><p class="eb">Về chúng tôi</p><h2>MSC Capital là ai</h2></div>
-      <div class="r"><p>MSC là viết tắt của MSUNFLOWER Capital. Hình ảnh hoa hướng dương và câu “Hãy để bình minh gõ cửa bạn” nói lên cách đội ngũ nhìn thị trường: luôn hướng về xu hướng chính, kiên nhẫn chờ thời điểm sáng rõ.</p></div>
+      <div class="r"><p>MSC là viết tắt của MSUNFLOWER Capital, một tổ chức đào tạo đầu tư. Hình ảnh hoa hướng dương và câu “Hãy để bình minh gõ cửa bạn” nói lên điều chúng tôi dạy: luôn hướng về xu hướng chính, kiên nhẫn chờ thời điểm sáng rõ.</p></div>
     </div>
-    <div class="g rw rv"><div class="k"><p class="eb"><b>01</b>Chúng tôi là</p><h3>Một đội ngũ, một phương pháp</h3></div><div class="v">
-      <p>MSC Capital định hướng phương pháp đầu tư theo hệ thống, lan tỏa kiến thức tài chính thực chiến và đồng hành cùng nhà đầu tư hướng tới <strong>hiệu quả bền vững, dài hạn</strong>.</p>
-      <p>Mọi hoạt động của đội ngũ xoay quanh một phương pháp duy nhất, được đội ngũ áp dụng qua nhiều chu kỳ của thị trường chứng khoán Việt Nam.</p>
+    <div class="g rw rv"><div class="k"><p class="eb"><b>01</b>Chúng tôi là</p><h3>Tổ chức đào tạo, không phải nhà môi giới</h3></div><div class="v">
+      <p>MSC Capital tập trung vào <strong>đào tạo và định hướng phương pháp giao dịch</strong>. Chúng tôi không phải công ty môi giới chứng khoán và không đưa khuyến nghị mua bán.</p>
+      <p>Mục tiêu là giúp nhà đầu tư tự hiểu thị trường và tự ra quyết định theo một hệ thống rõ ràng, hướng tới <strong>hiệu quả bền vững, dài hạn</strong>.</p>
       <div class="do">
-        <div><b>Nghiên cứu</b><p>Đánh giá thị trường và chiến lược theo từng giai đoạn của chu kỳ.</p></div>
-        <div><b>Đào tạo</b><p>Phân tích kỹ thuật từ nhập môn đến nâng cao qua Học Viện MSC.</p></div>
-        <div><b>Giao dịch</b><p>Đội ngũ trực tiếp giao dịch theo đúng phương pháp mình chia sẻ.</p></div>
+        <div><b>Đào tạo</b><p>Phân tích kỹ thuật từ nhập môn đến nâng cao, giảng dạy trực tiếp và qua Học Viện MSC.</p></div>
+        <div><b>Định hướng phương pháp</b><p>Giúp nhà đầu tư xây dựng cách giao dịch có hệ thống, kỷ luật và quản trị rủi ro.</p></div>
+        <div><b>Chia sẻ góc nhìn</b><p>Phân tích thị trường theo từng giai đoạn của chu kỳ trên kênh YouTube và Facebook.</p></div>
       </div>
     </div></div>
-    <div class="g rw rv"><div class="k"><p class="eb"><b>02</b>Sứ mệnh</p><h3>Kỷ luật và quy luật</h3></div><div class="v"><p>Định hướng tư duy đầu tư chuẩn mực, hiệu quả. Giúp nhà đầu tư ra quyết định theo <strong>kỷ luật và quy luật</strong>, không theo đám đông và cảm xúc.</p></div></div>
+    <div class="g rw rv"><div class="k"><p class="eb"><b>02</b>Sứ mệnh</p><h3>Kỷ luật và quy luật</h3></div><div class="v"><p>Đào tạo tư duy đầu tư chuẩn mực, hiệu quả. Giúp nhà đầu tư ra quyết định theo <strong>kỷ luật và quy luật</strong>, không theo đám đông và cảm xúc.</p></div></div>
     <div class="g rw rv"><div class="k"><p class="eb"><b>03</b>Tầm nhìn</p><h3>Hướng tới quản lý quỹ</h3></div><div class="v"><p>Trong 5 năm đầu, trở thành một trong những tổ chức tiên phong trong lĩnh vực tài chính – chứng khoán. Dài hạn, hướng tới <strong>công ty quản lý quỹ tư nhân</strong> hoạt động hiệu quả hàng đầu Việt Nam.</p></div></div>
   </div>
 </section>
@@ -262,7 +268,7 @@ footer{padding:48px 0 40px;background:#fff1c2;border-top:1px solid var(--line)}
   <div class="c">
     <div class="g sh rv">
       <div class="l"><p class="eb">Phương pháp giao dịch</p><h2>Giá chuyển động có quy luật</h2></div>
-      <div class="r"><p>Phương pháp của MSC Capital xây dựng trên nền tảng học thuật của Hiệp hội Phân tích Kỹ thuật Hoa Kỳ (CMT), chọn lọc cho đặc thù thị trường Việt Nam. Mỗi quyết định trả lời đủ bốn câu hỏi: xu hướng, biên độ, sóng và thời gian.</p></div>
+      <div class="r"><p>Phương pháp MSC Capital giảng dạy được xây dựng trên nền tảng học thuật của Hiệp hội Phân tích Kỹ thuật Hoa Kỳ (CMT), chọn lọc cho đặc thù thị trường Việt Nam. Người học được rèn cách trả lời đủ bốn câu hỏi trước mỗi quyết định: xu hướng, biên độ, sóng và thời gian.</p></div>
     </div>
     <div class="base rv">
       <div><b>Chuẩn CMT</b><p>Khung kiến thức phân tích kỹ thuật được công nhận quốc tế, làm nền cho cách đọc giá và quản trị rủi ro.</p></div>
@@ -276,13 +282,13 @@ footer{padding:48px 0 40px;background:#fff1c2;border-top:1px solid var(--line)}
       <article><i>03</i><h3>Sóng</h3><p class="q">Như thế nào?</p><p>Đọc cấu trúc sóng để biết giá đang ở nhịp đẩy hay nhịp điều chỉnh của chu kỳ.</p></article>
       <article><i>04</i><h3>Thời gian</h3><p class="q">Trong bao lâu?</p><p>Ước lượng độ dài của mỗi nhịp, tránh vào quá sớm hoặc nắm giữ quá lâu.</p></article>
     </div>
-    <p class="ph rv">Cách đội ngũ ra quyết định</p>
+    <p class="ph rv">Quy trình phân tích trong phương pháp</p>
     <ol class="proc rv" style="margin-top:18px">
       <li><b>Nhìn tổng quan</b><p>Đánh giá bức tranh lớn của thị trường trước khi xét từng cổ phiếu. Tầm nhìn đúng quyết định phần lớn thành công.</p></li>
-      <li><b>Kiểm tra đồng pha</b><p>Đối chiếu xu hướng trên các khung thời gian. Chỉ khi các khung cùng chiều, đội ngũ mới xem xét tham gia.</p></li>
-      <li><b>Chờ đủ yếu tố</b><p>Xu hướng, biên độ, sóng và thời gian phải cùng xác nhận. Thiếu một yếu tố thì kiên nhẫn đứng ngoài.</p></li>
+      <li><b>Kiểm tra đồng pha</b><p>Đối chiếu xu hướng trên các khung thời gian. Tín hiệu mạnh khi các khung cùng chiều.</p></li>
+      <li><b>Chờ đủ yếu tố</b><p>Xu hướng, biên độ, sóng và thời gian phải cùng xác nhận. Thiếu một yếu tố, phương pháp ưu tiên kiên nhẫn quan sát.</p></li>
       <li><b>Nắm giữ theo xu hướng chính</b><p>Tập trung vào con sóng lớn, đi qua các biến động ngắn hạn thay vì mua bán liên tục.</p></li>
-      <li><b>Quản trị rủi ro</b><p>Luôn xác định vùng an toàn trước khi tham gia. Hiệu quả được đo bằng cả quá trình, không bằng một lần đúng.</p></li>
+      <li><b>Quản trị rủi ro</b><p>Luôn xác định vùng an toàn trước mỗi quyết định. Hiệu quả được đo bằng cả quá trình, không bằng một lần đúng.</p></li>
     </ol>
   </div>
 </section>
@@ -291,14 +297,14 @@ footer{padding:48px 0 40px;background:#fff1c2;border-top:1px solid var(--line)}
   <div class="c">
     <div class="g sh rv">
       <div class="l"><p class="eb">Triết lý đầu tư</p><h2>Ít nhưng chắc</h2></div>
-      <div class="r"><p>Thị trường luôn có cơ hội, nhưng không phải cơ hội nào cũng đáng tham gia. Triết lý của MSC Capital là chọn lọc, kiên nhẫn và tôn trọng rủi ro.</p></div>
+      <div class="r"><p>Thị trường luôn có cơ hội, nhưng không phải cơ hội nào cũng đáng tham gia. Triết lý MSC Capital truyền đạt là chọn lọc, kiên nhẫn và tôn trọng rủi ro.</p></div>
     </div>
     <div class="rv">
       <p class="qt">Ít giao dịch, nhưng mỗi lần tham gia phải chắc.</p>
-      <p class="qs">Triết lý giao dịch của MSC Capital</p>
+      <p class="qs">Triết lý đầu tư của MSC Capital</p>
     </div>
     <div class="tl3 rv">
-      <article><h3>Theo hệ thống</h3><p>Giá chuyển động có quy luật. Đội ngũ chỉ ra quyết định khi đủ các yếu tố của phương pháp, không theo tin đồn hay cảm xúc của đám đông.</p></article>
+      <article><h3>Theo hệ thống</h3><p>Giá chuyển động có quy luật. Quyết định chỉ đến khi đủ các yếu tố của phương pháp, không theo tin đồn hay cảm xúc của đám đông.</p></article>
       <article><h3>1–3 nhịp chính mỗi năm</h3><p>Ưu tiên nắm giữ trung và dài hạn, kiên nhẫn chờ những con sóng lớn thay vì lướt sóng ngắn hạn.</p></article>
       <article><h3>Tôn trọng rủi ro</h3><p>Luôn xác định vùng an toàn. Bảo toàn vốn đi trước lợi nhuận, vì hiệu quả được đo bằng cả quá trình.</p></article>
     </div>
@@ -312,8 +318,8 @@ footer{padding:48px 0 40px;background:#fff1c2;border-top:1px solid var(--line)}
 <section class="sec cr" id="nguyen-tac">
   <div class="c">
     <div class="g sh rv">
-      <div class="l"><p class="eb">Nguyên tắc vàng</p><h2>Sáu nguyên tắc đội ngũ luôn giữ</h2></div>
-      <div class="r"><p>Phương pháp chỉ có giá trị khi được áp dụng nhất quán. Đây là những nguyên tắc định hình mọi quyết định của MSC Capital.</p></div>
+      <div class="l"><p class="eb">Nguyên tắc vàng</p><h2>Sáu nguyên tắc trong mọi bài giảng</h2></div>
+      <div class="r"><p>Phương pháp chỉ có giá trị khi được áp dụng nhất quán. Đây là những nguyên tắc MSC Capital nhấn mạnh với mọi học viên.</p></div>
     </div>
     <div class="pr rv">
       <div><b><i>01</i>Tổng quan</b><p>Tầm nhìn đúng quyết định 70% thành công.</p></div>
@@ -329,8 +335,8 @@ footer{padding:48px 0 40px;background:#fff1c2;border-top:1px solid var(--line)}
 <section class="sec" id="nhan-dinh">
   <div class="c">
     <div class="g sh rv">
-      <div class="l"><p class="eb">YouTube MSC Capital</p><h2>Nhận định mới nhất</h2></div>
-      <div class="r"><p>Phương pháp được áp dụng vào từng giai đoạn của thị trường trong các video nhận định.</p></div>
+      <div class="l"><p class="eb">YouTube MSC Capital</p><h2>Bài phân tích mới</h2></div>
+      <div class="r"><p>Phương pháp được minh họa qua từng giai đoạn của thị trường. Nội dung mang tính giáo dục, không phải khuyến nghị.</p></div>
     </div>
     <ul class="cl rv" id="vids"></ul>
   </div>
@@ -339,7 +345,7 @@ footer{padding:48px 0 40px;background:#fff1c2;border-top:1px solid var(--line)}
 <section class="fol">
   <div class="c rv">
     <h2>Theo dõi MSC Capital</h2>
-    <p>Nhận định thị trường và bài viết về phương pháp được cập nhật đều đặn trên hai kênh chính thức.</p>
+    <p>Bài giảng, phân tích và kiến thức về phương pháp được cập nhật đều đặn trên hai kênh chính thức.</p>
     <div class="acts">
       <a class="bt pri" href="https://www.youtube.com/@MSCcapital668" target="_blank" rel="noopener"><span class="bx"><img src="/assets/icons/tron-youtube.png" alt="">Kênh YouTube MSC Capital</span></a>
       <a class="bt" href="https://www.facebook.com/profile.php?id=61587599242203" target="_blank" rel="noopener"><span class="bx"><img src="/assets/icons/tron-facebook.png" alt="">Fanpage Facebook</span></a>
