@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="robots" content="noindex, nofollow">
-<title>Quản lý lượt truy cập · MSC Capital</title>
+<title>Quản trị · MSC Capital</title>
 <link rel="icon" type="image/svg+xml" href="/assets/favicon.svg">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -78,8 +78,8 @@ tr:last-child td{border-bottom:0}
 
   <form class="login" id="login" autocomplete="off">
     <h1 style="margin-top:0;font-size:22px">Đăng nhập</h1>
-    <p class="sub" style="font-size:14.5px;margin-bottom:16px">Nhập mã API của tài khoản GoatCounter msccapital. Không có mã thì không xem được số liệu.</p>
-    <label for="key">Mã API</label>
+    <p class="sub" style="font-size:14.5px;margin-bottom:16px">Khu vực dành cho quản trị viên.</p>
+    <label for="key">Mật khẩu</label>
     <input type="password" id="key" required>
     <label class="rm"><input type="checkbox" id="rem" checked> Ghi nhớ trên máy này</label>
     <button class="btn pri" type="submit">Đăng nhập</button>
@@ -178,7 +178,7 @@ async function load() {
     list($('sizes'), (sizes.stats || []).map(x => ({ name: sz[x.id] || x.name, count: x.count })));
     $('upd').textContent = 'Cập nhật lúc ' + new Date().toLocaleString('vi-VN');
   } catch (e) {
-    if (e.message === 'auth') { forget(); showLogin('Mã không đúng hoặc đã bị thu hồi. Vui lòng đăng nhập lại.'); }
+    if (e.message === 'auth') { forget(); showLogin('Mật khẩu không đúng hoặc đã bị đổi. Vui lòng đăng nhập lại.'); }
     else $('upd').textContent = 'Không tải được số liệu, thử bấm "Tải lại số liệu".';
   }
 }
@@ -189,7 +189,7 @@ $('login').onsubmit = async ev => {
   ev.preventDefault(); $('err').textContent = 'Đang kiểm tra…';
   KEY = $('key').value.trim();
   try { await api('/me'); } catch (e) {
-    KEY = null; $('err').textContent = e.message === 'auth' ? 'Mã không đúng.' : 'Không kết nối được, thử lại sau.'; return;
+    KEY = null; $('err').textContent = e.message === 'auth' ? 'Mật khẩu không đúng.' : 'Không kết nối được, thử lại sau.'; return;
   }
   try { ($('rem').checked ? localStorage : sessionStorage).setItem('gc_key', KEY); } catch (e) {}
   $('key').value = ''; enter();
