@@ -111,6 +111,8 @@ tr:last-child td{border-bottom:0}
     <div class="two">
       <div class="box"><h2>Đến từ đâu</h2><div id="refs"></div></div>
       <div class="box"><h2>Thiết bị</h2><div id="sizes"></div></div>
+      <div class="box"><h2>Quốc gia</h2><div id="locs"></div></div>
+      <div class="box"><h2>Hệ điều hành</h2><div id="sys"></div></div>
     </div>
 
     <div class="act">
@@ -139,17 +141,26 @@ async function api(path) {
   return r.json();
 }
 function range(days) {
-  const end = new Date(), start = new Date();
-  start.setHours(0, 0, 0, 0); start.setDate(start.getDate() - (days - 1));
-  return 'start=' + encodeURIComponent(start.toISOString()) + '&end=' + encodeURIComponent(end.toISOString());
+  // GoatCounter can moc thoi gian tron gio
+  const end = new Date(); end.setMinutes(0, 0, 0); end.setHours(end.getHours() + 1);
+  const start = new Date(); start.setHours(0, 0, 0, 0); start.setDate(start.getDate() - (days - 1));
+  const iso = d => d.toISOString().replace(/\.\d{3}Z$/, 'Z');
+  return 'start=' + encodeURIComponent(iso(start)) + '&end=' + encodeURIComponent(iso(end));
 }
 function showLogin(msg) {
   $('app').style.display = 'none'; $('out').style.display = 'none';
   $('login').style.display = 'block'; $('err').textContent = msg || '';
 }
 function list(el, items) {
-  el.innerHTML = items.length ? items.map(x => `<div class="li"><span>${esc(x.name || '(gõ thẳng địa chỉ / không rõ)')}</span><b>${fmt(x.count)}</b></div>`).join('')
+  el.innerHTML = items.length ? items.map(x => `<div class="li"><span>${esc((x.name && x.name !== '(unknown)') ? x.name : 'Không rõ (gõ thẳng địa chỉ, mở từ app…)')}</span><b>${fmt(x.count)}</b></div>`).join('')
     : '<div class="li"><span>Chưa có số liệu</span></div>';
+}
+async function side(id, path, map) {
+  for (let i = 0; i < 3; i++) {
+    try { const r = await api(path); list($(id), (r.stats || []).filter(x => x.count > 0).slice(0, 8).map(map)); return; }
+    catch (e) { if (e.message === 'auth') throw e; await new Promise(r => setTimeout(r, 1200)); }
+  }
+  $(id).innerHTML = '<div class="li"><span>Chưa tải được, bấm Tải lại số liệu</span></div>';
 }
 async function load() {
   $('upd').textContent = 'Đang tải số liệu…';
@@ -172,10 +183,12 @@ async function load() {
         <div class="bar"><i style="width:${Math.round(h.count / max * 100)}%"></i></div></td>
         <td class="n">${fmt(h.count)}</td><td class="n hide-m">${sum ? Math.round(h.count / sum * 100) : 0}%</td></tr>`).join('')
       : '<tr><td colspan="3">Chưa có lượt xem nào trong khoảng thời gian này.</td></tr>';
-    const [refs, sizes] = await Promise.all([api('/stats/toprefs?limit=8&' + q), api('/stats/sizes?' + q)]);
-    list($('refs'), refs.stats || []);
-    const sz = { phone: 'Điện thoại', largephone: 'Điện thoại lớn', tablet: 'Máy tính bảng', desktop: 'Máy tính', desktophd: 'Máy tính màn lớn', unknown: 'Không rõ' };
-    list($('sizes'), (sizes.stats || []).map(x => ({ name: sz[x.id] || x.name, count: x.count })));
+    const sz = { phone: 'Điện thoại', largephone: 'Máy tính bảng, điện thoại lớn', tablet: 'Máy tính bảng', desktop: 'Máy tính', desktophd: 'Máy tính màn lớn', unknown: 'Không rõ' };
+    const nameSz = x => sz[x.id] || ({ 'Phones': 'Điện thoại', 'Tablets and large phones': 'Máy tính bảng, điện thoại lớn', 'Computer monitors': 'Máy tính', 'Computer monitors larger than HD': 'Máy tính màn lớn', '(unknown)': 'Không rõ' })[x.name] || x.name;
+    await side('refs', '/stats/toprefs?' + q, x => x);
+    await side('sizes', '/stats/sizes?' + q, x => ({ name: nameSz(x), count: x.count }));
+    await side('locs', '/stats/locations?' + q, x => x);
+    await side('sys', '/stats/systems?' + q, x => x);
     $('upd').textContent = 'Cập nhật lúc ' + new Date().toLocaleString('vi-VN');
   } catch (e) {
     if (e.message === 'auth') { forget(); showLogin('Mật khẩu không đúng hoặc đã bị đổi. Vui lòng đăng nhập lại.'); }
