@@ -21,7 +21,8 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@300;400;500;600;700&display=swap" rel="stylesheet">
 <style>
-/* 06/12 (3): nguoi dung muon DE NHIN, KHONG MAU ME: nen trang nga tron, khong gradient/hoa tiet; vang #f5b400 chi lam diem nhan (nut, vach mong, so thu tu). Logo day du co slogan (msc_logo.png).
+/* 06/12 (4): nen dau trang = mau D "Van phong kinh" (nguoi dung chon). Dien thoai an tam kinh/vet sang, chi giu nen xam trang + quang vang.
+   06/12 (3): nguoi dung muon DE NHIN, KHONG MAU ME: nen trang nga tron, khong gradient/hoa tiet; vang #f5b400 chi lam diem nhan (nut, vach mong, so thu tu). Logo day du co slogan (msc_logo.png).
    06/12 (2): nguoi dung: MSC Capital la TO CHUC DAO TAO + DINH HUONG PHUONG PHAP, KHONG PHAI MOI GIOI. Nen dau trang KHONG dung bieu do (de len chu kho doc).
    TRANG GOC msccapital.vn — trang gioi thieu to chuc MSC Capital.
    06/12/2026 (nguoi dung chot): mau chu dao GRADIENT VANG – TRANG (chi 1 giao dien sang, bo nut sang/toi);
@@ -64,7 +65,10 @@ img{display:block;max-width:100%}
 .bt.pri{background:#f5b400;border-color:#f5b400}
 
 /* mo dau */
-.hero{padding:104px 0 88px;background:var(--bg);border-bottom:1px solid var(--line)}
+.hero{position:relative;overflow:hidden;padding:104px 0 88px;background:linear-gradient(135deg,#fbfbfa 0,#eeece7 100%);border-bottom:1px solid var(--line)}
+/* nen "Van phong kinh" (mau D, nguoi dung chon 06/12): tam kinh trang xam, 1 vet sang cheo, quang vang nhe — chi nua phai */
+.hero .gl{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
+.hero .c{position:relative;z-index:1}
 .hero .tx{grid-column:1/span 8}
 .hero h1{font-size:56px;line-height:1.12;font-weight:700;letter-spacing:-.035em;margin-top:20px;text-wrap:balance}
 .hero h1 span{color:#a87500}
@@ -180,6 +184,7 @@ footer{padding:48px 0 40px;background:var(--bg);border-top:1px solid var(--line)
   .c{padding:0 20px}
   .top .c{height:58px}
   .hero{padding:52px 0 56px}
+  .hero .pn{display:none}
   .hero h1{font-size:34px;line-height:1.16}
   .hero h1 br{display:none}
   .hero .sub{font-size:17px}
@@ -216,6 +221,15 @@ footer{padding:48px 0 40px;background:var(--bg);border-top:1px solid var(--line)
 </header>
 
 <section class="hero">
+  <svg class="gl" viewBox="0 0 1200 560" preserveAspectRatio="xMaxYMid slice" aria-hidden="true">
+    <defs>
+      <linearGradient id="hg2" x1="0" x2="1"><stop offset="0" stop-color="#fff" stop-opacity="0"/><stop offset=".5" stop-color="#fff" stop-opacity=".9"/><stop offset="1" stop-color="#fff" stop-opacity="0"/></linearGradient>
+      <radialGradient id="hg3" cx=".85" cy=".15" r=".5"><stop offset="0" stop-color="#ffe08a" stop-opacity=".3"/><stop offset="1" stop-color="#ffe08a" stop-opacity="0"/></radialGradient>
+    </defs>
+    <g class="pn"><rect x="710" y="0" width="1" height="560" fill="#cfcac0" opacity=".7"/><rect x="860" y="0" width="1" height="560" fill="#cfcac0" opacity=".7"/><rect x="1010" y="0" width="1" height="560" fill="#cfcac0" opacity=".7"/><rect x="1160" y="0" width="1" height="560" fill="#cfcac0" opacity=".7"/>
+    <polygon points="860,0 960,0 760,560 660,560" fill="url(#hg2)" opacity=".8"/></g>
+    <rect width="1200" height="560" fill="url(#hg3)"/>
+  </svg>
   <div class="c">
     <div class="g">
       <div class="tx">
