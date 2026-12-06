@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>MSC Capital · Đầu tư theo hệ thống</title>
 <meta name="description" content="MSC Capital (MSUNFLOWER Capital): tổ chức đào tạo đầu tư và định hướng phương pháp giao dịch theo hệ thống, trên nền tảng CMT, Lý thuyết Dow và sóng Elliott.">
-<meta name="theme-color" content="#fff3cc">
+<meta name="theme-color" content="#fdfcf8">
 <meta property="og:title" content="MSC Capital · Đầu tư theo hệ thống">
 <meta property="og:description" content="Tổ chức đào tạo đầu tư và định hướng phương pháp giao dịch theo hệ thống.">
 <meta property="og:image" content="https://msccapital.vn/assets/share.png">
@@ -21,16 +21,17 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@300;400;500;600;700&display=swap" rel="stylesheet">
 <style>
-/* 06/12 (2): nguoi dung: MSC Capital la TO CHUC DAO TAO + DINH HUONG PHUONG PHAP, KHONG PHAI MOI GIOI. Nen dau trang KHONG dung bieu do (de len chu kho doc).
+/* 06/12 (3): nguoi dung muon DE NHIN, KHONG MAU ME: nen trang nga tron, khong gradient/hoa tiet; vang #f5b400 chi lam diem nhan (nut, vach mong, so thu tu). Logo day du co slogan (msc_logo.png).
+   06/12 (2): nguoi dung: MSC Capital la TO CHUC DAO TAO + DINH HUONG PHUONG PHAP, KHONG PHAI MOI GIOI. Nen dau trang KHONG dung bieu do (de len chu kho doc).
    TRANG GOC msccapital.vn — trang gioi thieu to chuc MSC Capital.
    06/12/2026 (nguoi dung chot): mau chu dao GRADIENT VANG – TRANG (chi 1 giao dien sang, bo nut sang/toi);
    KHONG co cach lien he nao (bo Zalo, MBS, /lien-he, trang ca nhan) — chi 2 link: YouTube MSC Capital + Fanpage Facebook MSC Capital;
    noi dung tap trung: MSC Capital la ai, phuong phap giao dich, triet ly dau tu, nguyen tac.
    Chu: Be Vietnam Pro. Luoi 12 cot nhu ban v2 cua /ducxoan/. Hieu ung duy nhat: hien dan. */
 :root{
-  --bg:#fffdf7;--cream:#fff7e0;--s1:#ffffff;--line:rgba(122,90,0,.14);--line2:rgba(122,90,0,.26);
+  --bg:#fdfcf8;--cream:#f7f4ec;--s1:#ffffff;--line:rgba(122,90,0,.14);--line2:rgba(122,90,0,.26);
   --ink:#1c1709;--ink2:#4f4734;--mute:#857b65;--acc:#9a6d00;--gold:#f5b400;
-  --gg:linear-gradient(120deg,#f2ad00 0%,#ffcf3f 38%,#ffe7a0 70%,#fff8e3 100%);
+  --gg:#f5b400;
   --r:6px;--w:1120px;--g:24px}
 *{box-sizing:border-box;margin:0;padding:0;min-width:0}
 html{background:var(--bg);scroll-behavior:smooth;scroll-padding-top:72px}
@@ -44,9 +45,9 @@ img{display:block;max-width:100%}
 .eb b{color:var(--acc);font-weight:600;margin-right:10px}
 
 /* thanh tren */
-.top{position:sticky;top:0;z-index:20;background:rgba(255,251,238,.88);-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
+.top{position:sticky;top:0;z-index:20;background:rgba(253,252,248,.92);-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
 .top .c{display:flex;align-items:center;height:64px;gap:40px}
-.top .lg img{height:24px;width:auto}
+.top .lg img{height:40px;width:auto}
 .top nav{display:flex;gap:28px;font-size:14.5px;color:var(--ink2)}
 .top nav a{padding:4px 0;border-bottom:1px solid transparent}
 .top nav a:hover{color:var(--ink);border-color:var(--gold)}
@@ -59,32 +60,24 @@ img{display:block;max-width:100%}
 .bt{display:inline-flex;align-items:stretch;height:52px;padding:0;border-radius:999px;font-size:15.5px;font-weight:600;border:1px solid var(--line2);background:var(--s1);color:var(--ink);white-space:nowrap;transition:transform .15s,box-shadow .15s}
 .bt .bx{display:flex;align-items:center;gap:10px;width:100%;padding:0 24px 0 8px}
 .bt img{width:36px;height:36px;border-radius:50%}
-.bt:hover{transform:translateY(-2px);box-shadow:0 10px 24px -12px rgba(154,109,0,.45)}
-.bt.pri{background:var(--gg);border-color:#e8b21c}
+.bt:hover{border-color:#c98f00}
+.bt.pri{background:#f5b400;border-color:#f5b400}
 
 /* mo dau */
-.hero{position:relative;overflow:hidden;padding:104px 0 88px;background:
-  radial-gradient(900px 600px at 100% 0%,rgba(245,180,0,.22),transparent 65%),
-  linear-gradient(180deg,#fff3cc 0,#fff9e9 60%,var(--bg) 100%)}
-/* mat troi binh minh (thuan CSS, chi trang tri) — nam ben phai, khong de len chu */
-.hero::before{content:"";position:absolute;right:-180px;top:40px;width:620px;height:620px;border-radius:50%;
-  background:radial-gradient(circle,rgba(255,214,90,.55) 0,rgba(255,214,90,.28) 34%,rgba(255,236,170,.12) 52%,transparent 70%);pointer-events:none}
-.hero::after{content:"";position:absolute;right:-180px;top:40px;width:620px;height:620px;border-radius:50%;
-  background:repeating-radial-gradient(circle,transparent 0 46px,rgba(201,143,0,.10) 46px 47px);-webkit-mask-image:radial-gradient(circle,#000 30%,transparent 70%);mask-image:radial-gradient(circle,#000 30%,transparent 70%);pointer-events:none}
-.hero .c{position:relative;z-index:1}
+.hero{padding:104px 0 88px;background:var(--bg);border-bottom:1px solid var(--line)}
 .hero .tx{grid-column:1/span 8}
 .hero h1{font-size:56px;line-height:1.12;font-weight:700;letter-spacing:-.035em;margin-top:20px;text-wrap:balance}
-.hero h1 span{background:linear-gradient(100deg,#b07c00 0%,#e5a300 50%,#c98f00 100%);-webkit-background-clip:text;background-clip:text;color:transparent}
+.hero h1 span{color:#a87500}
 .hero .sub{font-size:19px;line-height:1.6;color:var(--ink2);margin-top:24px;max-width:33em}
 .hero .acts{display:flex;flex-wrap:wrap;gap:12px;margin-top:40px}
-.st{margin-top:80px;border-top:2px solid transparent;border-image:var(--gg) 1}
+.st{margin-top:80px;border-top:1px solid var(--line2)}
 .st div{grid-column:span 4;padding-top:22px}
 .st b{display:block;font-size:52px;line-height:1;font-weight:300;letter-spacing:-.03em}
 .st span{display:block;font-size:14px;color:var(--ink2);margin-top:12px;max-width:16em}
 
 /* muc */
 .sec{padding:104px 0;border-top:1px solid var(--line)}
-.sec.cr{background:linear-gradient(180deg,var(--cream) 0,#fffcf2 100%)}
+.sec.cr{background:var(--cream)}
 .sh{margin-bottom:56px;align-items:end}
 .sh .l{grid-column:1/span 5}
 .sh .r{grid-column:7/span 6}
@@ -107,7 +100,7 @@ img{display:block;max-width:100%}
 /* phuong phap: 4 tru */
 .pil{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:var(--g)}
 .pil article{position:relative;padding:28px 24px 26px;border-radius:var(--r);background:var(--s1);border:1px solid var(--line);overflow:hidden}
-.pil article::before{content:"";position:absolute;left:0;right:0;top:0;height:4px;background:var(--gg)}
+.pil article::before{content:"";position:absolute;left:0;right:0;top:0;height:2px;background:#f5b400}
 .pil i{font-style:normal;font-size:13px;font-weight:600;color:var(--acc)}
 .pil h3{font-size:22px;font-weight:700;letter-spacing:-.02em;margin-top:8px}
 .pil .q{font-size:14.5px;font-weight:500;color:var(--acc);margin-top:2px}
@@ -125,18 +118,18 @@ img{display:block;max-width:100%}
 
 /* triet ly */
 .qt{font-size:40px;line-height:1.25;font-weight:600;letter-spacing:-.025em;max-width:20em;text-wrap:balance}
-.qt::before{content:"“";display:block;font-size:84px;line-height:.6;height:36px;background:var(--gg);-webkit-background-clip:text;background-clip:text;color:transparent;font-weight:700}
+.qt::before{content:"“";display:block;font-size:84px;line-height:.6;height:36px;color:#f5b400;font-weight:700}
 .qs{font-size:15px;color:var(--mute);margin-top:16px}
 .tl3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:var(--g);margin-top:56px}
 .tl3 article{padding:28px 24px;border-radius:var(--r);background:var(--s1);border:1px solid var(--line)}
 .tl3 h3{font-size:19px;font-weight:600;letter-spacing:-.01em}
 .tl3 p{font-size:15px;color:var(--ink2);margin-top:10px;line-height:1.7}
-.fee{margin-top:var(--g);padding:32px;border-radius:var(--r);background:var(--gg);display:grid;grid-template-columns:minmax(0,7fr) minmax(0,5fr);gap:var(--g);align-items:center}
+.fee{margin-top:var(--g);padding:32px;border-radius:var(--r);background:var(--s1);border:1px solid var(--line);border-left:3px solid #f5b400;display:grid;grid-template-columns:minmax(0,7fr) minmax(0,5fr);gap:var(--g);align-items:center}
 .fee h3{font-size:22px;font-weight:700;letter-spacing:-.02em}
-.fee p{font-size:15.5px;color:#3d3420;margin-top:8px}
+.fee p{font-size:15.5px;color:var(--ink2);margin-top:8px}
 .fee .n{text-align:right}
 .fee .n b{display:block;font-size:56px;line-height:1;font-weight:300;letter-spacing:-.03em}
-.fee .n span{font-size:14px;color:#3d3420}
+.fee .n span{font-size:14px;color:var(--mute)}
 
 /* nguyen tac */
 .pr{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));column-gap:var(--g);row-gap:0}
@@ -155,15 +148,15 @@ img{display:block;max-width:100%}
 .cl a:hover h4{color:var(--acc)}
 
 /* theo doi */
-.fol{position:relative;padding:88px 0;background:radial-gradient(700px 400px at 50% 0%,rgba(245,180,0,.28),transparent 70%),linear-gradient(180deg,#fff8e3 0,#fff1c2 100%);border-top:1px solid var(--line);text-align:center}
+.fol{position:relative;padding:88px 0;background:var(--cream);border-top:1px solid var(--line);text-align:center}
 .fol h2{font-size:40px;line-height:1.15;font-weight:700;letter-spacing:-.03em;text-wrap:balance}
 .fol p{font-size:18px;color:var(--ink2);margin:16px auto 0;max-width:32em}
 .fol .acts{display:flex;justify-content:center;flex-wrap:wrap;gap:12px;margin-top:36px}
 
 /* chan trang */
-footer{padding:48px 0 40px;background:#fff1c2;border-top:1px solid var(--line)}
+footer{padding:48px 0 40px;background:var(--bg);border-top:1px solid var(--line)}
 .fr{display:flex;align-items:center;justify-content:space-between;gap:24px;flex-wrap:wrap}
-.fr img{height:24px;width:auto}
+.fr img{height:44px;width:auto}
 .fr .s{font-size:14.5px;color:var(--ink2);margin-top:8px}
 .fr nav{display:flex;gap:24px;font-size:14.5px;font-weight:500}
 .fr nav a:hover{color:var(--acc)}
@@ -187,7 +180,6 @@ footer{padding:48px 0 40px;background:#fff1c2;border-top:1px solid var(--line)}
   .c{padding:0 20px}
   .top .c{height:58px}
   .hero{padding:52px 0 56px}
-  .hero::before,.hero::after{width:360px;height:360px;right:-200px;top:-60px}
   .hero h1{font-size:34px;line-height:1.16}
   .hero h1 br{display:none}
   .hero .sub{font-size:17px}
@@ -209,7 +201,7 @@ footer{padding:48px 0 40px;background:#fff1c2;border-top:1px solid var(--line)}
 
 <header class="top">
   <div class="c">
-    <a class="lg" href="#"><img src="/assets/msc_logo_mark.png" alt="MSC Capital"></a>
+    <a class="lg" href="#"><img src="/assets/msc_logo.png" alt="MSC Capital"></a>
     <nav aria-label="Mục">
       <a href="#msc">MSC Capital là ai</a>
       <a href="#phuong-phap">Phương pháp giao dịch</a>
@@ -228,7 +220,7 @@ footer{padding:48px 0 40px;background:#fff1c2;border-top:1px solid var(--line)}
     <div class="g">
       <div class="tx">
         <p class="eb">MSC Capital · Tổ chức đào tạo đầu tư</p>
-        <h1>Đào tạo và định hướng<br><span>phương pháp giao dịch theo hệ thống.</span></h1>
+        <h1>Đào tạo và định hướng <br><span>phương pháp giao dịch theo hệ thống.</span></h1>
         <p class="sub">MSC Capital (MSUNFLOWER Capital) đào tạo nhà đầu tư một phương pháp giao dịch chứng khoán bài bản, xây dựng trên nền tảng phân tích kỹ thuật chuẩn CMT, Lý thuyết Dow và sóng Elliott, chọn lọc cho thị trường Việt Nam.</p>
         <div class="acts">
           <a class="bt pri" href="https://www.youtube.com/@MSCcapital668" target="_blank" rel="noopener"><span class="bx"><img src="/assets/icons/tron-youtube.png" alt="">Kênh YouTube MSC Capital</span></a>
@@ -356,7 +348,7 @@ footer{padding:48px 0 40px;background:#fff1c2;border-top:1px solid var(--line)}
 <footer>
   <div class="c">
     <div class="fr">
-      <div><img src="/assets/msc_logo_mark.png" alt="MSC Capital"><p class="s">Hãy để bình minh gõ cửa bạn.</p></div>
+      <div><img src="/assets/msc_logo.png" alt="MSC Capital"><p class="s">Hãy để bình minh gõ cửa bạn.</p></div>
       <nav aria-label="Kênh">
         <a href="https://www.youtube.com/@MSCcapital668" target="_blank" rel="noopener">YouTube</a>
         <a href="https://www.facebook.com/profile.php?id=61587599242203" target="_blank" rel="noopener">Facebook</a>
