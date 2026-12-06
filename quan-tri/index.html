@@ -11,10 +11,11 @@
 <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600&display=swap" rel="stylesheet">
 <style>
 /* TRANG QUAN LY LUOT TRUY CAP (06/12/2026).
-   So lieu lay tu GoatCounter (msccapital.goatcounter.com), qua duong /counter/<trang>.json
-   (can bat "Allow adding visitor counts on your website" trong Settings cua GoatCounter).
-   Danh sach trang nam o quan-tri/trang.json; scripts/make_member.py tu them trang thanh vien moi.
-   Trang nay KHONG gan ma dem (de khong tu dem chinh minh). */
+   DANG NHAP THAT: so lieu chi lay duoc qua API GoatCounter (msccapital.goatcounter.com/api/v0)
+   kem ma API (API key) cua chu tai khoan. May chu GoatCounter kiem tra ma; trang nay KHONG chua
+   du lieu hay mat khau nao. Ma luu o localStorage cua may nguoi dung (neu chon ghi nho).
+   Ten hien thi cua trang lay tu quan-tri/trang.json (make_member.py tu them).
+   Trang nay KHONG gan ma dem. */
 :root{--bg:#fdfcf8;--s:#fff;--band:#f7f4ec;--line:#e6e1d4;--ink:#0b1f3f;--ink2:#4a5468;--mute:#7b8294;--acc:#f5b400}
 *{box-sizing:border-box;margin:0;padding:0}
 body{font:400 16px/1.65 "Be Vietnam Pro",system-ui,sans-serif;color:var(--ink);background:var(--bg);-webkit-font-smoothing:antialiased}
@@ -49,91 +50,158 @@ tr:last-child td{border-bottom:0}
   th,td{padding:11px 10px;font-size:14.5px}
   .hide-m{display:none}
 }
+
+.login{max-width:440px;margin:40px 0 0;background:var(--s);border:1px solid var(--line);border-top:3px solid var(--acc);padding:24px}
+.login label{display:block;font-size:14px;color:var(--ink2);margin-bottom:6px}
+.login input[type=password]{width:100%;padding:11px 12px;border:1px solid var(--line);font:inherit;font-size:15px;background:var(--bg)}
+.login .rm{display:flex;gap:8px;align-items:center;margin:12px 0 16px;font-size:14px;color:var(--ink2)}
+.err{color:#b3261e;font-size:14px;margin-top:10px;min-height:1em}
+.per{display:flex;gap:6px;margin-top:20px;flex-wrap:wrap}
+.per button{padding:8px 14px;border:1px solid var(--line);background:var(--s);font:inherit;font-size:14px;cursor:pointer;color:var(--ink2)}
+.per button.on{border-color:var(--ink);color:var(--ink);font-weight:500}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-top:28px}
+.box{background:var(--s);border:1px solid var(--line);padding:16px 18px}
+.box h2{font-size:15px;font-weight:600;margin-bottom:10px}
+.li{display:flex;justify-content:space-between;gap:10px;padding:7px 0;border-bottom:1px solid var(--line);font-size:14.5px}
+.li:last-child{border-bottom:0}.li span{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.li b{font-weight:500;font-variant-numeric:tabular-nums}
+.out{background:none;border:0;color:var(--mute);font:inherit;font-size:14px;cursor:pointer;text-decoration:underline}
+#app{display:none}
+@media (max-width:640px){.two{grid-template-columns:1fr}}
 </style>
 </head>
 <body>
 <div class="w">
   <div class="tp">
     <a href="/"><img src="/assets/msc_logo_mark.png" alt="MSC Capital"></a>
-    <span style="color:var(--mute);font-size:14px">Trang quản lý</span>
+    <span><span style="color:var(--mute);font-size:14px">Trang quản lý</span> <button class="out" id="out" type="button" style="display:none">· Đăng xuất</button></span>
   </div>
 
-  <h1>Lượt truy cập msccapital.vn</h1>
-  <p class="sub" id="upd">Đang tải số liệu…</p>
+  <form class="login" id="login" autocomplete="off">
+    <h1 style="margin-top:0;font-size:22px">Đăng nhập</h1>
+    <p class="sub" style="font-size:14.5px;margin-bottom:16px">Nhập mã API của tài khoản GoatCounter msccapital. Không có mã thì không xem được số liệu.</p>
+    <label for="key">Mã API</label>
+    <input type="password" id="key" required>
+    <label class="rm"><input type="checkbox" id="rem" checked> Ghi nhớ trên máy này</label>
+    <button class="btn pri" type="submit">Đăng nhập</button>
+    <div class="err" id="err"></div>
+  </form>
 
-  <div class="sum">
-    <div><b id="t7">–</b><span>Toàn web · 7 ngày qua</span></div>
-    <div><b id="t30">–</b><span>Toàn web · 30 ngày qua</span></div>
-    <div><b id="tall">–</b><span>Toàn web · từ khi bắt đầu đếm</span></div>
-  </div>
+  <div id="app">
+    <h1>Lượt truy cập msccapital.vn</h1>
+    <p class="sub" id="upd">Đang tải số liệu…</p>
+    <div class="per" id="per">
+      <button type="button" data-d="1">Hôm nay</button>
+      <button type="button" data-d="7" class="on">7 ngày</button>
+      <button type="button" data-d="30">30 ngày</button>
+      <button type="button" data-d="90">90 ngày</button>
+      <button type="button" data-d="365">1 năm</button>
+    </div>
 
-  <div class="msg" id="msg"></div>
+    <div class="sum">
+      <div><b id="tot">–</b><span>Người xem trên toàn web</span></div>
+      <div><b id="top">–</b><span>Trang được xem nhiều nhất</span></div>
+      <div><b id="npg">–</b><span>Số trang có người xem</span></div>
+    </div>
 
-  <table>
-    <thead><tr><th>Trang</th><th>7 ngày</th><th>30 ngày</th><th class="hide-m">Tổng</th></tr></thead>
-    <tbody id="rows"></tbody>
-  </table>
+    <table>
+      <thead><tr><th>Trang</th><th>Người xem</th><th class="hide-m">Tỉ lệ</th></tr></thead>
+      <tbody id="rows"></tbody>
+    </table>
 
-  <div class="act">
-    <button class="btn" id="re" type="button">Tải lại số liệu</button>
-    <a class="btn pri" href="https://msccapital.goatcounter.com/" target="_blank" rel="noopener">Xem chi tiết: nguồn truy cập, thiết bị, quốc gia</a>
-  </div>
+    <div class="two">
+      <div class="box"><h2>Đến từ đâu</h2><div id="refs"></div></div>
+      <div class="box"><h2>Thiết bị</h2><div id="sizes"></div></div>
+    </div>
 
-  <div class="note">
-    <p><b>Cách đọc:</b> mỗi con số là số lượt xem trang. Số liệu được làm mới khoảng 4 giờ một lần, nên lượt vừa xem có thể chưa hiện ngay.</p>
-    <p>Nút vàng mở bảng chi tiết của GoatCounter (cần đăng nhập): xem người xem đến từ đâu (Facebook, TikTok, Google…), dùng điện thoại hay máy tính, theo từng ngày.</p>
-    <p>Trang thành viên mới tạo bằng công cụ tạo trang sẽ tự có trong bảng này.</p>
+    <div class="act">
+      <button class="btn" id="re" type="button">Tải lại số liệu</button>
+      <a class="btn" href="https://msccapital.goatcounter.com/" target="_blank" rel="noopener">Bảng chi tiết trên GoatCounter</a>
+    </div>
+    <div class="note">
+      <p>“Người xem” là số người vào trang trong khoảng thời gian đã chọn (một người vào nhiều lần trong ngày chỉ tính một). Số liệu có thể chậm vài phút.</p>
+      <p>Trang thành viên mới tạo bằng công cụ tạo trang sẽ tự có tên trong bảng này.</p>
+    </div>
   </div>
 </div>
 
 <script>
-const GC = 'https://msccapital.goatcounter.com';
-const fmt = n => n == null ? '–' : n.toLocaleString('vi-VN');
-const day = d => { const x = new Date(Date.now() - d * 864e5); return x.toISOString().slice(0, 10); };
+const API = 'https://msccapital.goatcounter.com/api/v0';
+const $ = id => document.getElementById(id);
+const fmt = n => (n || 0).toLocaleString('vi-VN');
+const esc = s => String(s).replace(/[&<>"]/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+let KEY = null, DAYS = 7, NAMES = {};
+try { KEY = localStorage.getItem('gc_key') || sessionStorage.getItem('gc_key'); } catch (e) {}
 
-async function count(path, start) {
-  const p = path === 'TOTAL' ? 'TOTAL' : encodeURIComponent(path);
-  const q = start ? '?start=' + start : '';
-  try {
-    const r = await fetch(GC + '/counter/' + p + '.json' + q, { cache: 'no-store' });
-    if (r.status === 404) return 0;           // trang chua co luot nao
-    if (!r.ok) throw new Error(r.status);
-    const j = await r.json();
-    return parseInt(String(j.count).replace(/\D/g, ''), 10) || 0;
-  } catch (e) { return null; }
+async function api(path) {
+  const r = await fetch(API + path, { headers: { 'Authorization': 'Bearer ' + KEY, 'Content-Type': 'application/json' } });
+  if (r.status === 401 || r.status === 403) throw new Error('auth');
+  if (!r.ok) throw new Error('http ' + r.status);
+  return r.json();
 }
-
+function range(days) {
+  const end = new Date(), start = new Date();
+  start.setHours(0, 0, 0, 0); start.setDate(start.getDate() - (days - 1));
+  return 'start=' + encodeURIComponent(start.toISOString()) + '&end=' + encodeURIComponent(end.toISOString());
+}
+function showLogin(msg) {
+  $('app').style.display = 'none'; $('out').style.display = 'none';
+  $('login').style.display = 'block'; $('err').textContent = msg || '';
+}
+function list(el, items) {
+  el.innerHTML = items.length ? items.map(x => `<div class="li"><span>${esc(x.name || '(gõ thẳng địa chỉ / không rõ)')}</span><b>${fmt(x.count)}</b></div>`).join('')
+    : '<div class="li"><span>Chưa có số liệu</span></div>';
+}
 async function load() {
-  document.getElementById('upd').textContent = 'Đang tải số liệu…';
-  const msg = document.getElementById('msg'); msg.style.display = 'none';
-  let pages = [];
-  try { pages = await (await fetch('/quan-tri/trang.json', { cache: 'no-store' })).json(); } catch (e) {}
-  const s7 = day(7), s30 = day(30);
-
-  const [t7, t30, tall] = await Promise.all([count('TOTAL', s7), count('TOTAL', s30), count('TOTAL')]);
-  document.getElementById('t7').textContent = fmt(t7);
-  document.getElementById('t30').textContent = fmt(t30);
-  document.getElementById('tall').textContent = fmt(tall);
-
-  const data = await Promise.all(pages.map(async p => ({ ...p,
-    v7: await count(p.path, s7), v30: await count(p.path, s30), all: await count(p.path) })));
-  data.sort((a, b) => (b.v30 || 0) - (a.v30 || 0));
-  const max = Math.max(1, ...data.map(d => d.v30 || 0));
-
-  document.getElementById('rows').innerHTML = data.map(d => `
-    <tr><td><a href="${d.path}" target="_blank" rel="noopener">${d.name}</a>
-      <small>msccapital.vn${d.path === '/' ? '' : d.path.replace(/\/$/, '')}</small>
-      <div class="bar"><i style="width:${Math.round((d.v30 || 0) / max * 100)}%"></i></div></td>
-      <td class="n">${fmt(d.v7)}</td><td class="n">${fmt(d.v30)}</td><td class="n hide-m">${fmt(d.all)}</td></tr>`).join('');
-
-  if (tall == null) {
-    msg.innerHTML = 'Chưa lấy được số liệu. Kiểm tra: đã tạo tài khoản GoatCounter với mã <b>msccapital</b> chưa, và trong Settings đã bật mục <b>“Allow adding visitor counts on your website”</b> chưa.';
-    msg.style.display = 'block';
+  $('upd').textContent = 'Đang tải số liệu…';
+  try {
+    if (!Object.keys(NAMES).length) {
+      try { (await (await fetch('/quan-tri/trang.json', { cache: 'no-store' })).json()).forEach(p => NAMES[p.path] = p.name); } catch (e) {}
+    }
+    const q = range(DAYS);
+    const [tot, hits] = await Promise.all([api('/stats/total?' + q), api('/stats/hits?limit=100&' + q)]);
+    const rows = (hits.hits || []).filter(h => !h.event).sort((a, b) => b.count - a.count);
+    const sum = tot.total || 0, max = Math.max(1, ...rows.map(r => r.count));
+    $('tot').textContent = fmt(sum);
+    $('npg').textContent = fmt(rows.length);
+    const nm = h => NAMES[h.path] || NAMES[h.path + '/'] || h.title || h.path;
+    $('top').textContent = rows.length ? nm(rows[0]) : '–';
+    $('top').style.fontSize = '20px';
+    $('rows').innerHTML = rows.length ? rows.map(h => `
+      <tr><td><a href="${esc(h.path)}" target="_blank" rel="noopener">${esc(nm(h))}</a>
+        <small>msccapital.vn${esc(h.path === '/' ? '' : h.path.replace(/\/$/, ''))}</small>
+        <div class="bar"><i style="width:${Math.round(h.count / max * 100)}%"></i></div></td>
+        <td class="n">${fmt(h.count)}</td><td class="n hide-m">${sum ? Math.round(h.count / sum * 100) : 0}%</td></tr>`).join('')
+      : '<tr><td colspan="3">Chưa có lượt xem nào trong khoảng thời gian này.</td></tr>';
+    const [refs, sizes] = await Promise.all([api('/stats/toprefs?limit=8&' + q), api('/stats/sizes?' + q)]);
+    list($('refs'), refs.stats || []);
+    const sz = { phone: 'Điện thoại', largephone: 'Điện thoại lớn', tablet: 'Máy tính bảng', desktop: 'Máy tính', desktophd: 'Máy tính màn lớn', unknown: 'Không rõ' };
+    list($('sizes'), (sizes.stats || []).map(x => ({ name: sz[x.id] || x.name, count: x.count })));
+    $('upd').textContent = 'Cập nhật lúc ' + new Date().toLocaleString('vi-VN');
+  } catch (e) {
+    if (e.message === 'auth') { forget(); showLogin('Mã không đúng hoặc đã bị thu hồi. Vui lòng đăng nhập lại.'); }
+    else $('upd').textContent = 'Không tải được số liệu, thử bấm "Tải lại số liệu".';
   }
-  document.getElementById('upd').textContent = 'Cập nhật lúc ' + new Date().toLocaleString('vi-VN');
 }
-document.getElementById('re').onclick = load;
-load();
+function forget() { KEY = null; try { localStorage.removeItem('gc_key'); sessionStorage.removeItem('gc_key'); } catch (e) {} }
+function enter() { $('login').style.display = 'none'; $('app').style.display = 'block'; $('out').style.display = 'inline'; load(); }
+
+$('login').onsubmit = async ev => {
+  ev.preventDefault(); $('err').textContent = 'Đang kiểm tra…';
+  KEY = $('key').value.trim();
+  try { await api('/me'); } catch (e) {
+    KEY = null; $('err').textContent = e.message === 'auth' ? 'Mã không đúng.' : 'Không kết nối được, thử lại sau.'; return;
+  }
+  try { ($('rem').checked ? localStorage : sessionStorage).setItem('gc_key', KEY); } catch (e) {}
+  $('key').value = ''; enter();
+};
+$('out').onclick = () => { forget(); showLogin(); };
+$('re').onclick = load;
+$('per').onclick = ev => {
+  const b = ev.target.closest('button'); if (!b) return;
+  [...$('per').children].forEach(x => x.classList.toggle('on', x === b));
+  DAYS = +b.dataset.d; load();
+};
+KEY ? enter() : showLogin();
 </script>
 </body>
 </html>
