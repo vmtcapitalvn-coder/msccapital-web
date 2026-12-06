@@ -62,6 +62,8 @@ img{{display:block;max-width:100%}}
 .ft{{margin-top:36px;font-size:12.5px;line-height:1.6;color:var(--mute);text-align:center}}
 .ft a{{border-bottom:1px solid var(--line2)}}
 </style>
+<!-- Đếm lượt truy cập (GoatCounter) – xem số liệu tại /quan-tri/ -->
+<script data-goatcounter="https://msccapital.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
 </head>
 <body>
 <div class="w">
@@ -118,7 +120,7 @@ const M = {data};
 # Tao trang link cho 1 thanh vien MSC Capital (05/12/2026)
 def make(slug,data,out):
     d=json.dumps(data,ensure_ascii=False,indent=2).replace('\n','\n')
-    open(out,'w').write(TPL.format(slug=html.escape(slug),name=html.escape(data['name']),data=d))
+    open(out,'w',encoding='utf-8').write(TPL.format(slug=html.escape(slug),name=html.escape(data['name']),data=d))
 # Cach dung: python scripts/make_member.py vuthang "Vũ Thắng"
 # -> tao vuthang/index.html; sau do sua khoi DU LIEU (const M) trong file: anh, chuc danh, cac link.
 if __name__=="__main__":
@@ -130,3 +132,13 @@ if __name__=="__main__":
       "social":[{"type":"facebook","url":""},{"type":"youtube","url":""},{"type":"tiktok","url":""},{"type":"zalo","url":""}],
       "links":[{"label":"Nhắn tin trực tiếp","note":"Zalo","url":""}]},slug+"/index.html")
     print("Da tao",slug+"/index.html")
+    # Them trang moi vao bang dem luot truy cap /quan-tri/
+    tp="quan-tri/trang.json"
+    try:
+        ds=json.load(open(tp,encoding="utf-8"))
+        if not any(x["path"]=="/"+slug+"/" for x in ds):
+            ds.append({"path":"/"+slug+"/","name":name})
+            open(tp,"w",encoding="utf-8").write(json.dumps(ds,ensure_ascii=False,indent=2)+"\n")
+            print("Da them vao",tp)
+    except Exception as e:
+        print("Chua them duoc vao",tp,e)
