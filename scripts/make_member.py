@@ -63,6 +63,7 @@ img{{display:block;max-width:100%}}
 .ft a{{border-bottom:1px solid var(--line2)}}
 </style>
 <!-- Đếm lượt truy cập (GoatCounter) – xem số liệu tại /quan-tri/ -->
+<script>window.goatcounter={{path:function(){{return location.pathname}}}}</script>
 <script data-goatcounter="https://msccapital.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
 </head>
 <body>

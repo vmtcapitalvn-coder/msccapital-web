@@ -100,7 +100,7 @@ tr:last-child td{border-bottom:0}
     <div class="sum">
       <div><b id="tot">–</b><span>Người xem trên toàn web</span></div>
       <div><b id="top">–</b><span>Trang được xem nhiều nhất</span></div>
-      <div><b id="npg">–</b><span>Số trang có người xem</span></div>
+      <div><b id="npg">–</b><span>Số mục có người xem</span></div>
     </div>
 
     <table>
@@ -170,11 +170,18 @@ async function load() {
     }
     const q = range(DAYS);
     const [tot, hits] = await Promise.all([api('/stats/total?' + q), api('/stats/hits?limit=100&' + q)]);
-    const rows = (hits.hits || []).filter(h => !h.event).sort((a, b) => b.count - a.count);
+    // Gop moi bien the cua 1 trang (?zarsrc=..., ?v=..., trang con /ducxoan/v1/...) theo thu muc dau tien
+    const grp = {};
+    (hits.hits || []).filter(h => !h.event).forEach(h => {
+      const seg = (h.path || '/').split(/[?#]/)[0].split('/').filter(Boolean)[0];
+      const key = seg ? '/' + seg + '/' : '/';
+      (grp[key] = grp[key] || { path: key, count: 0 }).count += h.count;
+    });
+    const rows = Object.values(grp).sort((a, b) => b.count - a.count);
     const sum = tot.total || 0, max = Math.max(1, ...rows.map(r => r.count));
     $('tot').textContent = fmt(sum);
     $('npg').textContent = fmt(rows.length);
-    const nm = h => NAMES[h.path] || NAMES[h.path + '/'] || h.title || h.path;
+    const nm = h => NAMES[h.path] || h.path;
     $('top').textContent = rows.length ? nm(rows[0]) : '–';
     $('top').style.fontSize = '20px';
     $('rows').innerHTML = rows.length ? rows.map(h => `
