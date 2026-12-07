@@ -268,6 +268,41 @@ html.light .bgx{background-image:linear-gradient(rgba(13,27,51,.045) 1px,transpa
   html.light body{background-size:100% 0,0 0,auto,auto,auto,auto}
 }
 .top{background:color-mix(in srgb,var(--bg) 82%,transparent)}
+/* ===== /tienphat 07/12/2026: ban rieng, gian don hon, khong luoi/bieu do nen ===== */
+body,html.light body{background:var(--bg)}
+body{background:radial-gradient(900px 620px at 80% -10%,rgba(201,162,39,.11),transparent 70%),linear-gradient(180deg,#0e1628 0,#0b1220 760px)}
+html.light body{background:radial-gradient(900px 620px at 80% -10%,rgba(201,162,39,.12),transparent 70%),linear-gradient(180deg,#f3f1ea 0,#f7f6f2 760px)}
+.bgx{display:none}
+h1,h2,h3,h4{letter-spacing:-.01em!important}
+.sh h2{line-height:1.35}.gift h2{line-height:1.38}.feat h3{line-height:1.45}.rw .v>p.qt,.qt{line-height:1.55}
+.st b{line-height:1.2}.list h4{line-height:1.5}
+.hero{padding:72px 0 88px}
+.hg{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.08fr);gap:72px;align-items:center}
+.ph{position:relative;margin:14px 0 0 14px;width:calc(100% - 14px)}
+.ph::before{content:"";position:absolute;inset:-14px 14px 14px -14px;border:1px solid var(--acc);opacity:.55;pointer-events:none}
+.ph img{position:relative;width:100%;height:auto;aspect-ratio:1/1;object-fit:cover;border-radius:2px}
+.hero .tx{grid-column:auto}
+.hero .eb{color:var(--acc);font-weight:600}
+.hero h1{font-size:64px;line-height:1.3;font-weight:600;margin-top:6px}
+.hero .role{display:block;border:0;padding:0;margin-top:2px;font-size:21px;font-weight:500;letter-spacing:0;text-transform:none;color:var(--ink);line-height:1.6}
+.hero .role::after{content:"";display:block;width:56px;height:2px;background:var(--acc);margin-top:22px}
+.hero .sub{font-size:17.5px;line-height:1.8;margin-top:22px;max-width:34em}
+.hero .acts{margin-top:32px}
+.hero .hint{margin-top:16px}
+.hero .ft{margin-top:36px;gap:18px}
+.hero .fl{font-size:14px;color:var(--mute)}
+@media(max-width:960px){
+  .hg{grid-template-columns:1fr;gap:40px}
+  .ph{max-width:520px}
+}
+@media(max-width:640px){
+  .hero{padding:32px 0 56px}
+  .ph{margin:10px 0 0 10px;width:calc(100% - 10px)}.ph::before{inset:-10px 10px 10px -10px}
+  .hero h1{font-size:44px;line-height:1.3}
+  .hero .role{font-size:18px}
+  .hero .sub{font-size:16.5px}
+  .hero .ft{flex-direction:row;align-items:center}
+}
 </style>
 <!-- Đếm lượt truy cập (GoatCounter) – xem số liệu tại /quan-tri/ -->
 <script>window.goatcounter={path:function(){return location.pathname}}</script>
@@ -282,7 +317,6 @@ html.light .bgx{background-image:linear-gradient(rgba(13,27,51,.045) 1px,transpa
     <nav aria-label="Mục">
       <a href="#ve-msc">Về MSC Capital</a>
       <a href="#nhan-dinh">Nhận định</a>
-      <a href="#bai-hoc">Bài học</a>
       <a href="#khoa-hoc">Khóa học</a>
     </nav>
     <div class="rt">
@@ -296,29 +330,28 @@ html.light .bgx{background-image:linear-gradient(rgba(13,27,51,.045) 1px,transpa
 </header>
 
 <section class="hero">
-  <div class="c g">
+  <div class="c hg">
+    <figure class="ph"><img src="/assets/tienphat-anh.jpg" alt="Tiến Phát – Trưởng phòng Phân tích Đầu tư MSC Capital" width="1000" height="1000"></figure>
     <div class="tx">
-      <p class="eb">Tiến Phát · MSC Capital</p>
-      <p class="role">Trưởng phòng Phân tích Đầu tư MSC Capital</p>
-      <h1>Phân tích xu hướng thị trường <br>và cơ hội đầu tư mỗi chu kỳ.</h1>
+      <p class="eb">MSC Capital</p>
+      <h1>Tiến Phát</h1>
+      <p class="role">Trưởng phòng Phân tích Đầu tư</p>
       <p class="sub">Cập nhật các mốc quan trọng của VN-Index và xu hướng cổ phiếu theo phương pháp của MSC Capital. Mọi góc nhìn mang tính tham khảo; nhà đầu tư chủ động quản trị và ra quyết định trên tài khoản của mình.</p>
       <div class="acts">
         <a class="bt pri" href="https://zalo.me/g/kbp3lgvkt4fjtgfckkgw" target="_blank" rel="noopener"><span class="bx">Tham gia nhóm Zalo miễn phí</span></a>
         <a class="bt" href="tel:+84984844546"><span class="bx">Gọi 098 484 45 46</span></a>
       </div>
-      <p class="note">Nhóm Zalo miễn phí, tham khảo cơ hội đầu tư cùng MSC Capital.</p>
       <p class="hint"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 8v5M12 16.5v.01"/></svg><span>Mở từ TikTok? <b>Nhấn giữ nút 2 giây</b>, rồi chọn mở liên kết. Hoặc dán link <b>msccapital.vn</b> lên trình duyệt Google, Safari,...</span></p>
       <div class="ft">
+        <span class="fl">Theo dõi</span>
         <div class="soc">
           <a href="https://www.facebook.com/profile.php?id=61587514706504" target="_blank" rel="noopener" aria-label="Facebook"><img src="/assets/icons/tron-facebook.png" alt=""></a>
           <a href="https://www.youtube.com/@tienphatmsc" target="_blank" rel="noopener" aria-label="YouTube Tiến Phát"><img src="/assets/icons/tron-youtube.png" alt=""></a>
           <a href="https://www.tiktok.com/@tienphatmsc2" target="_blank" rel="noopener" aria-label="TikTok Tiến Phát"><img src="/assets/icons/tron-tiktok.png" alt=""></a>
           <a href="https://zalo.me/0984844546" target="_blank" rel="noopener" aria-label="Zalo"><img src="/assets/icons/tron-zalo.png" alt=""></a>
         </div>
-        <a class="gl" href="#khoa-hoc"><span>Nhận khóa học nhập môn phân tích kỹ thuật miễn phí</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
       </div>
     </div>
-    <div class="im"><figure><img src="/assets/tienphat-anh.jpg" alt="Tiến Phát – Trưởng phòng Phân tích Đầu tư MSC Capital" width="800" height="1000"></figure></div>
   </div>
 </section>
 
@@ -382,20 +415,6 @@ html.light .bgx{background-image:linear-gradient(rgba(13,27,51,.045) 1px,transpa
   </div>
 </section>
 
-<section class="sec" id="bai-hoc">
-  <div class="c">
-    <div class="g sh rv">
-      <div class="l"><p class="eb">YouTube Học Viện MSC</p><h2>Bài học thị trường</h2></div>
-      <div class="r"><p>Tư duy đầu tư, quản trị rủi ro và bài học từ những nhà đầu tư lớn.</p></div>
-    </div>
-    <div class="rv" data-list="hocvien">
-      <div class="vh" style="margin-top:0"><div class="tabs"><button type="button" class="on" data-k="new">Mới nhất</button><button type="button" data-k="top">Xem nhiều</button></div></div>
-      <ul class="list"></ul>
-      <p class="vf"><a class="tl" href="https://www.youtube.com/@H%E1%BB%8DcVi%E1%BB%87nMSC" target="_blank" rel="noopener">Xem tất cả trên YouTube</a></p>
-    </div>
-  </div>
-</section>
-
 <section class="sec" id="khoa-hoc">
   <div class="c g gift rv">
     <div class="l">
@@ -406,12 +425,12 @@ html.light .bgx{background-image:linear-gradient(rgba(13,27,51,.045) 1px,transpa
     </div>
     <div class="r">
       <ol class="steps">
-        <li><span>Mở tài khoản chứng khoán MBS online <a href="https://www.mbs.com.vn/mo-tai-khoan/?broker=TUUV" target="_blank" rel="noopener">tại đây</a></span></li>
+        <li><span>Mở tài khoản chứng khoán MBS online <a href="https://www.mbs.com.vn/mo-tai-khoan/?broker=3285" target="_blank" rel="noopener">tại đây</a></span></li>
         <li><span>Nhắn Zalo để xác nhận tài khoản</span></li>
         <li><span>Nhận khóa học từ MSC Capital</span></li>
       </ol>
       <div class="acts">
-        <a class="bt pri" href="https://www.mbs.com.vn/mo-tai-khoan/?broker=TUUV" target="_blank" rel="noopener"><span class="bx">Mở tài khoản MBS</span></a>
+        <a class="bt pri" href="https://www.mbs.com.vn/mo-tai-khoan/?broker=3285" target="_blank" rel="noopener"><span class="bx">Mở tài khoản MBS</span></a>
         <a class="bt" href="https://zalo.me/0984844546" target="_blank" rel="noopener"><span class="bx">Đã có tài khoản, nhắn tin</span></a>
       </div>
         <p class="hint"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 8v5M12 16.5v.01"/></svg><span>Mở từ TikTok? <b>Nhấn giữ nút 2 giây</b>, rồi chọn mở liên kết. Hoặc dán link <b>msccapital.vn</b> lên trình duyệt Google, Safari,...</span></p>
@@ -428,7 +447,6 @@ html.light .bgx{background-image:linear-gradient(rgba(13,27,51,.045) 1px,transpa
         <li><a href="https://www.youtube.com/@tienphatmsc" target="_blank" rel="noopener">YouTube Tiến Phát</a></li>
         <li><a href="https://www.tiktok.com/@tienphatmsc2" target="_blank" rel="noopener">TikTok Tiến Phát</a></li>
         <li><a href="https://www.youtube.com/@MSCcapital668" target="_blank" rel="noopener">YouTube MSC Capital</a></li>
-        <li><a href="https://www.youtube.com/@H%E1%BB%8DcVi%E1%BB%87nMSC" target="_blank" rel="noopener">YouTube Học Viện MSC</a></li>
       </ul></div>
       <div class="cc"><h4>Liên hệ</h4><ul>
         <li><a href="https://zalo.me/g/kbp3lgvkt4fjtgfckkgw" target="_blank" rel="noopener">Nhóm Zalo miễn phí</a></li>
