@@ -8,6 +8,10 @@
     "name": "Trang Đức Xoăn"
   },
   {
+    "path": "/tienphat/",
+    "name": "Trang Tiến Phát"
+  },
+  {
     "path": "/hocvienmsc/",
     "name": "Trang Học Viện MSC"
   },

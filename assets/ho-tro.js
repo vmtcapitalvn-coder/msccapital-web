@@ -4,7 +4,9 @@
    Trang co thanh .dock day man hinh (dien thoai) thi nut tu nang len. */
 (function () {
   var me = document.currentScript, kieu = (me && me.getAttribute('data-kieu')) || '';
-  var ZALO = 'https://zalo.me/0869127908', NHOM = 'https://zalo.me/g/ux8l6ptfvc6hzdsjsury', TEL = 'tel:0869127908', SO = '0869 127 908';
+  var d = function (k, v) { return (me && me.getAttribute('data-' + k)) || v; };
+  /* Trang thanh vien co the doi lien he: data-zalo, data-nhom, data-tel, data-so (vd /tienphat/) */
+  var ZALO = d('zalo', 'https://zalo.me/0869127908'), NHOM = d('nhom', 'https://zalo.me/g/ux8l6ptfvc6hzdsjsury'), TEL = d('tel', 'tel:0869127908'), SO = d('so', '0869 127 908');
   var css = '' +
     '.ht{position:fixed;right:18px;bottom:18px;z-index:60;font-family:"Be Vietnam Pro",system-ui,sans-serif}' +
     '.ht-b{display:flex;align-items:center;gap:8px;height:52px;padding:0 20px 0 16px;border:0;border-radius:999px;background:#f5b400;color:#14110a;font-family:inherit;font-size:15px;font-weight:600;line-height:1;cursor:pointer;box-shadow:0 8px 24px rgba(0,0,0,.28)}' +
