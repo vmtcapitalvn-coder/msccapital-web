@@ -1,11 +1,11 @@
 <!DOCTYPE html>
-<html lang="vi">
+<html lang="vi" class="light">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Tiến Phát · MSC Capital</title>
 <meta name="description" content="Tiến Phát – Trưởng phòng Phân tích Đầu tư MSC Capital: phân tích xu hướng VN-Index, cổ phiếu và cơ hội đầu tư theo từng giai đoạn của chu kỳ.">
-<meta name="theme-color" content="#0b1220">
+<meta name="theme-color" content="#fffaf0">
 <meta property="og:title" content="Tiến Phát · MSC Capital">
 <meta property="og:description" content="Trưởng phòng Phân tích Đầu tư MSC Capital. Phân tích xu hướng VN-Index, cổ phiếu và cơ hội đầu tư theo từng giai đoạn của chu kỳ.">
 <meta property="og:image" content="https://msccapital.vn/assets/share/tienphat.jpg?v=1">
@@ -19,7 +19,6 @@
 <link rel="apple-touch-icon" href="/assets/apple-touch-icon.png">
 <link rel="icon" type="image/svg+xml" href="/assets/favicon.svg">
 <link rel="icon" type="image/png" href="/assets/favicon.png">
-<script>{let t=null;try{t=localStorage.getItem('theme')}catch(e){}if(t==='light')document.documentElement.classList.add('light');}</script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@300;400;500;600&display=swap" rel="stylesheet">
@@ -303,6 +302,26 @@ h1,h2,h3,h4{letter-spacing:-.01em!important}
   .hero .sub{font-size:16.5px}
   .hero .ft{flex-direction:row;align-items:center}
 }
+/* ===== /tienphat 07/12 (3): CHI GIAO DIEN SANG, vang + trang, gradient nhe + duong gia mo ===== */
+html.light{--bg:#fffdf8;--s1:#ffffff;--s2:#fbf6e9;--line:rgba(60,45,10,.10);--line2:rgba(60,45,10,.2);--ink:#1a1608;--ink2:#4a4433;--mute:#7d7563;--acc:#b8860b;--acc-ink:#1a1608;--acc-h:#e9a800}
+html.light body{background:
+  linear-gradient(90deg,rgba(255,249,230,.25) 0,rgba(255,249,230,.25) 45%,rgba(255,250,236,.8) 55%,rgba(255,250,236,.8) 100%) 0 0/100% 900px no-repeat,
+  url(/assets/bg/light-lines.svg) center 40px/max(100%,1200px) auto no-repeat,
+  radial-gradient(900px 640px at 92% 0%,rgba(245,180,0,.20),transparent 68%),
+  radial-gradient(700px 520px at 0% 10%,rgba(255,214,102,.16),transparent 70%),
+  radial-gradient(900px 700px at 50% 100%,rgba(245,180,0,.10),transparent 70%),
+  linear-gradient(180deg,#fff6dc 0,#fffcf4 680px,#fffdf8 100%)}
+.top{background:rgba(255,252,244,.86)}
+.top .lg img{height:34px}
+.bt.pri{background:linear-gradient(135deg,#ffd24d 0,#f5b400 55%,#e9a000 100%);border-color:#e9a800;color:#1a1608;font-weight:600;box-shadow:0 6px 18px rgba(233,160,0,.28)}
+.bt.pri:hover{background:linear-gradient(135deg,#ffda66 0,#f7bc12 55%,#eda800 100%);border-color:#e9a800}
+.bt:not(.pri){background:rgba(255,255,255,.75)}
+.ph::before{border-color:#e9a800;opacity:.8}
+.ph img{box-shadow:0 22px 50px rgba(120,85,0,.18)}
+.hero .eb{color:#b07a00}
+.hero .role::after{background:linear-gradient(90deg,#f5b400,#ffd24d)}
+footer .a img,.fg .a img{height:40px;width:auto}
+@media(max-width:640px){.top .lg img{height:30px}}
 </style>
 <!-- Đếm lượt truy cập (GoatCounter) – xem số liệu tại /quan-tri/ -->
 <script>window.goatcounter={path:function(){return location.pathname}}</script>
@@ -321,10 +340,6 @@ h1,h2,h3,h4{letter-spacing:-.01em!important}
     </nav>
     <div class="rt">
       <a class="ct" href="https://zalo.me/0984844546" target="_blank" rel="noopener">Liên hệ</a>
-      <button class="tg" id="tg" type="button" aria-label="Chuyển giao diện sáng/tối">
-        <svg class="moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 14.5A8 8 0 0 1 9.5 4a8 8 0 1 0 10.5 10.5z"/></svg>
-        <svg class="sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2.5v2M12 19.5v2M2.5 12h2M19.5 12h2M5.3 5.3l1.4 1.4M17.3 17.3l1.4 1.4M5.3 18.7l1.4-1.4M17.3 6.7l1.4-1.4"/></svg>
-      </button>
     </div>
   </div>
 </header>
@@ -463,9 +478,6 @@ h1,h2,h3,h4{letter-spacing:-.01em!important}
 
 <script>
 {
-  const root = document.documentElement, meta = document.querySelector('meta[name=theme-color]');
-  const sync = () => meta.setAttribute('content', root.classList.contains('light') ? '#f7f6f2' : '#0b1220'); sync();
-  document.getElementById('tg').onclick = () => { const l = root.classList.toggle('light'); try { localStorage.setItem('theme', l ? 'light' : 'dark'); } catch (e) {} sync(); };
 
   const esc = s => String(s).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
   const abs = u => /^(https?:)?\/\//.test(u) || u.startsWith('/') ? u : '/' + u;
